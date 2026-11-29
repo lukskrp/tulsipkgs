@@ -15,8 +15,21 @@
   ninja,
   yelp-tools,
   gnome,
+  removeReferencesTo,
 }:
 
+let
+  # TulsiOS: libguile keeps gcc's include directory as a string (build info), which
+  # makes the whole compiler (~280 MB) part of AisleRiot's closure. Nothing uses it
+  # at run time, so AisleRiot's own Guile drops it; the system's Guile is untouched.
+  guileNoCC = guile.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ removeReferencesTo ];
+    postFixup = (old.postFixup or "") + ''
+      find $out/lib -type f -name '*.so*' -exec remove-references-to -t ${stdenv.cc.cc} {} +
+    '';
+    disallowedReferences = (old.disallowedReferences or [ ]) ++ [ stdenv.cc.cc ];
+  });
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aisleriot";
   version = "3.22.35";
@@ -40,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk3
     librsvg
-    guile
+    guileNoCC
     libcanberra-gtk3
   ];
 
@@ -52,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   mesonFlags = [ "-Dtheme_kde=false" ];
+
+  disallowedReferences = [ stdenv.cc.cc ];
 
   passthru = {
     updateScript = gnome.updateScript {
