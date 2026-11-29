@@ -83,16 +83,13 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "ocimum-desktop";
-    rev = "aa6803f820ef36dea1abb32e020b9f77a5ddc8f6";
-    hash = "sha256-+lkWp+N8MZu7yAEjmdXcV4SM4CkECZqQKQAf9DDFnqI=";
+    rev = "054d13bb2659f567062f0623342469b85b49992d";
+    hash = "sha256-V0yjFX6F56P0eDdNzVeFLK4xebQOmfBodM1rWF0ifHs=";
   };
 
   patches = [
     ./use-sane-install-dir.patch
     ./libdir.patch
-    # LOCAL, uncommitted: the Night Light applet (TulsiOS ADR 0043), until it is
-    # committed to ocimum-desktop and the rev above is bumped.
-    ./ocimum-night-light.patch
   ];
 
   buildInputs = [
