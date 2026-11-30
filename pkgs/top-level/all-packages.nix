@@ -3876,8 +3876,6 @@ with pkgs;
 
   ### DEVELOPMENT / INTERPRETERS
 
-  acl2-minimal = acl2.override { certifyBooks = false; };
-
   uiua-unstable = callPackage ../by-name/ui/uiua/package.nix { uiua_versionType = "unstable"; };
 
   # BQN interpreters and compilers
@@ -4328,10 +4326,6 @@ with pkgs;
   anybadge = with python3Packages; toPythonApplication anybadge;
 
   ansible = python3Packages.toPythonApplication python3Packages.ansible-core;
-
-  ansible-language-server =
-    callPackage ../development/tools/language-servers/ansible-language-server
-      { };
 
   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
 
@@ -5799,8 +5793,6 @@ with pkgs;
 
   nvidia-vaapi-driver = hiPrio (callPackage ../development/libraries/nvidia-vaapi-driver { });
 
-  nvtopPackages = recurseIntoAttrs (import ../tools/system/nvtop { inherit callPackage stdenv; });
-
   inherit (callPackages ../development/libraries/ogre { })
     ogre_13
     ogre_14
@@ -7212,14 +7204,6 @@ with pkgs;
 
   # pam_bioapi ( see http://www.thinkwiki.org/wiki/How_to_enable_the_fingerprint_reader )
 
-  procps =
-    # some platforms refer back to this from unixtools, so this is needed to
-    # break the cycle
-    if stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isCygwin then
-      callPackage ../os-specific/linux/procps-ng { }
-    else
-      unixtools.procps;
-
   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
   qemu_full = lowPrio (
     qemu.override {
@@ -8294,8 +8278,6 @@ with pkgs;
 
   puredata-with-plugins =
     plugins: callPackage ../by-name/pu/puredata/wrapper.nix { inherit plugins; };
-
-  qbittorrent-nox = qbittorrent.override { guiSupport = false; };
 
   qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
 
