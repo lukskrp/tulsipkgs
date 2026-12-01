@@ -1,0 +1,12 @@
+# Local AI engines and their parts that TulsiOS packages itself (TulsiOS ADR 0053).
+# Not a GitHub workflow: their CUDA and ROCm builds are too big for hosted runners, so
+# TulsiOS' weekly upkeep (TulsiOS scripts/upkeep.sh, ADR 0059) updates them on the
+# maintainer's machine with `ci/tulsi/agent-update.sh --test-attr ATTR`: each one's
+# passthru.updateScript, a build, then passthru.tests.smoke (or the build alone).
+# Engines nixpkgs maintains (ollama, llama-cpp, vllm, …) come with tulsi-sync instead.
+# One attribute per line.
+strata
+basalt-llm
+radiance-llm
+iron-jarvis
+python3Packages.pdf-inspector
