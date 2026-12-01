@@ -382,6 +382,9 @@ with pkgs;
   ollama-cuda = callPackage ../by-name/ol/ollama/package.nix { acceleration = "cuda"; };
   ollama-vulkan = callPackage ../by-name/ol/ollama/package.nix { acceleration = "vulkan"; };
 
+  # Strata's engine for AMD RDNA3/RDNA4 cards (the default `strata` is NVIDIA's).
+  strata-rocm = callPackage ../by-name/st/strata/package.nix { acceleration = "rocm"; };
+
   diffPlugins = (callPackage ../build-support/plugins.nix { }).diffPlugins;
 
   devShellTools = callPackage ../build-support/dev-shell-tools { };
