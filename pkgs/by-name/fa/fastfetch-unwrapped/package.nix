@@ -135,6 +135,26 @@ stdenv.mkDerivation (finalAttrs: {
   # upstream generates static completions at build time.
   postPatch = ''
     substituteInPlace completions/fastfetch.{bash,fish,zsh} --replace-fail python3 '${python3.interpreter}'
+
+    # TulsiOS's logo (tulsi-start.svg as ASCII), built in as upstream adds a distro's:
+    # os-release's ID=tulsios picks it, and `--logo tulsios` names it. Not upstream yet.
+    install -m644 ${./tulsios.txt} src/logo/ascii/t/tulsios.txt
+    substituteInPlace src/logo/ascii/t.inc --replace-fail \
+      '    #ifdef FASTFETCH_DATATEXT_LOGO_TURKISH' \
+      '    #ifdef FASTFETCH_DATATEXT_LOGO_TULSIOS
+        // TulsiOS
+        {
+            .names = { "TulsiOS", "tulsios" },
+            .lines = FASTFETCH_DATATEXT_LOGO_TULSIOS,
+            .colors = {
+                FF_COLOR_FG_RGB "91;127;176",
+                FF_COLOR_FG_RGB "20;163;154",
+            },
+            .colorKeys = FF_COLOR_FG_RGB "20;163;154",
+            .colorTitle = FF_COLOR_FG_RGB "91;127;176",
+        },
+        #endif
+        #ifdef FASTFETCH_DATATEXT_LOGO_TURKISH'
   '';
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''

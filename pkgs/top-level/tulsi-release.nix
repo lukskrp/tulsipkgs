@@ -43,6 +43,8 @@ in
     # XLibre, the X server (pkgs/top-level/tulsi-overrides.nix), with XLibre's driver
     # forks and what is built against it
     inherit (pkgs) xorg-server xinit;
+    # fastfetch with TulsiOS's logo built in (fastfetch-unwrapped's postPatch)
+    inherit (pkgs) fastfetch;
   }
   # Fast-tracked AI agent CLIs (ci/tulsi/agents.txt, tulsi-agents.yml). While a version
   # is ahead of nixpkgs it is built here; otherwise it is substituted from
