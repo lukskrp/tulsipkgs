@@ -8,7 +8,6 @@
   cinnamon-session,
   cinnamon-translations,
   cjs,
-  evolution-data-server,
   fetchFromGitHub,
   gcr_3,
   gdk-pixbuf,
@@ -78,13 +77,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon";
   # TulsiOS: Ocimum Desktop, a hard fork of Cinnamon 6.8 (branch "ocimum", see its OCIMUM.md).
-  version = "6.8.0-ocimum.6";
+  version = "6.8.0-ocimum.7";
 
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "ocimum-desktop";
-    rev = "054d13bb2659f567062f0623342469b85b49992d";
-    hash = "sha256-V0yjFX6F56P0eDdNzVeFLK4xebQOmfBodM1rWF0ifHs=";
+    rev = "a6a92d8c5c7240428ab60799d3d7949b4620de24";
+    hash = "sha256-0DF6YhxsZL/1hXyhFN2Y0hcUuIVb6mjMRk7ucHsl/Kw=";
   };
 
   patches = [
@@ -105,7 +104,6 @@ stdenv.mkDerivation (finalAttrs: {
     cinnamon-menus
     cjs
     dbus
-    evolution-data-server # for calendar-server
     gcr_3
     gdk-pixbuf
     glib
