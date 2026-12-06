@@ -35,6 +35,22 @@ in
       xapp
       xdg-desktop-portal-xapp
       ;
+    # The XApps Ocimum Desktop ships, built against the xapp above, so neither
+    # cache.nixos.org nor anything else has them: Linux Mint 27's (Clockenstein,
+    # Velocitty, Unfold, Superlight, Xepub; TulsiOS ADR 0068) and the older ones.
+    inherit (pkgs)
+      clockenstein
+      velocitty
+      unfold
+      superlight
+      xepub
+      xreader
+      xviewer
+      pix
+      xed-editor
+      bulky
+      warpinator
+      ;
     # GTK3-O and its ABI guard
     inherit (pkgs) gtk3-o;
     gtk3-o-abi = pkgs.gtk3-o.abiCheck;
