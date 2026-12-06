@@ -5,7 +5,6 @@
   folder-color-switcher,
   nemo,
   nemo-emblems,
-  nemo-fileroller,
   nemo-python,
   python3,
   extensions ? [ ],
@@ -18,9 +17,10 @@ let
     ++ lib.optionals useDefaultExtensions [
       # We keep this in sync with a default Mint installation
       # Right now (only) nemo-share is missing
+      # TulsiOS: no nemo-fileroller. As in Linux Mint 27, Unfold is the archive
+      # manager, with its own Nemo actions (Extract Here, Extract To, Compress).
       folder-color-switcher
       nemo-emblems
-      nemo-fileroller
       nemo-python
     ];
   nemoPythonExtensionsDeps = lib.concatMap (x: x.nemoPythonExtensionDeps or [ ]) selectedExtensions;
