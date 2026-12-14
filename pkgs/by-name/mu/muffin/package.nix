@@ -109,6 +109,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dudev_dir=${placeholder "out"}/lib/udev"
   ];
 
+  patches = [
+    ./xstans-policy-mode.patch
+  ];
+
   postPatch = ''
     patchShebangs src/backends/native/gen-default-modes.py
   '';

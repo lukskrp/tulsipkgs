@@ -1,0 +1,315 @@
+From: TulsiOS / xstans <dev@tulsios.org>
+Subject: [PATCH] x11: detect XSTANS-SURFACE native compositor and run muffin in WM policy + shaped shell-stage mode
+
+When running under a display server that owns scene composition natively
+(advertised via XSTANS-SURFACE v2.0 QueryCompositorMode == NATIVE), skip
+_NET_WM_CM_S0, CompositeOverlayWindow, CompositeRedirectSubwindows(Manual),
+and per-window client pixmap compositing while keeping Cinnamon's Clutter
+shell stage mapped as an XShape-clipped top-level window synced to
+meta_x11_display_set_stage_input_region().
+
+Zero build-time dependency on xstans headers; unchanged on XLibre/Xorg
+and xstans -compositor external. Supports MUFFIN_XSTANS_POLICY_ONLY=0|1.
+---
+diff --git a/src/x11/meta-x11-display-private.h b/src/x11/meta-x11-display-private.h
+--- a/src/x11/meta-x11-display-private.h
++++ b/src/x11/meta-x11-display-private.h
+@@ -103,6 +103,7 @@
+   Window wm_cm_selection_window;
+ 
+   Window composite_overlay_window;
++  gboolean xstans_native_compositor;
+ 
+   GHashTable *xids;
+ 
+diff --git a/src/x11/meta-x11-display.c b/src/x11/meta-x11-display.c
+--- a/src/x11/meta-x11-display.c
++++ b/src/x11/meta-x11-display.c
+@@ -38,6 +38,9 @@
+ #include <string.h>
+ #include <unistd.h>
+ #include <X11/Xatom.h>
++#include <X11/Xlib-xcb.h>
++#include <sys/uio.h>
++#include <xcb/xcbext.h>
+ #include <X11/XKBlib.h>
+ #include <X11/extensions/shape.h>
+ #include <X11/Xcursor/Xcursor.h>
+@@ -1208,6 +1211,67 @@
+  * and %NULL otherwise-- that is, if the display doesn't exist or
+  * it already has a window manager, and sets the error appropriately.
+  */
++
++static gboolean
++detect_xstans_native_compositor (Display *xdisplay)
++{
++  const char *override_env = g_getenv ("MUFFIN_XSTANS_POLICY_ONLY");
++  if (override_env && g_strcmp0 (override_env, "1") == 0)
++    return TRUE;
++  if (override_env && g_strcmp0 (override_env, "0") == 0)
++    return FALSE;
++
++  xcb_connection_t *conn = XGetXCBConnection (xdisplay);
++  if (!conn)
++    return FALSE;
++
++  static const char ext_name[] = "XSTANS-SURFACE";
++  xcb_query_extension_reply_t *ext_reply =
++    xcb_query_extension_reply (conn,
++                               xcb_query_extension (conn, sizeof (ext_name) - 1, ext_name),
++                               NULL);
++  if (!ext_reply || !ext_reply->present)
++    {
++      free (ext_reply);
++      return FALSE;
++    }
++
++  /* XSTANS-SURFACE v2.0 QueryCompositorMode (minor opcode 1, 4 bytes).
++   * Zero build-time dependency on xstans headers. */
++  struct {
++    uint8_t reqType;
++    uint8_t surfaceReqType;
++    uint16_t length;
++  } wire_req = { ext_reply->major_opcode, 1, 1 };
++
++  struct iovec parts[3] = {
++    { NULL, 0 },
++    { NULL, 0 },
++    { &wire_req, sizeof (wire_req) },
++  };
++  xcb_protocol_request_t xcb_req = {
++    .count = 1,
++    .ext = NULL,
++    .opcode = ext_reply->major_opcode,
++    .isvoid = 0,
++  };
++  free (ext_reply);
++
++  unsigned int seq = xcb_send_request (conn,
++                                       XCB_REQUEST_CHECKED | XCB_REQUEST_RAW,
++                                       &parts[2],
++                                       &xcb_req);
++  if (seq == 0)
++    return FALSE;
++
++  xcb_generic_error_t *err = NULL;
++  uint8_t *reply = (uint8_t *) xcb_wait_for_reply (conn, seq, &err);
++  gboolean is_native = (!err && reply && reply[0] == 1 && reply[1] == 1);
++  free (err);
++  free (reply);
++  return is_native;
++}
++
+ MetaX11Display *
+ meta_x11_display_new (MetaDisplay *display, GError **error)
+ {
+@@ -1392,9 +1456,14 @@
+   /* Select for cursor changes so the cursor tracker is up to date. */
+   XFixesSelectCursorInput (xdisplay, xroot, XFixesDisplayCursorNotifyMask);
+ 
+-  /* If we're a Wayland compositor, then we don't grab the COW, since it
+-   * will map it. */
+-  if (!meta_is_wayland_compositor ())
++  x11_display->xstans_native_compositor = detect_xstans_native_compositor (xdisplay);
++  if (x11_display->xstans_native_compositor)
++    g_message ("Detected server-owned native compositor (XSTANS-SURFACE native mode); "
++               "running muffin in WM policy + shaped shell-stage mode.");
++
++  /* If we're a Wayland compositor or under xstans native compositing, do not
++   * grab the COW, since it would cover server-composited windows. */
++  if (!meta_is_wayland_compositor () && !x11_display->xstans_native_compositor)
+     x11_display->composite_overlay_window = XCompositeGetOverlayWindow (xdisplay, xroot);
+ 
+   /* Now that we've gotten taken a reference count on the COW, we
+@@ -1902,6 +1971,9 @@
+ void
+ meta_x11_display_set_cm_selection (MetaX11Display *x11_display)
+ {
++  if (x11_display->xstans_native_compositor)
++    return;
++
+   char selection[32];
+   Atom a;
+   guint32 timestamp;
+@@ -2418,6 +2490,16 @@
+   XFixesSetWindowShapeRegion (xdisplay, stage_xwindow,
+                               ShapeInput, 0, 0, region);
+ 
++  if (x11_display->xstans_native_compositor)
++    {
++      meta_display_add_ignored_crossing_serial (x11_display->display,
++                                                XNextRequest (xdisplay));
++      XFixesSetWindowShapeRegion (xdisplay, stage_xwindow,
++                                  ShapeBounding, 0, 0, region);
++      XRaiseWindow (xdisplay, stage_xwindow);
++      return;
++    }
++
+   /*
+    * It's generally a good heuristic that when a crossing event is generated
+    * because we reshape the overlay, we don't want it to affect
+diff --git a/src/compositor/compositor.c b/src/compositor/compositor.c
+--- a/src/compositor/compositor.c
++++ b/src/compositor/compositor.c
+@@ -613,7 +613,7 @@
+     meta_compositor_get_instance_private (compositor);
+   MetaDisplay *display = priv->display;
+ 
+-  if (display->x11_display)
++  if (display->x11_display && !display->x11_display->xstans_native_compositor)
+     redirect_windows (display->x11_display);
+ }
+ 
+diff --git a/src/compositor/meta-compositor-x11.c b/src/compositor/meta-compositor-x11.c
+--- a/src/compositor/meta-compositor-x11.c
++++ b/src/compositor/meta-compositor-x11.c
+@@ -190,32 +190,45 @@
+ 
+   determine_server_clock_source (compositor_x11);
+ 
+-  meta_x11_display_set_cm_selection (display->x11_display);
+-
+-  compositor_x11->output = display->x11_display->composite_overlay_window;
+-
+   xwindow = meta_backend_x11_get_xwindow (META_BACKEND_X11 (backend));
+ 
+-  XReparentWindow (xdisplay, xwindow, compositor_x11->output, 0, 0);
+-
+-  meta_x11_display_clear_stage_input_region (display->x11_display);
+-
+-  /*
+-   * Make sure there isn't any left-over output shape on the overlay window by
+-   * setting the whole screen to be an output region.
+-   *
+-   * Note: there doesn't seem to be any real chance of that because the X
+-   * server will destroy the overlay window when the last client using it
+-   * exits.
+-   */
+-  XFixesSetWindowShapeRegion (xdisplay, compositor_x11->output,
+-                              ShapeBounding, 0, 0, None);
+-
+-  /*
+-   * Map overlay window before redirecting windows offscreen so we catch their
+-   * contents until we show the stage.
+-   */
+-  XMapWindow (xdisplay, compositor_x11->output);
++  if (x11_display->xstans_native_compositor)
++    {
++      XSetWindowAttributes attrs;
++      attrs.override_redirect = True;
++      XChangeWindowAttributes (xdisplay, xwindow, CWOverrideRedirect, &attrs);
++
++      compositor_x11->output = xwindow;
++      meta_x11_display_clear_stage_input_region (display->x11_display);
++      XMapRaised (xdisplay, xwindow);
++    }
++  else
++    {
++      meta_x11_display_set_cm_selection (display->x11_display);
++
++      compositor_x11->output = display->x11_display->composite_overlay_window;
++
++      XReparentWindow (xdisplay, xwindow, compositor_x11->output, 0, 0);
++
++      meta_x11_display_clear_stage_input_region (display->x11_display);
++
++      /*
++       * Make sure there isn't any left-over output shape on the overlay window by
++       * setting the whole screen to be an output region.
++       *
++       * Note: there doesn't seem to be any real chance of that because the X
++       * server will destroy the overlay window when the last client using it
++       * exits.
++       */
++      XFixesSetWindowShapeRegion (xdisplay, compositor_x11->output,
++                                  ShapeBounding, 0, 0, None);
++
++      /*
++       * Map overlay window before redirecting windows offscreen so we catch their
++       * contents until we show the stage.
++       */
++      XMapWindow (xdisplay, compositor_x11->output);
++    }
+ 
+   ClutterStage *stage = meta_compositor_get_stage (compositor);
+ 
+@@ -246,7 +259,8 @@
+    * giving up the window manager selection or the next window manager won't be
+    * able to redirect subwindows
+    */
+-  XCompositeUnredirectSubwindows (xdisplay, xroot, CompositeRedirectManual);
++  if (!x11_display->xstans_native_compositor)
++    XCompositeUnredirectSubwindows (xdisplay, xroot, CompositeRedirectManual);
+ }
+ 
+ /*
+@@ -262,6 +276,9 @@
+ {
+   MetaCompositor *compositor = META_COMPOSITOR (compositor_x11);
+   MetaDisplay *display = meta_compositor_get_display (compositor);
++
++  if (display->x11_display && display->x11_display->xstans_native_compositor)
++    return;
+   Display *xdisplay = meta_x11_display_get_xdisplay (display->x11_display);
+ 
+   if (!window)
+diff --git a/src/compositor/meta-surface-actor-x11.c b/src/compositor/meta-surface-actor-x11.c
+--- a/src/compositor/meta-surface-actor-x11.c
++++ b/src/compositor/meta-surface-actor-x11.c
+@@ -144,6 +144,9 @@
+   MetaDisplay *display = self->display;
+   Display *xdisplay = meta_x11_display_get_xdisplay (display->x11_display);
+ 
++  if (display->x11_display->xstans_native_compositor)
++    return;
++
+   if (self->size_changed)
+     {
+       detach_pixmap (self);
+@@ -269,6 +272,9 @@
+ {
+   MetaDisplay *display = self->display;
+   Display *xdisplay = meta_x11_display_get_xdisplay (display->x11_display);
++
++  if (display->x11_display->xstans_native_compositor)
++    return;
+   Window xwindow = meta_window_x11_get_toplevel_xwindow (self->window);
+ 
+   meta_x11_error_trap_push (display->x11_display);
+diff --git a/src/compositor/meta-dnd.c b/src/compositor/meta-dnd.c
+--- a/src/compositor/meta-dnd.c
++++ b/src/compositor/meta-dnd.c
+@@ -129,9 +129,10 @@
+                    32, PropModeReplace,
+                    (const unsigned char *) &xdnd_version, 1);
+ 
+-  XChangeProperty (xdisplay, overlay_xwindow,
+-                   XInternAtom (xdisplay, "XdndProxy", TRUE), XA_WINDOW,
+-                   32, PropModeReplace, (const unsigned char *) &xwindow, 1);
++  if (overlay_xwindow != None)
++    XChangeProperty (xdisplay, overlay_xwindow,
++                     XInternAtom (xdisplay, "XdndProxy", TRUE), XA_WINDOW,
++                     32, PropModeReplace, (const unsigned char *) &xwindow, 1);
+ 
+   /*
+    * XdndProxy is additionally set on the proxy window as verification that the
+diff --git a/src/x11/meta-x11-background-actor.c b/src/x11/meta-x11-background-actor.c
+--- a/src/x11/meta-x11-background-actor.c
++++ b/src/x11/meta-x11-background-actor.c
+@@ -678,6 +678,16 @@
+       XFree(data);
+     }
+ 
++  if (root_pixmap_id != None && x11_display->xstans_native_compositor)
++    {
++      Display *xdisplay = meta_x11_display_get_xdisplay (x11_display);
++      Window xroot = meta_x11_display_get_xroot (x11_display);
++      meta_x11_error_trap_push (x11_display);
++      XSetWindowBackgroundPixmap (xdisplay, xroot, root_pixmap_id);
++      XClearWindow (xdisplay, xroot);
++      meta_x11_error_trap_pop (x11_display);
++    }
++
+   if (root_pixmap_id != None)
+     {
+       CoglHandle texture;
