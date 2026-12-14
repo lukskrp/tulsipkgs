@@ -34,6 +34,7 @@ mkKdeDerivation {
 
   patches = [
     ./kwin-unwrap-executable-name.patch
+    ./kwin-xstans-policy-mode.patch
   ];
 
   # The patch adds nixos_utils.h; the service lookup then uses it, so programs
