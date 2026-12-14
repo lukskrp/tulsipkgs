@@ -1,0 +1,190 @@
+diff --git a/gdk/x11/gdkscreen-x11.c b/gdk/x11/gdkscreen-x11.c
+--- a/gdk/x11/gdkscreen-x11.c
++++ b/gdk/x11/gdkscreen-x11.c
+@@ -26,6 +26,7 @@
+ #include "gdkprivate-x11.h"
+ #include "xsettings-client.h"
+ #include "gdkmonitor-x11.h"
++#include "gdkxstans-x11.h"
+ 
+ #include <glib.h>
+ 
+@@ -1057,6 +1058,9 @@ init_multihead (GdkScreen *screen)
+       !init_randr13 (screen, &any_changed))
+     init_no_multihead (screen, &any_changed);
+ 
++  if (_gdk_x11_xstans_apply_scales (screen))
++    any_changed = TRUE;
++
+   return any_changed;
+ }
+ 
+diff --git a/gdk/x11/gdkxstans-x11.c b/gdk/x11/gdkxstans-x11.c
+new file mode 100644
+--- /dev/null
++++ b/gdk/x11/gdkxstans-x11.c
+@@ -0,0 +1,134 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later
++ *
++ * XSTANS-DISPLAY v1.0 client integration for GTK3-O (GDK X11 backend).
++ *
++ * Queries XSTANS-DISPLAY ListOutputs over Xlib when running on xstans and
++ * applies per-monitor 1/120 fixed-point fractional scales & logical geometry
++ * without breaking GTK 3.24 ABI or affecting XLibre/Xorg sessions.
++ */
++#include "config.h"
++
++#include <string.h>
++#include <X11/Xlibint.h>
++#include <xstans/display_client.h>
++
++#include "gdkscreen-x11.h"
++#include "gdkdisplay-x11.h"
++#include "gdkprivate-x11.h"
++#include "gdkmonitor-x11.h"
++#include "gdkxstans-x11.h"
++
++#define XSTANS_MAX_CLIENT_OUTPUTS 32u
++
++static guint
++query_xstans_outputs (Display                  *dpy,
++                      int                       opcode,
++                      xXstansDisplayOutputWire *out_buf,
++                      guint                     max_outputs)
++{
++  xReq *req;
++  xReply raw_rep;
++  guint got = 0;
++
++  LockDisplay (dpy);
++  GetEmptyReq (NoOperation, req);
++  req->reqType = (CARD8) opcode;
++  req->data = (CARD8) X_XstansDisplayListOutputs;
++  req->length = 1;
++
++  if (_XReply (dpy, &raw_rep, 0, xFalse))
++    {
++      xXstansDisplayListOutputsReply rep;
++      guint32 count;
++      gsize expected_bytes;
++      gsize reply_bytes;
++
++      memcpy (&rep, &raw_rep, sizeof (rep));
++      count = rep.num_outputs;
++      expected_bytes = (gsize) count * sizeof (xXstansDisplayOutputWire);
++      reply_bytes = (gsize) rep.length * 4u;
++
++      if (count > 0 && count <= max_outputs && expected_bytes <= reply_bytes)
++        {
++          _XRead (dpy, (char *) out_buf, (long) expected_bytes);
++          if (reply_bytes > expected_bytes)
++            _XEatData (dpy, (unsigned long) (reply_bytes - expected_bytes));
++          got = count;
++        }
++      else if (reply_bytes > 0)
++        {
++          _XEatData (dpy, (unsigned long) reply_bytes);
++        }
++    }
++
++  UnlockDisplay (dpy);
++  SyncHandle ();
++  return got;
++}
++
++gboolean
++_gdk_x11_xstans_apply_scales (GdkScreen *screen)
++{
++  GdkX11Screen *x11_screen = GDK_X11_SCREEN (screen);
++  GdkX11Display *x11_display = GDK_X11_DISPLAY (x11_screen->display);
++  int opcode = 0, ev_base = 0, err_base = 0;
++  xXstansDisplayOutputWire outputs[XSTANS_MAX_CLIENT_OUTPUTS];
++  guint n_outputs;
++  gboolean changed = FALSE;
++
++  if (x11_screen->fixed_window_scale || !x11_screen->xdisplay)
++    return FALSE;
++
++  if (!XQueryExtension (x11_screen->xdisplay, XSTANS_DISPLAY_NAME,
++                        &opcode, &ev_base, &err_base))
++    return FALSE;
++
++  n_outputs = query_xstans_outputs (x11_screen->xdisplay, opcode,
++                                    outputs, XSTANS_MAX_CLIENT_OUTPUTS);
++  if (n_outputs == 0)
++    return FALSE;
++
++  for (guint i = 0; i < x11_display->monitors->len; i++)
++    {
++      GdkX11Monitor *monitor = x11_display->monitors->pdata[i];
++      const xXstansDisplayOutputWire *matched = NULL;
++      const char *connector = gdk_monitor_get_connector (GDK_MONITOR (monitor));
++
++      if (connector)
++        {
++          for (guint j = 0; j < n_outputs; j++)
++            {
++              if (strcmp (outputs[j].connector_name, connector) == 0)
++                {
++                  matched = &outputs[j];
++                  break;
++                }
++            }
++        }
++      if (!matched && i < n_outputs)
++        matched = &outputs[i];
++
++      if (matched && xstans_scale_120_valid (matched->scale_120))
++        {
++          gint scale = MAX (1, (gint) ((matched->scale_120 + 60u) / XSTANS_SCALE_DENOM));
++
++          g_object_set_data (G_OBJECT (monitor), "xstans-scale-120",
++                             GUINT_TO_POINTER (matched->scale_120));
++          if (gdk_monitor_get_scale_factor (GDK_MONITOR (monitor)) != scale)
++            {
++              gdk_monitor_set_scale_factor (GDK_MONITOR (monitor), scale);
++              changed = TRUE;
++            }
++          if (matched->scale_120 != XSTANS_SCALE_DENOM &&
++              matched->logical_width > 0 && matched->logical_height > 0)
++            {
++              gdk_monitor_set_size (GDK_MONITOR (monitor),
++                                    (int) matched->logical_width,
++                                    (int) matched->logical_height);
++              changed = TRUE;
++            }
++        }
++    }
++
++  return changed;
++}
+diff --git a/gdk/x11/gdkxstans-x11.h b/gdk/x11/gdkxstans-x11.h
+new file mode 100644
+--- /dev/null
++++ b/gdk/x11/gdkxstans-x11.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++#ifndef __GDK_XSTANS_X11_H__
++#define __GDK_XSTANS_X11_H__
++
++#include <gdk/gdkscreen.h>
++
++G_BEGIN_DECLS
++
++G_GNUC_INTERNAL
++gboolean _gdk_x11_xstans_apply_scales (GdkScreen *screen);
++
++G_END_DECLS
++
++#endif /* __GDK_XSTANS_X11_H__ */
+diff --git a/gdk/x11/meson.build b/gdk/x11/meson.build
+--- a/gdk/x11/meson.build
++++ b/gdk/x11/meson.build
+@@ -26,6 +26,7 @@ gdk_x11_sources = files(
+   'gdkxftdefaults.c',
+   'gdkxid.c',
+   'xsettings-client.c',
++  'gdkxstans-x11.c',
+   'gdkmonitor-x11.c',
+ )
+ 
