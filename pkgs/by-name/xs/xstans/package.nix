@@ -2,7 +2,8 @@
 # (https://github.com/lukskrp/xstans).
 #
 # Coexists side-by-side with xlibre-xserver (-Dxorg_compat_symlink=false):
-# installs bin/xstans, bin/xstans-headless, bin/xstans-ctl, bin/xstans-starah-bridge,
+# installs bin/xstans, bin/xstans-headless, bin/xstans-ctl, bin/xstans-screencast,
+# bin/xstans-starah-bridge, share/xdg-desktop-portal/portals/xstans.portal,
 # include/xstans/*.h, lib/pkgconfig/xstans.pc, and xstans-namespaced manpages.
 {
   lib,
@@ -48,6 +49,7 @@
   libxshmfence,
   mesa-gl-headers,
   openssl,
+  pipewire,
   pixman,
   systemdLibs,
   udev,
@@ -61,7 +63,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xstans";
-  version = "0.8.0";
+  version = "0.9.0";
 
   outputs = [
     "out"
@@ -71,8 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "xstans";
-    rev = "5ec0860ee20b87c50c8bde99c3a28b80c19a1e34";
-    hash = "sha256-AWUVJDKBHrMrI4nmLT21JaDm3dxAgj4Cbfz7MTSa19U=";
+    rev = "3d053825131c59f524dcec17695a67862386e26d";
+    hash = "sha256-+6jd0WT7DXtKLKf/LfPRPW1L9gI0ZjH06ST9FLwXzYM=";
   };
 
   strictDeps = true;
@@ -117,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxshmfence
     mesa-gl-headers
     openssl
+    pipewire
     pixman
     python3
     systemdLibs
@@ -135,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-Ddri3=true"
     "-Dnamespace=true"
     "-Dcap_rust=true"
+    "-Dscreencast=true"
     "-Dxorg_compat_symlink=false"
 
     "-Dlog_dir=/var/log"
