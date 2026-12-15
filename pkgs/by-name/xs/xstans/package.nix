@@ -73,8 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "xstans";
-    rev = "3d053825131c59f524dcec17695a67862386e26d";
-    hash = "sha256-+6jd0WT7DXtKLKf/LfPRPW1L9gI0ZjH06ST9FLwXzYM=";
+    rev = "c520c63dcc01fb6c0c9178f3d02f485373b955aa";
+    hash = "sha256-7mvVSvSST6wInnoGb6MCz7obr/0GAzYXmNWONSevEzM=";
   };
 
   strictDeps = true;
