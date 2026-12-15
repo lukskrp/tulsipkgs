@@ -1,5 +1,6 @@
---- a/greeter/greeterapp.cpp
-+++ b/greeter/greeterapp.cpp
+diff -ruN a/greeter/greeterapp.cpp b/greeter/greeterapp.cpp
+--- a/greeter/greeterapp.cpp	2026-12-15 22:51:50.533944610 +0200
++++ b/greeter/greeterapp.cpp	2026-12-15 22:51:50.604961759 +0200
 @@ -60,8 +60,10 @@
  #include <X11/Xlib.h>
  #include <fixx11h.h>
@@ -168,3 +169,34 @@
      QString screenName = view->screen() ? view->screen()->name() : QString();
      m_ipcClient->registerWindow(view->winId(), screenName);
  }
+diff -ruN a/greeter/main.cpp b/greeter/main.cpp
+--- a/greeter/main.cpp	2026-12-15 22:51:50.537536083 +0200
++++ b/greeter/main.cpp	2026-12-15 22:51:50.617998033 +0200
+@@ -90,11 +90,6 @@
+     sigaddset(&blockedSignals, SIGUSR1);
+     pthread_sigmask(SIG_BLOCK, &blockedSignals, NULL);
+ 
+-    // disable ptrace on the greeter unless debugging is enabled
+-    if (auto dumpable = sonicLoggingComponent().isDebugEnabled(); !PRCTLs::setDumpable(dumpable)) {
+-        sonicWarning() << "Failed to switch ptrace on the greeter to" << (dumpable ? "enabled" : "disabled");
+-    }
+-
+     // Logs to ~/.local/state/sonic/kscreenlocker_greet.log.
+     Sonic::Logging::install();
+     removeOldLog();
+@@ -127,6 +122,15 @@
+ 
+     ScreenLocker::UnlockApp app(argc, argv);
+ 
++    // Disable ptrace on the greeter unless debugging is enabled.
++    // Deferred until right after UnlockApp completes the initial display-server
++    // handshake so unprivileged capability-enforcing servers (e.g. xstans) can
++    // verify /proc/<pid>/exe at connect time, while still disabling ptrace before
++    // any QML UI, PAM workers, or password input exist.
++    if (auto dumpable = sonicLoggingComponent().isDebugEnabled(); !PRCTLs::setDumpable(dumpable)) {
++        sonicWarning() << "Failed to switch ptrace on the greeter to" << (dumpable ? "enabled" : "disabled");
++    }
++
+     KSignalHandler::self()->watchSignal(SIGTERM);
+     KSignalHandler::self()->watchSignal(SIGUSR1);
+ 
