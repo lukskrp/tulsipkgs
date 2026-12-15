@@ -29,6 +29,16 @@
   iso-flags-png-320x240,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    pp: with pp; [
+      pygobject3
+      setproctitle
+      python-xapp
+      pycairo
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-screensaver";
   version = "6.8.1";
@@ -44,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Do not override GI_TYPELIB_PATH set by wrapGAppsHook3.
     # https://github.com/linuxmint/cinnamon-screensaver/pull/456#discussion_r1702738776.
     ./preserve-existing-gi-typelib-path.patch
+    # Fail-closed XSTANS-LOCK v1.0 integration + dedicated binary launcher (Phase 11 Wave 11A).
+    ./xstans-lock.patch
   ];
 
   nativeBuildInputs = [
@@ -69,14 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxrandr
 
-    (python3.withPackages (
-      pp: with pp; [
-        pygobject3
-        setproctitle
-        python-xapp
-        pycairo
-      ]
-    ))
+    pythonEnv
     xdotool
     pam
     cairo
@@ -94,10 +99,25 @@ stdenv.mkDerivation (finalAttrs: {
       {} +
   '';
 
+  # Dedicated Python-embedding binary so /proc/<pid>/exe is uniquely
+  # cinnamon-screensaver-bin instead of generic python3 (least-privilege session.lock).
+  postInstall = ''
+    cat > "$TMPDIR/cinnamon-screensaver-bin.c" << 'EOF'
+#define PY_SSIZE_T_CLEAN
+#include <Python.h>
+int main(int argc, char **argv) {
+    return Py_BytesMain(argc, argv);
+}
+EOF
+    $CC -O2 -Wall -Wextra       -o "$out/libexec/cinnamon-screensaver/cinnamon-screensaver-bin"       "$TMPDIR/cinnamon-screensaver-bin.c"       $(${python3}/bin/python3-config --includes --embed --ldflags)       -Wl,-rpath,${python3}/lib
+  '';
+
   preFixup = ''
     # https://github.com/NixOS/nixpkgs/issues/101881
     gappsWrapperArgs+=(
       --prefix XDG_DATA_DIRS : "${caribou}/share"
+      --prefix PYTHONPATH : "${pythonEnv}/${python3.sitePackages}"
+      --set PYTHONNOUSERSITE 1
     )
   '';
 

@@ -225,6 +225,11 @@ kdePackages.overrideScope (
     # is Wayland only).
     kwin = final.callPackage ./kwin.nix { };
 
+    # Fail-closed XSTANS-LOCK v1.0 integration for kscreenlocker_greet (Phase 11 Wave 11A).
+    kscreenlocker = withSonicLogging.kscreenlocker.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./kscreenlocker-xstans-lock.patch ];
+    });
+
     # Sonic's own style and window decoration (a Klassy fork) and its X11 gamma tool.
     silver = final.callPackage ./silver.nix { };
     kgamma = final.callPackage ./kgamma.nix { };
