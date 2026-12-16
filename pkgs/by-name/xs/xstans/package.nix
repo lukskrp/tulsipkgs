@@ -63,7 +63,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xstans";
-  version = "1.0.0";
+  version = "1.0.1";
 
   outputs = [
     "out"
@@ -73,8 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "xstans";
-    rev = "99aab878c7ea6be78e1c8faf2d9864d0cd6698b5";
-    hash = "sha256-aa3RGH8aZgtYUbHUydEvtw5RBVx4oC2oEZUBcchaLvw=";
+    rev = "b113e79f32fd55daa8ae5aed43f16a1ae15248b5";
+    hash = "sha256-3VjUDWJ9p5Wctjp5SKiU+D5t68NMLg0QxHBF7RM7gUo=";
   };
 
   strictDeps = true;
