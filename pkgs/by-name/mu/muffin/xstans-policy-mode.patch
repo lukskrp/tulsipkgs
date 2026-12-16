@@ -537,12 +537,25 @@ index 089fdc7..b316550 100644
    char selection[32];
    Atom a;
    guint32 timestamp;
-@@ -2418,6 +2515,14 @@ meta_x11_display_set_stage_input_region (MetaX11Display *x11_display,
+@@ -2418,6 +2515,27 @@ meta_x11_display_set_stage_input_region (MetaX11Display *x11_display,
    XFixesSetWindowShapeRegion (xdisplay, stage_xwindow,
                                ShapeInput, 0, 0, region);
  
 +  if (x11_display->xstans_native_compositor)
 +    {
++      /* Only rely on per-pixel alpha compositing when stage_xwindow actually
++       * received a 32-bit ARGB visual (GPU/DRI3). On software drisw backends
++       * without DRI3 (e.g. bochs-drm/simpledrm) Cogl falls back to Depth 24,
++       * so mirror the stage input region onto ShapeBounding to avoid covering
++       * application windows with an opaque black stage. */
++      XWindowAttributes stage_attrs;
++      if (XGetWindowAttributes (xdisplay, stage_xwindow, &stage_attrs) &&
++          stage_attrs.depth < 32)
++        {
++          XFixesSetWindowShapeRegion (xdisplay, stage_xwindow,
++                                      ShapeBounding, 0, 0, region);
++        }
++
 +      meta_display_add_ignored_crossing_serial (x11_display->display,
 +                                                XNextRequest (xdisplay));
 +      XRaiseWindow (xdisplay, stage_xwindow);
