@@ -1,14 +1,13 @@
 # GTK3-O: the Ocimum fork of GTK 3.24, ABI-compatible by policy (TulsiOS ADR 0006).
 #
-# Only `src` is replaced (plus the ABI-preserving XSTANS-DISPLAY scaling patch).
-# Name and version stay identical to gtk3 so the store path has the same length,
-# which `system.replaceDependencies` needs to graft GTK3-O into a system without
-# rebuilding its applications. Do NOT replace `gtk3` itself in-tree: that would
-# invalidate the binary cache for thousands of packages.
+# Only `src` is replaced. Name and version stay identical to gtk3 so the store
+# path has the same length, which `system.replaceDependencies` needs to graft
+# GTK3-O into a system without rebuilding its applications. Do NOT replace
+# `gtk3` itself in-tree: that would invalidate the binary cache for thousands
+# of packages.
 {
   lib,
   gtk3,
-  xstans,
   fetchFromGitHub,
   runCommand,
   binutils,
@@ -22,9 +21,6 @@ let
       rev = "8723146fca06edd5584d0a9e16668356af6ce308";
       hash = "sha256-Q3NH7qMO7oLiJrWKu6JcG5IwAIaL8OCEQ1wH48ICR04=";
     };
-    # Header-only XSTANS-DISPLAY v1.0 wire definitions (zero runtime dependency on xstans).
-    buildInputs = (old.buildInputs or [ ]) ++ [ xstans ];
-    patches = (old.patches or [ ]) ++ [ ./xstans-display-scaling.patch ];
     passthru = old.passthru // {
       inherit abiCheck;
     };
