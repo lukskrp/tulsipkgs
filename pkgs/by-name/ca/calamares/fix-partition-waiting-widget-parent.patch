@@ -1,0 +1,73 @@
+From: TulsiOS <dev@tulsios.org>
+Subject: [PATCH] ui: prevent parentless WaitingSpinnerWidget subclasses from mapping top-level windows
+
+WaitingSpinnerWidget::start() calls QWidget::show() unconditionally. Several
+call sites construct WaitingWidget or CountdownWaitingWidget with
+parent == nullptr and call start() (or rely on WaitingWidget's constructor
+calling start()) before adding the widget to a parent layout:
+  - PartitionViewStep: new WaitingWidget(QString()) -> 112x112 miniature window
+  - ResultsListWidget: new CountdownWaitingWidget + start() -> 40x40 miniature window
+  - QmlViewStep: new WaitingWidget(tr("Loading...")) -> 112x112 miniature window
+
+In Qt 6 on X11, calling show() on a parentless QWidget maps a standalone
+top-level "calamares" window that persists alongside the main installer window.
+
+Pass the parent widget at all three call sites (adding CountdownWaitingWidget
+to explanationLayout before calling start()), and guard WaitingSpinnerWidget::start()
+so non-modal spinners without a parent never map a rogue top-level X11 window.
+---
+diff --git a/src/libcalamaresui/viewpages/QmlViewStep.cpp b/src/libcalamaresui/viewpages/QmlViewStep.cpp
+--- a/src/libcalamaresui/viewpages/QmlViewStep.cpp
++++ b/src/libcalamaresui/viewpages/QmlViewStep.cpp
+@@ -70,7 +70,7 @@
+ QmlViewStep::QmlViewStep( QObject* parent )
+     : ViewStep( parent )
+     , m_widget( new QWidget )
+-    , m_spinner( new WaitingWidget( tr( "Loading…", "@status" ) ) )
++    , m_spinner( new WaitingWidget( tr( "Loading…", "@status" ), m_widget ) )
+ {
+     Calamares::registerQmlModels();
+ 
+diff --git a/src/libcalamaresui/widgets/waitingspinnerwidget.cpp b/src/libcalamaresui/widgets/waitingspinnerwidget.cpp
+--- a/src/libcalamaresui/widgets/waitingspinnerwidget.cpp
++++ b/src/libcalamaresui/widgets/waitingspinnerwidget.cpp
+@@ -161,7 +161,10 @@
+ {
+     updatePosition();
+     _isSpinning = true;
+-    show();
++    if ( parentWidget() || windowModality() != Qt::NonModal )
++    {
++        show();
++    }
+ 
+     if ( parentWidget() && _disableParentWhenSpinning )
+     {
+diff --git a/src/modules/partition/PartitionViewStep.cpp b/src/modules/partition/PartitionViewStep.cpp
+--- a/src/modules/partition/PartitionViewStep.cpp
++++ b/src/modules/partition/PartitionViewStep.cpp
+@@ -52,7 +52,7 @@
+ {
+     m_widget->setContentsMargins( 0, 0, 0, 0 );
+ 
+-    m_waitingWidget = new WaitingWidget( QString() );
++    m_waitingWidget = new WaitingWidget( QString(), m_widget );
+     m_widget->addWidget( m_waitingWidget );
+     CALAMARES_RETRANSLATE(
+         if ( m_waitingWidget ) { m_waitingWidget->setText( tr( "Gathering system information…", "@status" ) ); } );
+diff --git a/src/modules/welcome/checker/ResultsListWidget.cpp b/src/modules/welcome/checker/ResultsListWidget.cpp
+--- a/src/modules/welcome/checker/ResultsListWidget.cpp
++++ b/src/modules/welcome/checker/ResultsListWidget.cpp
+@@ -43,10 +43,10 @@
+     m_explanation->setOpenExternalLinks( false );
+     m_explanation->setObjectName( "resultsExplanation" );
+     explanationLayout->addWidget( m_explanation );
+-    m_countdown = new CountdownWaitingWidget;
++    m_countdown = new CountdownWaitingWidget( std::chrono::seconds( 5 ), this );
+     m_countdown->setToolTip( tr( "Checking requirements again in a few seconds…" ) );
+-    m_countdown->start();
+     explanationLayout->addWidget( m_countdown );
++    m_countdown->start();
+ 
+     mainLayout->addLayout( explanationLayout );
+     mainLayout->addSpacing( Calamares::defaultFontHeight() / 2 );

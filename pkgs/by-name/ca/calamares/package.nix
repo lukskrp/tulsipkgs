@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Don't create users - they're already created by the installer
     # FIXME: upstream this?
     ./dont-create-users.patch
+
+    # Prevent PartitionViewStep from spawning a parentless 112x112 WaitingWidget window
+    ./fix-partition-waiting-widget-parent.patch
   ];
 
   nativeBuildInputs = [
