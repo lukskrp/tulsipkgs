@@ -32,7 +32,8 @@
   stdenv,
   pam,
   xdotool,
-  otk,
+  gtk4,
+  gtk4-layer-shell,
   wrapGAppsHook3,
   libxml2,
   gtk-doc,
@@ -77,13 +78,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon";
   # TulsiOS: Ocimum Desktop, a hard fork of Cinnamon 6.8 (branch "ocimum", see its OCIMUM.md).
-  version = "6.8.0-ocimum.7";
+  version = "6.8.0-ocimum.8";
 
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "ocimum-desktop";
-    rev = "a6a92d8c5c7240428ab60799d3d7949b4620de24";
-    hash = "sha256-0DF6YhxsZL/1hXyhFN2Y0hcUuIVb6mjMRk7ucHsl/Kw=";
+    rev = "d0b854e8763c0464d96878f9b4e9ae7bc9f9f1cc";
+    hash = "sha256-bdQJ+mGbWzpkuCgXyT1ioWNbdeWysQt7vM37uMM0O20=";
   };
 
   patches = [
@@ -95,8 +96,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     pam
     xdotool
-    # The 6.8 background daemon (per-monitor wallpapers) is built with OTK; the shell is GTK 3.
-    otk
+    # The 6.8 background daemon (per-monitor Wayland wallpapers) uses gtk4 + gtk4-layer-shell; shell & TulsiOS apps stay GTK 3 / OTK.
+    gtk4
+    gtk4-layer-shell
     atk
     cacert
     cinnamon-control-center
@@ -153,8 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
-  # Ocimum is X11-only (XLibre).
-  mesonFlags = [ "-Dwayland=false" ];
+  # Ocimum Desktop runs natively on Wayland (cinnamon-wayland) with XWayland fallback.
+  mesonFlags = [ "-Dwayland=true" ];
 
   # Systemd user units go in this package; the NixOS cinnamon module adds it to systemd.packages.
   env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
@@ -220,7 +222,10 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    providedSessions = [ "cinnamon" ];
+    providedSessions = [
+      "cinnamon-wayland"
+      "cinnamon"
+    ];
   };
 
   meta = {
