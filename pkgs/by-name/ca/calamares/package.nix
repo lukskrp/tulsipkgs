@@ -5,7 +5,7 @@
   writeShellScriptBin,
   xdg-utils,
 
-  fetchFromCodeberg,
+  fetchFromGitHub,
 
   cmake,
   ninja,
@@ -40,11 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "calamares";
   version = "3.4.2";
 
-  src = fetchFromCodeberg {
-    owner = "Calamares";
+  # TulsiOS hard fork, branch tulsios-ui (based on upstream v3.4.2,
+  # https://codeberg.org/Calamares/calamares): packagechooser item icons,
+  # checkable multi-selection, exclusive groups, the not-gtk-only guard
+  # and a wider item list. Keep version = the upstream base version.
+  src = fetchFromGitHub {
+    owner = "lukskrp";
     repo = "calamares";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-/foh3NKXTaNmP+x18t+GeAz7qv4e/TyspSEln8mMH4I=";
+    rev = "b7a66447442d9617df39dc7dfa9a48979687beec";
+    hash = "sha256-Ti8dutTwDMdiRYWUMqHjDSPE7KRj6l2OkQfi3uim/D4=";
   };
 
   patches = [
