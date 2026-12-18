@@ -42,13 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   # TulsiOS hard fork, branch tulsios-ui (based on upstream v3.4.2,
   # https://codeberg.org/Calamares/calamares): packagechooser item icons,
-  # checkable multi-selection, exclusive groups, the not-gtk-only guard
-  # and a wider item list. Keep version = the upstream base version.
+  # checkable multi-selection, exclusive groups, the not-gtk-only guard,
+  # cache-availability probing, hidden empty screenshot pane and a wider
+  # item list. Keep version = the upstream base version.
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "calamares";
-    rev = "b7a66447442d9617df39dc7dfa9a48979687beec";
-    hash = "sha256-Ti8dutTwDMdiRYWUMqHjDSPE7KRj6l2OkQfi3uim/D4=";
+    rev = "91f9115bfafe3f3a875c93d999b2843eef3f6417";
+    hash = "sha256-R85/jfG+4Y/O7fClDjRmybSlNQdpwWB31UC0z5oUATA=";
   };
 
   patches = [
