@@ -236,8 +236,11 @@ let
         # GRUB will use the first valid mode listed here.
         # `auto` will sometimes choose the smallest valid mode it detects.
         # So instead we'll list a lot of possibly valid modes :/
-        #"3840x2160"
-        #"2560x1440"
+        # TulsiOS: prefer true 4K/1440p modes when the firmware offers
+        # them (the GRUB theme crops to fill; the fallback background
+        # image is 1920x1080 and would tile on taller modes).
+        "3840x2160"
+        "2560x1440"
         "1920x1200"
         "1920x1080"
         "1366x768"
