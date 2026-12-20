@@ -47,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
     # plugin's gamma ramp (display-adjustments), and pausing the night light
     # (night-light-paused-until).
     ./ocimum-gamma.patch
+    # Ocimum: a temperature change while the night light is off previews it for
+    # a few seconds, so the warmth slider shows what it does at any hour.
+    ./ocimum-nightlight-preview.patch
   ];
 
   buildInputs = [

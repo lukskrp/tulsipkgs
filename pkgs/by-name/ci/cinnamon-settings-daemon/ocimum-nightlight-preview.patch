@@ -1,0 +1,57 @@
+--- a/plugins/color/csd-night-light.c
++++ b/plugins/color/csd-night-light.c
+@@ -49,6 +49,8 @@
+         GDateTime         *datetime_override;
+         /* Ocimum: rechecks when night-light-paused-until passes */
+         guint              pause_id;
++        /* Ocimum: ends the preview of a temperature change while inactive */
++        guint              preview_id;
+ };
+ 
+ enum {
+@@ -478,11 +480,34 @@
+         self->source = NULL;
+ }
+ 
++static gboolean
++night_light_preview_ended_cb (gpointer user_data)
++{
++        CsdNightLight *self = CSD_NIGHT_LIGHT (user_data);
++
++        self->preview_id = 0;
++        csd_night_light_set_forced (self, FALSE);
++
++        return G_SOURCE_REMOVE;
++}
++
+ static void
+ settings_changed_cb (GSettings *settings, gchar *key, gpointer user_data)
+ {
+         CsdNightLight *self = CSD_NIGHT_LIGHT (user_data);
+         g_debug ("settings changed");
++
++        /* Ocimum: changing the temperature while the night light is off
++         * previews it for a few seconds. Without this the slider (the applet's
++         * or the settings panel's) changes nothing on screen outside the
++         * night-light hours, while the per-display sliders apply at once. */
++        if (g_strcmp0 (key, "night-light-temperature") == 0 && !self->cached_active) {
++                csd_night_light_set_forced (self, TRUE);
++                if (self->preview_id != 0)
++                        g_source_remove (self->preview_id);
++                self->preview_id = g_timeout_add_seconds (10, night_light_preview_ended_cb, self);
++        }
++
+         night_light_recheck (self);
+ }
+ 
+@@ -604,6 +629,10 @@
+                 g_source_remove (self->pause_id);
+                 self->pause_id = 0;
+         }
++        if (self->preview_id != 0) {
++                g_source_remove (self->preview_id);
++                self->preview_id = 0;
++        }
+ 
+         g_clear_object (&self->settings);
+         g_clear_pointer (&self->datetime_override, g_date_time_unref);
