@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation {
   pname = "lunduke-paint";
-  version = "1.1.0-unstable-2026-11-25";
+  version = "1.1.0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "BryanLunduke";
     repo = "lunduke-paint";
-    rev = "02021bd5e15a277f6eba38a0546373011d90dea1";
-    hash = "sha256-gWgPGbLEPg9zWHKzuR1CBJav3bMs8gggeosEgD3IABk=";
+    rev = "b23706ce8ed3149d3efcf2412317fb3851c175fb";
+    hash = "sha256-hkoUtVcAt+pYLT/ZNQWXp+3J/tChqJGrI5w/Zdt2/U4=";
   };
 
   nativeBuildInputs = [

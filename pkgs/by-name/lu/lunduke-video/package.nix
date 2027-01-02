@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation {
   pname = "lunduke-video";
-  version = "1.1.0-unstable-2026-12-01";
+  version = "1.1.0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "BryanLunduke";
     repo = "LundukeVideo";
-    rev = "d8b64c641536ffb738076fc4e74521d4ca311613";
-    hash = "sha256-XVoz0luaPEbykb3ol6Jd/fNTq7WeMVebI5UONqZIwRU=";
+    rev = "78c43be932c9016384fe9572db7690ddc0fdb598";
+    hash = "sha256-QEkcGl6zEfbjzcRSzlEX9rmhzrXBcuVryA2hvKhipUk=";
   };
 
   nativeBuildInputs = [
