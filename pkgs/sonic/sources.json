@@ -1,953 +1,952 @@
 {
   "attica": {
-    "hash": "sha256-G2JDT1J56c09l8N9ZwVnl8YIm9ksuEMp42ZsIcnWzTs=",
+    "hash": "sha256-JWt4nMSAAx7IucI5hxpwUrmnvKvoMeQrvGK7ToynI3Q=",
     "repo": "sonic-frameworks-open-collab",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-open-collab/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-open-collab/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "aurorae": {
-    "hash": "sha256-0XIk38KW8fzLUYDm/NKvJbdjIBXNZc2otEu/MPxYyqw=",
+    "hash": "sha256-bZHejVf9u8UoSK7aQzil97HNCLZ05YbdQrKM9JUv1SY=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/aurorae-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/aurorae-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "baloo": {
-    "hash": "sha256-1m9rMYJjxtRlSF9QB1/OC2nTg2l6owRgcGOjBFjiKcs=",
-    "repo": "sonic-frameworks-file-search",
-    "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-file-search/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "hash": "sha256-TXjWM21zYFaIrw7IkyVYfRTVVr73/Il/Kv9I0YaaIE4=",
+    "unpack": false,
+    "url": "mirror://kde/stable/frameworks/6.33/baloo-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "bluedevil": {
-    "hash": "sha256-JWp43xGm6t5Hy/44HVNFiVu3xRRkJHOCxnu6pDAa3Uw=",
+    "hash": "sha256-LZFQCzd8kIjnJd9p6u+xUKe+vZ+U2aMqQKvpympjCwc=",
     "repo": "sonic-bluetooth-runtime",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-bluetooth-runtime/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-bluetooth-runtime/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "bluez-qt": {
-    "hash": "sha256-U/5Dl5nlIufq1BcsvcEOhdxrNRATwUTs84VrnW4FmYk=",
+    "hash": "sha256-wGoDJhfFQ3hnBlXyKNlPMT4c5vhN4PiohJb0kvxanws=",
     "repo": "sonic-frameworks-bluetooth",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-bluetooth/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-bluetooth/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "breeze": {
-    "hash": "sha256-8P/HwyCJd1ZY5wnzjZRwOaK1SogXu2tfZn9L35SuEnE=",
+    "hash": "sha256-0IUGDNtEW7+qLZm0VW4xF0ni/ZSHlJPIfIN53GMtwCc=",
     "repo": "sonic-breeze",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-breeze/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-breeze/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "breeze-gtk": {
-    "hash": "sha256-AehG/gf/ldzZFympyI/Gb7tXXS/1nmdvvNLp5MWFiQY=",
+    "hash": "sha256-6WbvCZKDTIsxvHDWdhqN+c/xSiNI80tqKf4sFDmiW7E=",
     "repo": "sonic-silver-gtk",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-silver-gtk/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-silver-gtk/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "breeze-icons": {
-    "hash": "sha256-PadXU0UYbd4LrxrXZkfcZoXBR0l6qbFrDukuQzhP/6o=",
+    "hash": "sha256-3gMHSqcH88hZW7hmeV8UPvWj0UfKtfVKgDy1Rtm46nk=",
     "repo": "sonic-silver-icons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-silver-icons/archive/refs/tags/6.31.0.2.tar.gz",
-    "version": "6.31.0.2"
+    "url": "https://github.com/Sonic-DE/sonic-silver-icons/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "dolphin": {
-    "hash": "sha256-j2Dme7rJLtUj7UO36einkcetWIVr3Ve+Fe0jkLEKsWE=",
+    "hash": "sha256-vxmTSs013DmUNqYIjcZzAJSMw0nyCEbKkC74fGuhk6k=",
     "repo": "sonic-ecco",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-ecco/archive/refs/tags/26.08.3.tar.gz",
-    "version": "26.08.3"
+    "url": "https://github.com/Sonic-DE/sonic-ecco/archive/refs/tags/26.12.0.tar.gz",
+    "version": "26.12.0"
   },
   "drkonqi": {
-    "hash": "sha256-wza5q/Pv7E4BT1XdEib9ALCypay8eBrvGafnASSFP2U=",
+    "hash": "sha256-36yVtIT1+QrCS3KxBazz7jO5+I1RVx8OtLoHyWrR0HM=",
     "repo": "sonic-dr-robotnik",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-dr-robotnik/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-dr-robotnik/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "extra-cmake-modules": {
-    "hash": "sha256-DcVC9YxQIUQsRjfN9R9D7ag/aoRILtb21wOHNxjFj9g=",
+    "hash": "sha256-awUxnv/ghaN94tbLzUGz4v4tDNTzk+7PmgHcNCSCgoE=",
     "repo": "sonic-frameworks-cmake-modules",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-cmake-modules/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-cmake-modules/archive/refs/tags/6.33.0.1.tar.gz",
+    "version": "6.33.0.1"
   },
   "frameworkintegration": {
-    "hash": "sha256-HNZ34cmo7OmgxHsQ4KwTpNM/ayM5wBk59zffJ+qZL58=",
+    "hash": "sha256-DrajmZTc2YFfR7sOwDXYpuo5fCLvVJXlj0MjqYEKRfg=",
     "repo": "sonic-frameworks-qt-integration",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-qt-integration/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-qt-integration/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kactivitymanagerd": {
-    "hash": "sha256-IauFfJIsQ9T6jb+WHeCai/7zBF6lJt0F4yHFsQ/PsLc=",
+    "hash": "sha256-AZW2kkV8hi8h2Zz8Gvr44ZtgrHff3P8vPudhHASPNpU=",
     "repo": "sonic-activity-manager-daemon",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-activity-manager-daemon/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-activity-manager-daemon/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kapidox": {
-    "hash": "sha256-bPCY3TxayHFps7f2zXxXEk+hBFUlq8eALfljn6MArdY=",
+    "hash": "sha256-opx+6wBwEFjR4pdFBhq6Tz2uY/YzTdOifRUi4JkbBF0=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kapidox-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kapidox-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "karchive": {
-    "hash": "sha256-XnzbNVrQEDlmDNpXfrE85MdbvyejdMa5nfvwILoIuzI=",
+    "hash": "sha256-CynZAoKcY01TK7oa1OBtxa6DNpZjkPDWVo6FvZep2aE=",
     "repo": "sonic-frameworks-archive",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-archive/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-archive/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kauth": {
-    "hash": "sha256-6E0OAn8MnahyH+3YmUYBotp5nPvaBPlL5YUAthZpQhI=",
+    "hash": "sha256-XAbGmQesrt8/I5mZydwX+N3LIYTIJnlv3aU6qqhzd/c=",
     "repo": "sonic-frameworks-auth",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-auth/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-auth/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kbookmarks": {
-    "hash": "sha256-Te7x7lpO4nB+2BMgBTFD31M7Moyh+wIxlyw0hHtqiwM=",
+    "hash": "sha256-vCK8nvdHyJlQ69cdNzpZn1zu8FlX+Z+dMT1tloCGp4g=",
     "repo": "sonic-frameworks-bookmarks",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-bookmarks/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-bookmarks/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcalendarcore": {
-    "hash": "sha256-3QllDEBu9g3bPj/lXdT6yoGaUAF1GX+I+PInnrtP4W4=",
+    "hash": "sha256-j8duZF19bD1niXK1gFHd9fpWrLQEAuR+B2B0TgdA3UA=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kcalendarcore-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kcalendarcore-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "kcmutils": {
-    "hash": "sha256-YMf8dbdEbzE994WXo+NI8AyjSusyv08PoqVnxjb3U10=",
+    "hash": "sha256-ULZhp1zjCpny3xMtr79J6yR8SDxdC+WT+/B3N2SYZfo=",
     "repo": "sonic-frameworks-settings-utils",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings-utils/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings-utils/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcodecs": {
-    "hash": "sha256-SvJU6lM4+HJo6xD5ow3pZJHJGfgI3jdtDQMBtTFT8Hc=",
+    "hash": "sha256-GgS4XZ6RTqOL277zSY8jk19WzqNYWV7XzA6H6A8s7HQ=",
     "repo": "sonic-frameworks-text-codec",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-codec/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-codec/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcolorscheme": {
-    "hash": "sha256-ES8il/NPQvjVilgKbHyhb4eg1J3aQU2ymVq42RT6d1k=",
+    "hash": "sha256-6191DVEsx5aqckSCwmgdvpPc41ymjFhcvuYhLwkNoZs=",
     "repo": "sonic-frameworks-color-scheme",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-color-scheme/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-color-scheme/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcompletion": {
-    "hash": "sha256-dd7isD90gZLndqkqROlb39KiFyivBvA0Kq5U03y6InQ=",
+    "hash": "sha256-/6lbsX7ytdg8QrUj0oWzxOmOwZNMi2SkwDyPn0RZjws=",
     "repo": "sonic-frameworks-autocomplete",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-autocomplete/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-autocomplete/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kconfig": {
-    "hash": "sha256-c+7z6lqju0IzH5VA15rYDUGPXNZdkMYRlxDDvWEWHpU=",
+    "hash": "sha256-MSlDGiDJIttLTl37Y6OOxx20BwRSg4oPG187lSBGQvE=",
     "repo": "sonic-frameworks-settings",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kconfigwidgets": {
-    "hash": "sha256-7FtLSbip2z1TNj92ZwvSgjJe3BBk8/6ToLTZD8gPI/Y=",
+    "hash": "sha256-9ATjN8vmPwtgA3jE3ug+7IPZB1lae+k4CkgeItM89zs=",
     "repo": "sonic-frameworks-settings-ui",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings-ui/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-settings-ui/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcontacts": {
-    "hash": "sha256-mHvHocsNZC7S7zCmOWIVNasY6CXkXVJuGPHKHimmZtQ=",
+    "hash": "sha256-6RUOZbEZVioS28k68lmLyv/wpv49SxCpcqkSazRElL0=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kcontacts-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kcontacts-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "kcoreaddons": {
-    "hash": "sha256-bJBCcO6pTArpG/lobC8oq4bCSknuEuxhdYzwrVZI9rc=",
+    "hash": "sha256-Fo1p/XEBjMmkRHlwz6R8Ig3kUXeZ+N97esNhUxhGG4g=",
     "repo": "sonic-frameworks-core-addons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-core-addons/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-core-addons/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kcrash": {
-    "hash": "sha256-RLgN/2WrtmeUrXsaCqW/70sX398g8ArV/EYdaU1UYdo=",
+    "hash": "sha256-n/t30scTpCYo0eeqp1P8MN3zhxIDrFUHNtPf9MXiBzw=",
     "repo": "sonic-frameworks-crash-handler",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-crash-handler/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-crash-handler/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kdav": {
-    "hash": "sha256-2o6S0yAcVWa5MYz1J4ik6eA0++VW6h56bKjufeA99NA=",
+    "hash": "sha256-uDGXFbLim3wbF//wNCmjnEPKE8SbxkY7DlTCuaTI5u0=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kdav-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kdav-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "kdbusaddons": {
-    "hash": "sha256-KMHsz+MaIBsx/l1dlb41R/6AeMFf199QkZWC3ZUPcjo=",
+    "hash": "sha256-UjAZhvBwgaR4ENHnslP4YeuNSLxQjBq0p1l+Kg7lxRs=",
     "repo": "sonic-frameworks-dbus",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-dbus/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-dbus/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kde-cli-tools": {
-    "hash": "sha256-JUxB/eQyX2ZAHIWDAptNoTCSW4itLAsAMkyDF1VbcEc=",
+    "hash": "sha256-9cK6bOLn4O+nIMIwj5Tv9o+lQx0VCRNKeVAFVnZlbQ4=",
     "repo": "sonic-terminal-tools",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-terminal-tools/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-terminal-tools/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kde-gtk-config": {
-    "hash": "sha256-brKbbhev0peTokFuZ53ok2YM0yg+ODaVivW1DBU5uzw=",
+    "hash": "sha256-h3h4Ku32CwMRQgH9iLVPGiUyK5EwmqcDG6YM7Llq5sU=",
     "repo": "sonic-gtk-theme-bridge",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-gtk-theme-bridge/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-gtk-theme-bridge/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kdeclarative": {
-    "hash": "sha256-BgD5hjxOe8MJC6okK3ZI/wAw9oSsTaVSt7BxXOtnqbs=",
+    "hash": "sha256-2yghEJp/gipLdYOHwjx0G57DLomavBEVk0cZHK2Fe3o=",
     "repo": "sonic-frameworks-qml-bridge",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-qml-bridge/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-qml-bridge/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kdecoration": {
-    "hash": "sha256-A3U26UE9ykl9BK8QN07xXB/xpI/6dK0uJ3n9kEk1M+E=",
+    "hash": "sha256-ibHmQ/VW91gANVv3wLpaUEkEM5P7y1jmOt2WjGXIahE=",
     "repo": "sonic-decoration",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-decoration/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-decoration/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kded": {
-    "hash": "sha256-OqfBWH4mZkNWPMVLvlUQuiqrDbBgAsonfuVx+FPo/DU=",
+    "hash": "sha256-LxHWR+WXE5w4fhm4tKnmqrHd2TSrItrKqqbGH3o/s8M=",
     "repo": "sonic-daemon",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-daemon/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-daemon/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kdeplasma-addons": {
-    "hash": "sha256-djwoqJzClork9Q5Y3RF3Yd7BrMiBMTBEDje0aeMee6E=",
+    "hash": "sha256-Hnuj5z1vtEETPzgHFEm+mXuzTF2c9Y7kLKUIAx61WwQ=",
     "repo": "sonic-workspace-addons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-workspace-addons/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-workspace-addons/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kdesu": {
-    "hash": "sha256-HeVBH3J17sqH6VQWug54ZiLq1qGluwaQLxJs5UmMLo8=",
+    "hash": "sha256-k4QfhNNM6QW+5EhPhnaREgk0EaqdfrbVcjC1p4zgiig=",
     "repo": "sonic-frameworks-root-shell",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-root-shell/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-root-shell/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kdnssd": {
-    "hash": "sha256-mU5Vz9SvVhtQlzPuXgz1+sE857fLYuo5g4ydoUaFn4o=",
+    "hash": "sha256-LXCYZmOcxCGIaxxrlgw/YnibR7clkkf4h4yZihDqzuc=",
     "repo": "sonic-frameworks-zeroconf",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-zeroconf/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-zeroconf/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kdoctools": {
-    "hash": "sha256-Eldj6tEar9BmzPdvrgd+NoRnUoJtdrQY3CN/GUId1cM=",
+    "hash": "sha256-uqeWZWXN05ZZ4xSMJ5HtKkQwOkgDmsX3AwehF0gdtpo=",
     "repo": "sonic-frameworks-doctools",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-doctools/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-doctools/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kfilemetadata": {
-    "hash": "sha256-aQh76XR1IfzosyJk+4rEUh8YipJUPr6r5fvIBbfOtIU=",
+    "hash": "sha256-y/dNIg1+tlNH+k2SICdPMTtelIbp7R8FbEmTVffONO0=",
     "repo": "sonic-frameworks-file-metadata",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-file-metadata/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-file-metadata/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kgamma": {
-    "hash": "sha256-H3GQevIzgxGKUtY9ekjz2Yb3dkypXIJdovl2oftAyvM=",
+    "hash": "sha256-6Me/t0ogazFYxD4QsT5mT6eiwA0dVuuMoT/XkMMArBc=",
     "repo": "sonic-gamma",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-gamma/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-gamma/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kglobalaccel": {
-    "hash": "sha256-4pUmrE/RWKsZDfUHt2uUJXBRME1Oo71MRZXioyVdNA8=",
+    "hash": "sha256-4VWY3LoVm8eqAIjA543n3t1hiZ+YiiHPvZxtJ/DqyPI=",
     "repo": "sonic-frameworks-keybind",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-keybind/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-keybind/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kglobalacceld": {
-    "hash": "sha256-jcyUkj17qT5mmaj/N4T46LmOMZJq9MJaG50OvUvoSog=",
+    "hash": "sha256-xlhBpr3khbjSe3qWAuO2trSld5mPgX2/HclivSE4XLY=",
     "repo": "sonic-keybind-daemon",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-keybind-daemon/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-keybind-daemon/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kguiaddons": {
-    "hash": "sha256-RB1JYrGBxpMWEYqGSMT0AlWGbyUW+8aRQB2EzgyvrXA=",
+    "hash": "sha256-oLaO9QHS2xx5dG9fTEb09ouZsYdWXJIXn18aVTuSSxo=",
     "repo": "sonic-frameworks-gui-addons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-gui-addons/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-gui-addons/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kholidays": {
-    "hash": "sha256-r80Z+sLqSy2BlSWZdmQRe3PzMSe4pPbsRVtOoLkcjGQ=",
+    "hash": "sha256-cmqn2DSepP+rRhQ51cQa93fY+LnDHlxgDz0fO27eJkA=",
     "repo": "sonic-frameworks-holidays",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-holidays/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-holidays/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ki18n": {
-    "hash": "sha256-JBcVxypdnYFYUKs3ns9+xDxJfrhEc2Tv0MJ1AePrOic=",
+    "hash": "sha256-HXhqzUvTPhzLPqZm9d0oMrPVk6hJORBmvI952XiDs2I=",
     "repo": "sonic-frameworks-internationalization",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-internationalization/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-internationalization/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kiconthemes": {
-    "hash": "sha256-Ac93USzowwXqOIlmjhdSqtov+wNY4F/vOCr4rftRJVI=",
+    "hash": "sha256-WAau2vgC8sxVIqVO1KiNCXuD9Xo1xGtI37UBHyxgU8E=",
     "repo": "sonic-frameworks-icon-themes",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-icon-themes/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-icon-themes/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kidletime": {
-    "hash": "sha256-0G0BUiiJXx0uyetqdGjORaFf7ofUZMjj1fVop56B1KE=",
+    "hash": "sha256-kA43Db1j9StqVE5gQC9bGJnVoeC+FmIys3eFeOUAjzw=",
     "repo": "sonic-frameworks-idle-tracker",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-idle-tracker/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-idle-tracker/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kimageformats": {
-    "hash": "sha256-wVSd8pZU7CbwsrrSHHyvIqsuK4LS3ZYilj61e9TpGTI=",
+    "hash": "sha256-rruI0J0Vu30a+2dFKUUi1uKTdhF9H5DfZTed7J/N7yw=",
     "repo": "sonic-frameworks-image-formats",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-image-formats/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-image-formats/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kinfocenter": {
-    "hash": "sha256-DZb18EcJ+Gb7BHUIRInGujCIR3em2Xnz43emsiUl5ig=",
+    "hash": "sha256-D3WEgClxNS4W/ToTcp/1LdDDHUSMQ4wfQokfUrky+Yw=",
     "repo": "sonic-system-info",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-system-info/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-system-info/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kio": {
-    "hash": "sha256-uj7ZVL4GdIEy9WO3z3XBaVTmfLCBbOp38iCGoo3GRYc=",
+    "hash": "sha256-kO7A0IHt6j01XTrNuMoe8YOLLmTrG8rI2n70guzKcaI=",
     "repo": "sonic-frameworks-io",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-io/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-io/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kirigami": {
-    "hash": "sha256-/AfZkwHloDuEEB9nmPqNHM1qTubTpkHpdCNj6Lz18Ds=",
+    "hash": "sha256-AjjE0lmBg+aJUmvdqTvtEonsUVkHhoZZL/J5g2dcz2M=",
     "repo": "sonic-frameworks-quick-ui",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-ui/archive/refs/tags/6.31.0.2.tar.gz",
-    "version": "6.31.0.2"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-ui/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kitemmodels": {
-    "hash": "sha256-pCk/JDafxcHdggqaR+U5qig0VOh5hIX/Mg9M5UCD9yU=",
+    "hash": "sha256-0LkPoghltlZjvJH2F8E9eO9eXbq49mIDwTZs5SdHp0c=",
     "repo": "sonic-frameworks-data-models",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-data-models/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-data-models/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kitemviews": {
-    "hash": "sha256-0IHzKRIoQrqycr1ciaEGX9+visRUsc4K+DYbpGriaEw=",
+    "hash": "sha256-gNcRKByirAy96oPRJRO/lBO+UhWtm8gX4XdQAB0AQjs=",
     "repo": "sonic-frameworks-data-views",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-data-views/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-data-views/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kjobwidgets": {
-    "hash": "sha256-urTNDsxlATOa+53h2wvHgXExkput4eowWHHuC499dLI=",
+    "hash": "sha256-X2rIUyZr/VENkpeO6a8rtyAcrIvon3lTkzrrDK2unsU=",
     "repo": "sonic-frameworks-progress-ui",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-progress-ui/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-progress-ui/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kmenuedit": {
-    "hash": "sha256-jmBbsXjF8cXUBlEfNy2AmzEnOuz/h8WjR1ArhZYz3zo=",
+    "hash": "sha256-rP8sMawrvcHGwVTPd3nXTpkJJgN0f+cBV/ldSnq6twc=",
     "repo": "sonic-launcher-menu-edit",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-launcher-menu-edit/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-launcher-menu-edit/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kmime": {
-    "hash": "sha256-hZpcIz7wpwr3b+Z42jsdUZCG3pzUEIJjQr3ywC6tz5A=",
+    "hash": "sha256-JwluJp/MYb70FA/yFMlNc3s+urhYquaqvWs3uPdDbeE=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kmime-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kmime-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "knewstuff": {
-    "hash": "sha256-Ql9bsfRPdj4ZUJsCTh0ty2wEdWRRVObuFm98MHxYjWU=",
+    "hash": "sha256-/xe5Eh2mWUJLrV7uYe2i4Vuzqow3/G21ge0l49DKLO8=",
     "repo": "sonic-frameworks-addons-downloader",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-addons-downloader/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-addons-downloader/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "knighttime": {
-    "hash": "sha256-NLTbMkQKKsIQN1BSAX0o6Tz1vUYXddTyURuzUe9t2gU=",
+    "hash": "sha256-q0o1hb0brE4KCmDOok8j9LgM2edXBb70j5nS41sc5QA=",
     "repo": "sonic-night-light",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-night-light/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-night-light/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "knotifications": {
-    "hash": "sha256-AZyXxHs0NDA7avrawThPYqmkkGNG67Fk5+Fz51MTw1Q=",
+    "hash": "sha256-YUSzVvMs8sa/fcI4o8NCUGpuSqGAIQwt6F0BtRLRu4w=",
     "repo": "sonic-frameworks-notifications",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-notifications/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-notifications/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "knotifyconfig": {
-    "hash": "sha256-mRtOMWJGnsYFKkPn7rrmM2Fzsmpn477WR7SQVoZurp4=",
+    "hash": "sha256-MTy4Fc9GdS7SI4t3HNRVJU9tyvlTRBGQgBNl+Kvp/SY=",
     "repo": "sonic-frameworks-notification-settings",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-notification-settings/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-notification-settings/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "konsole": {
-    "hash": "sha256-8g5iGvfgPunmW4xWgWy+vijUOkHrlmgp7X6dJTTYraU=",
+    "hash": "sha256-cXWAI1ntxMVuWl9oBq16RzfioJ9HiOJ6gGF01efzAwY=",
     "repo": "sonic-terminal",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-terminal/archive/refs/tags/26.08.3.1.tar.gz",
-    "version": "26.08.3.1"
+    "url": "https://github.com/Sonic-DE/sonic-terminal/archive/refs/tags/26.12.0.tar.gz",
+    "version": "26.12.0"
   },
   "kpackage": {
-    "hash": "sha256-wsiofRa58B0V57wwVYS3YVsDn/bby5I1ulh2QBS01rY=",
+    "hash": "sha256-1vpt268G1dLsqRraSSv0u+s+16ezZh7a6oUDKQ+iQ3g=",
     "repo": "sonic-frameworks-package",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-package/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-package/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kparts": {
-    "hash": "sha256-rCpucz1CUN++hlS9cIoo6D87wXGVwfp9GI3Jir5nmQM=",
+    "hash": "sha256-lQWo28J7Nl2pYncJJBST07xqCtF7Gzw2SdRQkRoZdwg=",
     "repo": "sonic-frameworks-ui-components",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-ui-components/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-ui-components/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kpeople": {
-    "hash": "sha256-ft9YMJySNod69v0MXjNQVKhWTfzkQHQzpsKUwaxACHc=",
+    "hash": "sha256-yia6ba2s32cw6XC5+rsPrcu9cZqo+9XqRQAgD5p37QI=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kpeople-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kpeople-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "kpipewire": {
-    "hash": "sha256-66t6c3yB0lDe6I1w9yF37nj1mclKjiLQaeVXhtF+Wmo=",
+    "hash": "sha256-7VPlZ2y1OuSGOzKMOKgiwxsgpNlIttyN5rxnF3SkiHI=",
     "repo": "sonic-pipewire",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-pipewire/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-pipewire/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kplotting": {
-    "hash": "sha256-dOInULCPv+yKlvXK1zgs2GgARaJIwBfILdtc52uF6LY=",
+    "hash": "sha256-6PAwwPVrqYhKPpn2rsRXLl7odOh37wT7Vn6qFM4D6dA=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/kplotting-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/kplotting-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "kpty": {
-    "hash": "sha256-5F86AgHe9G1M0iuuSDmtXd4ihjS9YPeC6H6UzehdZ5E=",
+    "hash": "sha256-0y47Bl0AnllzIGm0ua+BcIKXYVq8V1nTSL5mcds3ytg=",
     "repo": "sonic-frameworks-pseudo-terminal",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-pseudo-terminal/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-pseudo-terminal/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kquickcharts": {
-    "hash": "sha256-x5w+MOBtem2CnGLKrgUIzIQ9FMIVjSbVZJvZKtx4u94=",
+    "hash": "sha256-BGbOKloR5UKsVAF5V9QmDAuWPS3iNuebxrLScZ4YxAA=",
     "repo": "sonic-frameworks-quick-charts",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-charts/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-charts/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "krdp": {
-    "hash": "sha256-1OZRrKefg9bacd4bNuh9OLEj+o/PBmwilKVaQ7NnXeQ=",
+    "hash": "sha256-u/5u2Q67QF1aDUbgG0y9GYr5wobfyYs7k8l7opgr/Uc=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/krdp-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/krdp-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "krunner": {
-    "hash": "sha256-KNJY0G2Y3zX5Nu+Jea1Qm54tHE+Ko27YPCidBL0wOYY=",
+    "hash": "sha256-O8LkIWEV0LbB11uBgHQguzkrVL7Y9/Fpj2yqHc+oCiA=",
     "repo": "sonic-frameworks-runner",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-runner/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-runner/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kscreen": {
-    "hash": "sha256-q4QKBBo5IciMzNQGb1kAI5yfprU4oc7JpZJpBxiypYs=",
+    "hash": "sha256-yhIj/6m1+8y9MTFRN7k6n8Set7qwFyBWxIqCheyXk6M=",
     "repo": "sonic-screen",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-screen/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-screen/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kscreenlocker": {
-    "hash": "sha256-oupdW87UFUh+xnLWT/H/7mi0c13SjuMu4Y/hE6EBkmc=",
+    "hash": "sha256-4vqQB1VgnULsuZQdfXhJeZzaYFRJcL1c9Zw4v3EvhRg=",
     "repo": "sonic-screenlocker",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-screenlocker/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-screenlocker/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kservice": {
-    "hash": "sha256-1C08kBxB0IpeeZtA7P8tt4J6edn9I/4+V7btHNkfAxI=",
+    "hash": "sha256-5gvoNKoHPW3Lq3iJlO18EvgFhvInPuB5U1kWH8FdVko=",
     "repo": "sonic-frameworks-app-info",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-app-info/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-app-info/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ksshaskpass": {
-    "hash": "sha256-eQVtEYxftRHMudbPPIXL1GV9ezs1RRndmcL6plBbBqQ=",
+    "hash": "sha256-5/tJ+7KeUof/SHYiO0Hl55MtUS0qboVAYrZQWt0cfjc=",
     "repo": "sonic-ssh-password-prompt",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-ssh-password-prompt/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-ssh-password-prompt/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kstatusnotifieritem": {
-    "hash": "sha256-c6hE9U81XtYGFJVK/sw0Dza+pd34PRcpVsLPX3WMdVk=",
+    "hash": "sha256-SkiEikx7MQbYfZGB8kpuGdIii2D/eY6ITAfD8oouxFg=",
     "repo": "sonic-frameworks-status-notification",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-status-notification/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-status-notification/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ksvg": {
-    "hash": "sha256-ZY578rKHRXScH9VVw1C421c77UZP0IXDnKHPDsG+wZU=",
+    "hash": "sha256-Z0PcaPJGgrxyKQm8F/jY+j32tO/stFnHjIkyuOSVcF0=",
     "repo": "sonic-frameworks-svg",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-svg/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-svg/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ksystemstats": {
-    "hash": "sha256-2wOeL0BPYd6SvO0bGePUELhfWNSTv8uOrXO9hX4t5Qo=",
+    "hash": "sha256-Q39w/vOj1BbqKKPWQNDY/ysX4aDDOU6OyUq/8raWKEo=",
     "repo": "sonic-system-stats",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-system-stats/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-system-stats/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "ktexteditor": {
-    "hash": "sha256-2nJ6EKWI/axQ6WWhrLQSea3oSeAfRuHtrfIdOw5f0J8=",
+    "hash": "sha256-YpSzGjJkDaaA5f5dU8/8kr3NjcdXb+kLz62rVc9FrIQ=",
     "repo": "sonic-frameworks-text-editor",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-editor/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-editor/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ktexttemplate": {
-    "hash": "sha256-RhwNFnJDD2RtmNiewiaRL3rOAx/aAgogm5zicP0UbAw=",
+    "hash": "sha256-hhHNjGP6ntNlT42Gw8mVLygTfrbsoHIBGyY2qUzByto=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/ktexttemplate-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/ktexttemplate-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "ktextwidgets": {
-    "hash": "sha256-3/p2IkpOpTCGGG6WyAnIuOaOHelma40TzqSGcow9N9w=",
+    "hash": "sha256-MWaLRzaj8fhApXrqFP393rcHF2633PKjJadvUGrUZwU=",
     "repo": "sonic-frameworks-text-widgets",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-widgets/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-text-widgets/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kunitconversion": {
-    "hash": "sha256-/qZS8ILT5efJ7Lj9uX2H6rdDZ4hrCulhERMlDw6fltU=",
+    "hash": "sha256-aQ84NtpXXfWYrGSr5uiD73i8+Cot4HD4CfAz5MR8c3s=",
     "repo": "sonic-frameworks-unit-conversion",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-unit-conversion/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-unit-conversion/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kuserfeedback": {
-    "hash": "sha256-Dn8+CrkwSSA3sCsva2wzq5q13LRgWLp7vH2IbBqTWac=",
+    "hash": "sha256-vHmiCqtOTdAKuhF07QNMOIvraAhrL3Pc4dU3ysc6Pgo=",
     "repo": "sonic-frameworks-user-feedback",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-user-feedback/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-user-feedback/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kwallet": {
-    "hash": "sha256-JOksxtqSZyBGzVSpvtIXLbc7bkHO8IvJdf0qSsOsG2A=",
+    "hash": "sha256-Q2n6m2sS/UNxx3M5UAlXVEGUaGKQN6pLmLuLQZwovio=",
     "repo": "sonic-frameworks-keyring",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-keyring/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-keyring/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kwallet-pam": {
-    "hash": "sha256-ZLdkv1yDMzegJKnHadDxildKbxI6azMag4gtEEtXxRo=",
+    "hash": "sha256-G74anqdtMG2fyTRcXV1GzZTMqy2EDVEg3mDjoBLqDCw=",
     "repo": "sonic-frameworks-keyring-pam",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-keyring-pam/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-keyring-pam/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kwayland": {
-    "hash": "sha256-mO5s6eA7mHKoUDrrxgMIsf656THlPe5glIkEBypN+NM=",
+    "hash": "sha256-+ip1V3ShaCv7fzrOI/v+J3sSlVGNbAKpCsp12iOCq6s=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/kwayland-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/kwayland-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "kwidgetsaddons": {
-    "hash": "sha256-WCkExo7YwsikmRVZa2ybF5VaWcEis73Dg5uueglyqNY=",
+    "hash": "sha256-xRgRCQFH/x8sZPYdY7b/pHpgrpLwnNG8XH0aG8MdfBE=",
     "repo": "sonic-frameworks-widgets-addons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-widgets-addons/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-widgets-addons/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kwin": {
-    "hash": "sha256-zslT9CgpHXJ1eT7Q0n+B/sN0kSsaty3DVie9LKB3ddU=",
+    "hash": "sha256-ddEokxEYFhanBLzTtIHRyzwcoPi4c34sIeygPAEZH14=",
     "repo": "sonic-win",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-win/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-win/archive/refs/tags/6.8.4.1.tar.gz",
+    "version": "6.8.4.1"
   },
   "kwindowsystem": {
-    "hash": "sha256-q8HQPq2OAqnE319s4IkkfY9rI8+reQx5sKABAcO3UCs=",
+    "hash": "sha256-vJt/DqTeMqOwIA1IhCiT2ZxjQBl7WQHpSudF0/3uO1Q=",
     "repo": "sonic-frameworks-windowsystem",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-windowsystem/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-windowsystem/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "kwrited": {
-    "hash": "sha256-S0J32p7x3m4xiH4rwllHXrN7uZihPCYkCcIOF36zIxc=",
+    "hash": "sha256-7mhol/qfmwmbvxVDKpHnvDTx3Ay3KHC8oDw62/nQQOE=",
     "repo": "sonic-write-daemon",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-write-daemon/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-write-daemon/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "kxmlgui": {
-    "hash": "sha256-i0xMF/paUTzO7Lj0J8qaQ/OVyK2nSakKbuO/XtvYT7E=",
+    "hash": "sha256-tSsjfX4Y5vbxYuGBGKTJIZQOuwmD+K/SpdJLK6jB81s=",
     "repo": "sonic-frameworks-xml-gui",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-xml-gui/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-xml-gui/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "layer-shell-qt": {
-    "hash": "sha256-iGZQSDTkcn4wyjZ0IHeB3Jo6xQyPBCu7yNjP3y7OMqE=",
+    "hash": "sha256-Vqgt+mWsE5VhvCfGh2h0a6StUh64URKzxBMIvzAckTA=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/layer-shell-qt-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/layer-shell-qt-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "libkscreen": {
-    "hash": "sha256-exFtkAV06Upeyh05XwRM2CBF1glW2xSfUhXhzpziLy0=",
+    "hash": "sha256-8Bt/NJgHxiUBjzqwIEf807NFas3IBLwZrNhBDp3rU/E=",
     "repo": "sonic-screen-library",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-screen-library/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-screen-library/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "libksysguard": {
-    "hash": "sha256-dMf4BWC6xwZGFdGONLZ202d9xr+j+WyOjPXE62iCywI=",
+    "hash": "sha256-cp3ods8OcplXQ42TJ8wHZoVEgBkdSctuq5Ot78Wy+vU=",
     "repo": "sonic-system-monitor-library",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-system-monitor-library/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-system-monitor-library/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "libplasma": {
-    "hash": "sha256-vwIoweJblA10sxaUHCCOInbcBPa1dnh3DDFD1uTBdZg=",
+    "hash": "sha256-2Cf+f4+oEyDSBeyPVwcWAddM1hQLQ5iIyncPds3/amg=",
     "repo": "sonic-interface-libraries",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-interface-libraries/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-interface-libraries/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "milou": {
-    "hash": "sha256-1IFH18iberQtUqsob3YAKG5nCP4iUbwN2OuOmdo2A2Y=",
+    "hash": "sha256-EYkFpNvoRsZ/x6k9i0cIt0r5kJD04UFCpNxIZ5IFRGw=",
     "repo": "sonic-file-search-ui",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-file-search-ui/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-file-search-ui/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "modemmanager-qt": {
-    "hash": "sha256-AgA+wGBdC22WQt9MHYKIdOTlYg7UcekBLQ5Di4inYqY=",
+    "hash": "sha256-MMIraI8FnHefU5CBIizgZ0m+y+UwElkoGK3HJDLrwiE=",
     "repo": "sonic-frameworks-modemmanager",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-modemmanager/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-modemmanager/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "networkmanager-qt": {
-    "hash": "sha256-F46rr0PFXo/UBbfqtZTKUY82SjVFMMxflcLXhMNnFLY=",
+    "hash": "sha256-o9Y6rSGbtY46Zkkfw57Dj7fT1blteJnP+z36VA60Qhc=",
     "repo": "sonic-frameworks-networkmanager",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-networkmanager/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-networkmanager/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "ocean-sound-theme": {
-    "hash": "sha256-b432j7KIwma0XEd6pKYfNzr7s7kX3NDaw8nGS8xnsxM=",
+    "hash": "sha256-OHIHkOBaVm0fNN8EgnjrB1SmYh3NCHCaZVx2ZWG1TUs=",
     "repo": "sonic-silver-sound-theme",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-silver-sound-theme/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-silver-sound-theme/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "oxygen": {
-    "hash": "sha256-piPzv/0RXWa05xFAbILYqLqH4zF+2RsYUryplasoIy8=",
+    "hash": "sha256-DhS947dtkLIWJwLH0wqx5+NbzvdV0/ppLGzviT6VUpI=",
     "repo": "sonic-oxygen",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-oxygen/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-oxygen/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "oxygen-icons": {
-    "hash": "sha256-Bz5hq2PbeyXmDTzbt/3xKDku5xQINrvPc7uFe0DYTvI=",
+    "hash": "sha256-x3CVkt/pigwuR3IGzxi/UmuwoWuZ9PmqTlUUWpw9xzo=",
     "repo": "sonic-oxygen-icons",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-oxygen-icons/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-oxygen-icons/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "oxygen-sounds": {
-    "hash": "sha256-BRwhDUgDcQ43KWNhaTLPZcARMDnjWIAi4Xq2SAO+8ck=",
+    "hash": "sha256-V3g1EjJ4qK/3jrIRKZP0O0PcFCmgw3OMH2LknXw70Z0=",
     "repo": "sonic-oxygen-sounds",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-oxygen-sounds/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-oxygen-sounds/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-activities": {
-    "hash": "sha256-jimaYm7DJwgjL4j8LJsw0c/SF8TpzV6/BQ4iNxExbjU=",
+    "hash": "sha256-kX90134JblYvmHGjX/KBK/vWKa13O0yT9aoS8rydBzk=",
     "repo": "sonic-activities",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-activities/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-activities/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-activities-stats": {
-    "hash": "sha256-qF1dlpf2UzbWvM9jLJuB4n/baqgghyP3OnGkPJq65rw=",
+    "hash": "sha256-xkumJLOOdfS4V6hiTpJFkQcJ0V18Zejf6r3ktBiUkaE=",
     "repo": "sonic-activities-stats",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-activities-stats/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-activities-stats/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-browser-integration": {
-    "hash": "sha256-WO4iLxcCmdJJ0RuG7nZMfWSRwsjLFubHDbpK0AbPWEM=",
+    "hash": "sha256-XIOy8yeJPfc+SVgCSVGf2Ub0Fx/JCsR4axD3z6PLsbA=",
     "repo": "sonic-browser-integration",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-browser-integration/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-browser-integration/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-desktop": {
-    "hash": "sha256-D/CVebVrUjg7ssc8x0g+WrxwQ3gTLSxwI3g3jBYPVg0=",
+    "hash": "sha256-EBBrWl5hrNnadOLB5hMTZlFfSziAK8d9SgZkkzU9OD8=",
     "repo": "sonic-desktop-interface",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-desktop-interface/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-desktop-interface/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-disks": {
-    "hash": "sha256-GW+MZoSSHxBIDlauP1edC0AMt3uvgBZEnNkLIRUep7M=",
+    "hash": "sha256-DtEVsAB3pTwqQh0ep3iNtuhtE+snTvysXaf0KQOjvKA=",
     "repo": "sonic-disks",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-disks/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-disks/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-firewall": {
-    "hash": "sha256-JTMTiALmNSnTOv+wthQhhtPOW65cpAfd/fHOTMClVNA=",
+    "hash": "sha256-82GvK/Om0jixek07YPBPAwDHK6KygAKJNwVWw1aNx+c=",
     "repo": "sonic-firewall",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-firewall/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-firewall/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-integration": {
-    "hash": "sha256-VWgtOHCB/SeJU0UMoT1A1Jntd9xNTt4zTSnVtMNo6T0=",
+    "hash": "sha256-iqSWQx3iX8Biy8j1c32ghX/HHqdVynsQXZYxrnTNc8c=",
     "repo": "sonic-qt-theme-bridge",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-qt-theme-bridge/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-qt-theme-bridge/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-keyboard": {
-    "hash": "sha256-xvnDB6F8YOoWkNhRjrT9QW2vPsQbiXPT4mS6xEaN/Io=",
+    "hash": "sha256-T9sVEtLAsHIMmOf35Zi35a7ftB2qQxsCZPmo7h4wIjU=",
     "repo": "sonic-keyboard",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-keyboard/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-keyboard/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-nm": {
-    "hash": "sha256-7CYcQowomhwU9QkxmV2AQhmNfr5fIBHTit+Kw6zs8bU=",
+    "hash": "sha256-IqVelxxaOnVKxJDlG2tRbamYNFCSwPGRQ2huIdcxH6M=",
     "repo": "sonic-network-manager",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-network-manager/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-network-manager/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-pa": {
-    "hash": "sha256-Sbl2o0OOGrqxDHF6edkCPcHBlzhBrLsv62K49s325mk=",
+    "hash": "sha256-nPzWi2SWdOxxPgQqS645c1ponHGFKACb04Mf02lZoAA=",
     "repo": "sonic-audio-applet-pulse",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-audio-applet-pulse/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-audio-applet-pulse/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-sdk": {
-    "hash": "sha256-rJPXWQd2l83+kZJxxTrYk79BAyLk7nsrcpDBrqEfA0w=",
+    "hash": "sha256-fMYX1hUMOjDKeuRk6SfP958hKEbiUATsMLykpEbVLyI=",
     "repo": "sonic-theme-sdk",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-theme-sdk/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-theme-sdk/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-systemmonitor": {
-    "hash": "sha256-U7vPzs8fHOPfZ1amGM0xx6v+a47XoFwjD992M0ZzweU=",
+    "hash": "sha256-6QtsQjzr8atfj5v4M0oAhADxu4aR0gKVubZIoO56wBw=",
     "repo": "sonic-system-monitor",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-system-monitor/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-system-monitor/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-thunderbolt": {
-    "hash": "sha256-QoSKdiz7VDz/yNTbbeEYGLBJYjJ21LuecfL8/zTqhhs=",
+    "hash": "sha256-J6A44AEZ2BGYKF67iO0EI0pT5rDuYeS6KmVwiB80wPY=",
     "repo": "sonic-thunderbolt",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-thunderbolt/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-thunderbolt/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-vault": {
-    "hash": "sha256-rPIrPEvRrkI0gVHbh3FuCWve9dEzUUcP7u2JmZGEuvo=",
+    "hash": "sha256-JFQ7tnaEK7+LexHvtNOlPddrjdKZyjAYiudeRojmc5Y=",
     "repo": "sonic-vault",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-vault/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-vault/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-welcome": {
-    "hash": "sha256-OCym/QOtSVARGsrWKiTskDpqO1i70P5WEBr0UBGhHEk=",
+    "hash": "sha256-kqaFwIiOlRpl1ONtvZmR4c42XtZrZ81roUPZHo5geJw=",
     "repo": "sonic-welcome-center",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-welcome-center/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-welcome-center/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-workspace": {
-    "hash": "sha256-S0iC0s065ZinhJuCFN/w9YDkqAAJF6kfqf4XmJlZx/E=",
+    "hash": "sha256-PmEQBxdNAqbMoOEHMRNeqYsJlOYMuFVtfC1f5QwI1ik=",
     "repo": "sonic-workspace",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-workspace/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-workspace/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma-workspace-wallpapers": {
-    "hash": "sha256-aVgrGWJk7TjaLkxNB5B1Dru5Xj+axuXcZIn8dtf+Pmc=",
+    "hash": "sha256-pg0YZibfzRUwFbv2lP240tQVW6qO+qMjAiKrI2GMGUw=",
     "repo": "sonic-workspace-wallpapers",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-workspace-wallpapers/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-workspace-wallpapers/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "plasma5support": {
-    "hash": "sha256-bZhgPW7AgmvR+3NIoV5z2QEf0gNfA72l+OVSENYrJO0=",
+    "hash": "sha256-hQBP5ogycOPtMZxkZx+B9cuW1q3ua375T59eUorQOhs=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/plasma5support-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/plasma5support-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "polkit-kde-agent-1": {
-    "hash": "sha256-DWWGqpI8mls9rgTBz8wUvM83OU+dsFmPZQzOpJH52UU=",
+    "hash": "sha256-7Qmu97UaEip/WJT5ZkydogshWOHZ01QVAqWZUwseCtA=",
     "repo": "sonic-polkit-agent",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-polkit-agent/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-polkit-agent/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "powerdevil": {
-    "hash": "sha256-x7ijypPXYCArSXMRMD+jBdZecAhnrAAaU5D6xE3lBO8=",
+    "hash": "sha256-68QGZzpKWy1M1Q7LN6hCX58w6wLfwjbRHxjBK8OUIA4=",
     "repo": "sonic-power-management",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-power-management/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-power-management/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "print-manager": {
-    "hash": "sha256-B6mFllgzV+ruth5blAW6ZNKe6cnIVOsJGdnZnYpTWw8=",
+    "hash": "sha256-q9dYmplH62tZ+QWie7tJogCE+5NelsgEjTmAwkV5MWs=",
     "repo": "sonic-print-management",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-print-management/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-print-management/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "prison": {
-    "hash": "sha256-CpWigQCCufEvYazWDLMV2+aqycHTtfSggyZp/kiy5Us=",
+    "hash": "sha256-6f9X8ZZfLfL9XY9G4/FB0iJmVDc/514cple6wI0dvK4=",
     "repo": "sonic-frameworks-barcode",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-barcode/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-barcode/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "purpose": {
-    "hash": "sha256-ZGqWF+pVcRSm/5huapQzpTH2KJW9rc8/GfQZGotM/PQ=",
+    "hash": "sha256-7UH7pM3z0nmMp2ckv60BVQFUJuYtxbgASCUlurlaOug=",
     "repo": "sonic-frameworks-purpose",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-purpose/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-purpose/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "qqc2-breeze-style": {
-    "hash": "sha256-Hrr7kHNQ48Q/iULEFF4jnTxG9pFrb/1buwITjnaAVZs=",
+    "hash": "sha256-DBnLeAu59Sg4k1pDxk8K72KROhg1hwjxJ3vabLifcwE=",
     "repo": "sonic-frameworks-quick-silver-style",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-silver-style/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-silver-style/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "qqc2-desktop-style": {
-    "hash": "sha256-9wCjHxkaFrdhhlcgt38awQ55mUCix2W1DJFwbD8aW3o=",
+    "hash": "sha256-xBuCMyMUh6sgNtW4w4NGM7N/0LB4jF3T0sDswImMrBc=",
     "repo": "sonic-frameworks-quick-desktop-style",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-desktop-style/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-quick-desktop-style/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "sddm-kcm": {
-    "hash": "sha256-3NLN8SEOEuqtePiIGdNqIeBVc5OfF2VVLE9XR30QAD4=",
+    "hash": "sha256-YkXCSun/iMBvOxPi727GLQ++B7k6GBuypcjEQJykTRM=",
     "unpack": false,
-    "url": "mirror://kde/stable/plasma/6.8.2/sddm-kcm-6.8.2.tar.xz",
-    "version": "6.8.2"
+    "url": "mirror://kde/stable/plasma/6.8.4/sddm-kcm-6.8.4.tar.xz",
+    "version": "6.8.4"
   },
   "silver": {
-    "hash": "sha256-IQ/5ue0H3evrBs864tHW9THKXUTI7j79PUEzYZd8rx0=",
+    "hash": "sha256-Lt17bSjG0YHzt4esqYMgaMCjjEvFiaW8fJ7x2o2Lnhs=",
     "repo": "sonic-silver",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-silver/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-silver/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "solid": {
-    "hash": "sha256-qPHEE+Yx4nlrKJ1HAvD3mgTDxUMliBlqRz7OO4BpVMg=",
+    "hash": "sha256-M+jsuH59TD6k5lmcmmb2Hpc8UwaaLwBzibvE5Rq1Z7g=",
     "repo": "sonic-frameworks-device-integration",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-device-integration/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-device-integration/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "sonic-ipc": {
-    "hash": "sha256-OTkC2LbMpYO7y3jhV1X0Ehupo6rGUc811qYAC7abl0U=",
+    "hash": "sha256-s1eZkR+XkPjNdf51vHy6iXQysdxGhI7WQlbmJR/CG4Q=",
     "repo": "sonic-frameworks-ipc",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-ipc/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-ipc/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "sonic-logging": {
-    "hash": "sha256-lUtOQEH+uU2StZP7RgLNmjpIZ7qEOdiSzrJQaqULiyM=",
+    "hash": "sha256-sh1AKsoKA+0tgM5ybu87A8/ZHQyETZgkK/AcyHj0To0=",
     "repo": "sonic-frameworks-logging",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-logging/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-logging/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "sonnet": {
-    "hash": "sha256-2CplsyvS9ISxtudC6Dmbi5H576g6NGft8Df8G4xYsoI=",
+    "hash": "sha256-aiyEBE94RPDuyjYScCeEIdxbpPIf/xPhVjrEWoCivo4=",
     "repo": "sonic-frameworks-spell-check",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-spell-check/archive/refs/tags/6.31.0.1.tar.gz",
-    "version": "6.31.0.1"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-spell-check/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "spectacle": {
-    "hash": "sha256-rjsG27/mVqcA2W7UKCcgw/4d1tSHPU2dl6jPThK90VI=",
+    "hash": "sha256-FGjfdHz1Xzj3fz+uHHhceocMQjObja1R1DD0WgZlsj0=",
     "repo": "sonic-screenies",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-screenies/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-screenies/archive/refs/tags/6.8.4.1.tar.gz",
+    "version": "6.8.4.1"
   },
   "syndication": {
-    "hash": "sha256-zfyCDn1gX0PTS5u6RSiZm9YG4BVATKnJwE7dQCGDlRI=",
+    "hash": "sha256-7VNVDg446/Ip55U1SmmYf8Ppeu4ISw8R69b7kPJL5MA=",
     "repo": "sonic-frameworks-feeds",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-feeds/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-feeds/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "syntax-highlighting": {
-    "hash": "sha256-glu+uEoqtw0HeRUV2GTaFZv9Cc7kqlzioDbO908JDTw=",
+    "hash": "sha256-wsnTw0KhqrIxmbFdEgAA8E7NJqZ9VwO/Fvr06P03Wpg=",
     "repo": "sonic-frameworks-syntax-highlighting",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-frameworks-syntax-highlighting/archive/refs/tags/6.31.0.tar.gz",
-    "version": "6.31.0"
+    "url": "https://github.com/Sonic-DE/sonic-frameworks-syntax-highlighting/archive/refs/tags/6.33.0.tar.gz",
+    "version": "6.33.0"
   },
   "systemsettings": {
-    "hash": "sha256-NnDeTcxM3SdNObs9Omd2Rk42CdpOjvY2s6863B7egQw=",
+    "hash": "sha256-ZV5xrDjA8qStKtY1IEkNlcMuP0aqXcNqx9lt1sYPTRM=",
     "repo": "sonic-system-settings",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/sonic-system-settings/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/sonic-system-settings/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   },
   "threadweaver": {
-    "hash": "sha256-SmWUTcyhJnKs5tVKSLOpk9S0a2CVEGMWw6leyuavmQY=",
+    "hash": "sha256-OYmHL0KX3oM+8JnJtXji6AGZYACqvXXPEGkbL/z2AxU=",
     "unpack": false,
-    "url": "mirror://kde/stable/frameworks/6.31/threadweaver-6.31.0.tar.xz",
-    "version": "6.31.0"
+    "url": "mirror://kde/stable/frameworks/6.33/threadweaver-6.33.0.tar.xz",
+    "version": "6.33.0"
   },
   "xdg-desktop-portal-kde": {
-    "hash": "sha256-20aVRWFoPseQ7Acg497tLADXJoBZGJMh0pCeu+RWMI0=",
+    "hash": "sha256-QtVTH6R5ssFmDNK10eaj/tWeLJUGxaYXphTh+LnJZL4=",
     "repo": "xdg-desktop-portal-sonicde",
     "unpack": true,
-    "url": "https://github.com/Sonic-DE/xdg-desktop-portal-sonicde/archive/refs/tags/6.8.2.tar.gz",
-    "version": "6.8.2"
+    "url": "https://github.com/Sonic-DE/xdg-desktop-portal-sonicde/archive/refs/tags/6.8.4.tar.gz",
+    "version": "6.8.4"
   }
 }

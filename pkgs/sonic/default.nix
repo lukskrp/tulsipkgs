@@ -20,6 +20,7 @@
   xmessage,
   aha,
   clinfo,
+  dbus,
   dmidecode,
   iproute2,
   libdisplay-info,
@@ -100,11 +101,6 @@ kdePackages.overrideScope (
     sonic-logging = final.callPackage ./sonic-logging.nix { };
     sonic-ipc = final.callPackage ./sonic-ipc.nix { };
 
-    # Sonic's ECM 6.31 predates KDE's search of the QML import path (6.32).
-    extra-cmake-modules = prev.extra-cmake-modules.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ./ecm-qml-import-path.patch ];
-    });
-
     kde-find-modules = final.callPackage ./kde-find-modules.nix {
       kdeEcm = kdePackages.extra-cmake-modules;
     };
@@ -117,6 +113,12 @@ kdePackages.overrideScope (
     })
   )
   // {
+
+    # Sonic's kwallet 6.33 configures ksecretd/autotests unconditionally and looks
+    # for dbus-run-session at configure time.
+    kwallet = withSonicLogging.kwallet.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ dbus ];
+    });
 
     kdecoration = withSonicLogging.kdecoration.overrideAttrs (old: {
       buildInputs = (old.buildInputs or [ ]) ++ [ final.qtdeclarative ];
@@ -231,6 +233,8 @@ kdePackages.overrideScope (
 
     # The X11 session (sonicde.desktop) instead of KDE's Wayland one.
     plasma-workspace = withSonicLogging.plasma-workspace.overrideAttrs (old: {
+      # 6.8.4: kcms/users includes SonicPolkitAgent/PolkitAgentIpc.h from sonic-polkit-agent.
+      buildInputs = (old.buildInputs or [ ]) ++ [ final.polkit-kde-agent-1 ];
       # nixpkgs' store paths for the tools it runs, without the hunk for KDE's
       # Wayland-only plasma-setup-xwayland (which Sonic does not have).
       patches = [

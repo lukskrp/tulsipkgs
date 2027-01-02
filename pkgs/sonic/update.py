@@ -105,9 +105,9 @@ def prefetch(url: str, unpack: bool) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--builder", help="a sonicde-builder checkout (cloned if absent)")
-    ap.add_argument("--plasma", default="6.8.2", help="SonicDE's Plasma release")
-    ap.add_argument("--gear", default="26.08.3", help="SonicDE's Gear (apps) release")
-    ap.add_argument("--frameworks", default="6.31.0", help="SonicDE's Frameworks release (its own libraries)")
+    ap.add_argument("--plasma", default="6.8.4", help="SonicDE's Plasma release")
+    ap.add_argument("--gear", default="26.12.0", help="SonicDE's Gear (apps) release")
+    ap.add_argument("--frameworks", default="6.33.0", help="SonicDE's Frameworks release (its own libraries)")
     a = ap.parse_args()
 
     builder = a.builder
