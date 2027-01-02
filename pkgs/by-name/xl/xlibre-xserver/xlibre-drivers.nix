@@ -25,6 +25,7 @@ lib.mapAttrs (
       inherit (d) tag hash;
     };
     patches = d.patches or old.patches or [ ];
+    postPatch = (old.postPatch or "") + lib.optionalString (d.touchNews or false) "\ntouch NEWS\n";
     # The forks install into xorg-server.pc's `moduledir`, which is the server's own
     # store path; install into the same per-ABI layout in the driver's output instead
     # (XLibre's loader looks in <ModulePath>/xlibre-<major>/ first). Meson builds

@@ -32,7 +32,7 @@
   xf86-video-nested = { version = "25.0.0"; tag = "xlibre-xf86-video-nested-25.0.0"; hash = "sha256-GPmow0G6XvzoWqBHvp3JI6o682gpLPzma4vbOPi1eMg="; };
   xf86-video-nouveau = { version = "25.0.1"; tag = "xlibre-xf86-video-nouveau-25.0.1"; hash = "sha256-UOnAStqhcv1SlrDTBdyMVbSmrpn9TIiFjWcJ1xy/INg="; };
   xf86-video-nv = { version = "25.0.0"; tag = "xlibre-xf86-video-nv-25.0.0"; hash = "sha256-A2NWeknO0djqoSoP8hGu/tPMKc2NJi812VKkTISSkXo="; };
-  xf86-video-omap = { version = "25.0.1"; tag = "xlibre-xf86-video-omap-25.0.1"; hash = "sha256-w0Km3RXIIIWcjDb4VdiVgTMH3hXQki/2YKSu972DAfw="; };
+  xf86-video-omap = { version = "25.0.1"; tag = "xlibre-xf86-video-omap-25.0.1"; hash = "sha256-w0Km3RXIIIWcjDb4VdiVgTMH3hXQki/2YKSu972DAfw="; touchNews = true; };
   xf86-video-openchrome = { version = "25.0.0"; tag = "xlibre-xf86-video-openchrome-25.0.0"; hash = "sha256-QPYEJsX2/UW095pakDm6d6nx1NPev9J/xwP6JiXQtRE="; serverM4 = true; };
   xf86-video-qxl = { version = "25.0.0"; tag = "xlibre-xf86-video-qxl-25.0.0"; hash = "sha256-CHqmOehS01JZAtp4pGU7j6mR2ccqI6w2TpK2hhd/XR0="; };
   xf86-video-r128 = { version = "25.0.0"; tag = "xlibre-xf86-video-r128-25.0.0"; hash = "sha256-S4Xfd83OdveAU38L+mPr6BbTJ9ko/lMrVqFb/rNmJ34="; };
