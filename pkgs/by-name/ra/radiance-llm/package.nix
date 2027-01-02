@@ -21,6 +21,7 @@
   ],
 }:
 
+lib.warn "radiance-llm is deprecated and will be removed in the next TulsiOS release (upstream codeberg.org/StillDeadcode/radiance is no longer available)." (
 stdenv.mkDerivation (finalAttrs: {
   # `radiance` is kept for a removed, unrelated lighting simulator (aliases.nix).
   pname = "radiance-llm";
@@ -88,3 +89,4 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
   };
 })
+)
