@@ -60,7 +60,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xlibre-xserver";
-  version = "25.1.11";
+  version = "25.1.12";
 
   outputs = [
     "out"
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "X11Libre";
     repo = "xserver";
     tag = "xlibre-xserver-${finalAttrs.version}";
-    hash = "sha256-WiI5pijPPMfW+857knrla6QX2yH8KY1m3Up2D0ssmgQ=";
+    hash = "sha256-SRDzx+wlMrH6Iog6RLyZNj32KM0wrnRTsqYWgaRY/sE=";
   };
 
   strictDeps = true;
