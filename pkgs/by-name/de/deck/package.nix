@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "deck";
-  version = "1.70.1";
+  version = "1.72.0";
 
   src = fetchFromGitHub {
     owner = "Kong";
     repo = "deck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3HNweV7R8hN1Yvy+sjsyCilU7phGuSaTytM0Pr6ghxc=";
+    hash = "sha256-2Sk1D/csqPUYIh6V6YJzCaMZ04I0brVhQpZAuB0llHo=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
   ];
 
   proxyVendor = true; # darwin/linux hash mismatch
-  vendorHash = "sha256-nt1vmEjHt+XFINcSGxyHgb7ljA9y26bqS1/ACWjBMEw=";
+  vendorHash = "sha256-OafeCGFSCgf9gwPp4vkEFe6l1G8LnLzZDBL8RlAlctY=";
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd deck \

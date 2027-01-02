@@ -1,4 +1,25 @@
 {
+  "module-services-cleanuparr": [
+    "index.html#module-services-cleanuparr"
+  ],
+  "module-services-cleanuparr-basic-usage": [
+    "index.html#module-services-cleanuparr-basic-usage"
+  ],
+  "module-services-cleanuparr-environment": [
+    "index.html#module-services-cleanuparr-environment"
+  ],
+  "module-services-cleanuparr-network": [
+    "index.html#module-services-cleanuparr-network"
+  ],
+  "module-services-cleanuparr-postgresql": [
+    "index.html#module-services-cleanuparr-postgresql"
+  ],
+  "module-services-cleanuparr-storage": [
+    "index.html#module-services-cleanuparr-storage"
+  ],
+  "module-edgepad": [
+    "index.html#module-edgepad"
+  ],
   "module-services-jellystat": [
     "index.html#module-services-jellystat"
   ],
@@ -403,6 +424,9 @@
   "modular-service-composition": [
     "index.html#modular-service-composition"
   ],
+  "modular-service-identity": [
+    "index.html#modular-service-identity"
+  ],
   "modular-service-migration": [
     "index.html#modular-service-migration"
   ],
@@ -534,6 +558,9 @@
   ],
   "sec-mattermost-plugins-build": [
     "index.html#sec-mattermost-plugins-build"
+  ],
+  "sec-mattermost-plugins-lockfile": [
+    "index.html#sec-mattermost-plugins-lockfile"
   ],
   "sec-nixos-test-wifi": [
     "index.html#sec-nixos-test-wifi"
@@ -836,6 +863,18 @@
   ],
   "sec-gpu-accel-common-issues-mixing-nixpkgs": [
     "index.html#sec-gpu-accel-common-issues-mixing-nixpkgs"
+  ],
+  "sec-neovim": [
+    "index.html#sec-neovim"
+  ],
+  "sec-neovim-install": [
+    "index.html#sec-neovim-install"
+  ],
+  "sec-neovim-configure": [
+    "index.html#sec-neovim-configure"
+  ],
+  "sec-neovim-plugins": [
+    "index.html#sec-neovim-plugins"
   ],
   "sec-xfce": [
     "index.html#sec-xfce"
@@ -2539,11 +2578,9 @@
   "sec-nixos-test-interactive-graphical": [
     "index.html#sec-nixos-test-interactive-graphical"
   ],
-  "sec-nixos-test-shell-access": [
-    "index.html#sec-nixos-test-shell-access"
-  ],
   "sec-nixos-test-ssh-access": [
-    "index.html#sec-nixos-test-ssh-access"
+    "index.html#sec-nixos-test-ssh-access",
+    "index.html#sec-nixos-test-shell-access"
   ],
   "sec-nixos-test-port-forwarding": [
     "index.html#sec-nixos-test-port-forwarding"
@@ -3079,6 +3116,9 @@
   ],
   "module-garm-providers": [
     "index.html#module-garm-providers"
+  ],
+  "module-garm-provision": [
+    "index.html#module-garm-provision"
   ],
   "module-garm-reachability": [
     "index.html#module-garm-reachability"

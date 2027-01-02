@@ -3,7 +3,7 @@
   buildPythonPackage,
   click,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   flit-scm,
   pygments,
   pytest-cov-stub,
@@ -12,18 +12,18 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ssdp";
-  version = "1.4.0";
+  version = "1.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codingjoe";
     repo = "ssdp";
     tag = finalAttrs.version;
-    hash = "sha256-FwauyVDNTgWlXe6Sm6XNoZ6RMLSV6alq+mVCfVs0vLI=";
+    hash = "sha256-h+wF86epdcpgAjMVTJuzJwBPfmdTCzgzGWoMggbPLgE=";
   };
 
   build-system = [
-    flit-core
+    flit-core_3
     flit-scm
   ];
 

@@ -92,8 +92,12 @@ stdenv.mkDerivation (
         --replace-fail '/usr/bin/Xwayland' '${lib.getExe xwayland}'
     ''
     # MirCookie code needs cstdint header, was previously getting implicitly pulled in
+    # Nettle 4.x dropped the size argument to *_digest functions. Only used in mircookie.
     + lib.optionalString (lib.strings.versionOlder version "2.17.0") ''
       sed -i -e '/#define MIR_SERVER_H_/a #include <cstdint>' src/include/server/mir/server.h
+
+      substituteInPlace src/cookie/authority.cpp \
+        --replace-fail 'hmac_sha256_digest(&ctx, mac.size()' 'hmac_sha256_digest(&ctx'
     ''
     + lib.optionalString (lib.strings.versionOlder version "2.18.0") ''
 
@@ -165,13 +169,15 @@ stdenv.mkDerivation (
       yaml-cpp
       lttng-ust
       libgbm
-      nettle
       udev
       wayland
       libx11
       libxcursor
       xorgproto
       xwayland
+    ]
+    ++ lib.optionals (lib.strings.versionOlder version "2.17.0") [
+      nettle
     ]
     ++ lib.optionals (lib.strings.versionAtLeast version "2.18.0") [
       libapparmor

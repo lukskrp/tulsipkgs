@@ -17,16 +17,21 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moon";
-  version = "2.6.7";
+  version = "2.6.10";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "moon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GVrf3+tCMBNriMBtYpA8TS7dNDvQB5PLjHO/ZqHSCUY=";
+    hash = "sha256-jwDiGEBe215nbhti0+NQZCDZbqDxiX5pSYbSOqPFuR0=";
   };
 
-  cargoHash = "sha256-lz4afjYvvR1JAQXQn3xMw3vO5foO44zGRuW7gtwcvko=";
+  cargoHash = "sha256-+HrtqqHrOwH5qEreqH+xHDBgNX5xyUXZGIAIKpdWtu0=";
+
+  # Fix build with rust >= 1.100, backport of https://github.com/tjtelan/git-url-parse-rs/pull/84
+  postPatch = ''
+    patch -p1 -d $cargoDepsCopy/*/git-url-parse-0.6.0 < ${./git-url-parse-dyn-parser.patch}
+  '';
 
   env = {
     RUSTFLAGS = "-C strip=symbols";
@@ -53,6 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd moon \
         --bash <(${emulator} $out/bin/moon completions --shell bash) \
         --fish <(${emulator} $out/bin/moon completions --shell fish) \
+        --nushell <(${emulator} $out/bin/moon completions --shell nushell) \
         --zsh <(${emulator} $out/bin/moon completions --shell zsh)
     ''
   );

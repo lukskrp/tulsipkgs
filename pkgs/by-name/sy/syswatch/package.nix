@@ -9,18 +9,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "syswatch";
-  version = "0.14.6";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "matthart1983";
     repo = "syswatch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IFXcRbw0eMGcbO817WEXpSN3ta9snPgysKhBb92WTmA=";
+    hash = "sha256-0f/172zyVK9p/lNDmVBxKXHkMNMo+KKVh4HsPkrWNss=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-GQMSrKKIDzfXmdzJ/PokOJIhD2lcubxN78WbQ32PGqE=";
+  cargoHash = "sha256-ABW2S+fPIOViDea1edSc4DzKoDdwZPy5lyuchgLvGj8=";
 
   nativeBuildInputs = [ pkg-config ];
 

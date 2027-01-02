@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "superlight";
-  version = "1.0.4";
+  version = "1.0.11";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "superlight";
     tag = finalAttrs.version;
-    hash = "sha256-ZS+NmjU7nOkh9i96aZWOon7K21zIBLQrvPVa1IcZkWs=";
+    hash = "sha256-sAXoST3oijcx2HK7zrKZW0MOKyfxWONfpVpQLwKBj/g=";
   };
 
   strictDeps = true;

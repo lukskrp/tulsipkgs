@@ -1,54 +1,49 @@
 {
   _experimental-update-script-combinators,
+  aws-lc,
   bash,
+  bubblewrap,
   cmake,
   fetchFromGitHub,
-  pkg-config,
   lib,
-  libevdev,
-  libgbm,
   libGL,
+  libgbm,
   libopus,
   libx11,
   libxkbcommon,
   libxres,
+  makeBinaryWrapper,
   nix-update-script,
+  pipewire,
+  pkg-config,
   rustPlatform,
   shaderc,
+  sqlite,
   stdenv,
   versionCheckHook,
   vulkan-loader,
-  aws-lc,
-  sqlite,
+  wireplumber,
   writableTmpDirAsHomeHook,
+  xwayland,
 }:
 
 let
-  # Fetch the C++ sources of inputtino explicitly since the inputtino-sys crate requires them to be present.
-  # Revision matches Cargo.lock
-  inputtino-src = fetchFromGitHub {
-    owner = "games-on-whales";
-    repo = "inputtino";
-    rev = "d28ec79eb63324e68d73a7de22bcb5ff0a6f6bf8";
-    hash = "sha256-xzDsJggQVX5e1twwNvqw5hDXei6OMYA4s5zU4zfp/H0=";
-  };
-
   wsiArch = stdenv.hostPlatform.uname.processor;
 
   ferriscope-wsi = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "ferriscope-wsi";
-    version = "0.2.2";
+    version = "0.6.3";
 
     src = fetchFromGitHub {
       owner = "hgaiser";
       repo = "ferriscope";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-f0yhxc3kNgnx2Iklrb+vNoGXS3WIzJEyOkxQjkAQ1Qw=";
+      hash = "sha256-UpMfWUMQ5qxoBu2SvrbOMdvJLh86coF35XahMy8ea/c=";
     };
 
     __structuredAttrs = true;
 
-    cargoHash = "sha256-hAE3eEX59c0l+nWwhsAXtLFlkqcBCvvJFS+6Bk7aLMs=";
+    cargoHash = "sha256-dUtULcc0JN593N5i4ZY00Y/6fUYbNjq3ECpfJnarTKQ=";
 
     nativeBuildInputs = [
       pkg-config
@@ -93,26 +88,32 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moonshine";
-  version = "0.19.2";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "hgaiser";
     repo = "moonshine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/oF/aM8/NPHGelFEZHajK0VSFAiHr23OicJSj6KPR3s=";
+    hash = "sha256-brJhSDuT1JqQCNMHEH2FNesERLT4VJaXoAVylCdNbSw=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-iGU1aAs7tPdsFYZ0juHbF4sAbqLVJeoK4Tg7usQz2zA=";
+  cargoHash = "sha256-uqobp+QzKMKiFDoLeeqBey/OiZP8WHlkBaScWLXlnyQ=";
 
   cargoBuildFlags = [
     "-p"
     "moonshine"
   ];
 
+  checkFlags = [
+    # no sysfs in the nix sandbox
+    "--skip=sandbox::devices::tests::finds_the_sysfs_folder_of_a_node"
+  ];
+
   nativeBuildInputs = [
     cmake
+    makeBinaryWrapper
     pkg-config
     rustPlatform.bindgenHook
   ];
@@ -120,28 +121,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     bash
-    libevdev
     libgbm
     libopus
     libxkbcommon
+    pipewire
     shaderc
     sqlite
   ];
 
   postPatch = ''
-    grep -q 'inputtino#${inputtino-src.rev}' Cargo.lock || {
-      echo "ERROR: inputtino revision needs update (must match Cargo.lock)"
-      exit 1
-    }
-
     grep -q 'hgaiser/ferriscope/${ferriscope-wsi.src.tag}' flake.nix || {
-      echo "ERROR: ferriscope-wsi tag needs update (must match flake.lock)"
+      echo "ERROR: ferriscope-wsi tag needs update (must match flake.nix)"
       exit 1
     }
-
-    substituteInPlace $cargoDepsCopy/*/inputtino-sys-*/build.rs \
-      --replace-fail 'PathBuf::from("../../../")' 'PathBuf::from("${inputtino-src}")' \
-      --replace-fail 'println!("cargo:rustc-link-lib=c++");' ""
   '';
 
   postInstall = ''
@@ -152,10 +144,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # udev rules for input
     install -Dm644 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
+    install -Dm644 dist/72-moonshine-isolation.rules "$out/lib/udev/rules.d/72-moonshine-isolation.rules"
 
     # polkit rule for sleep inhibitor
     install -Dm644 dist/50-moonshine-inhibit-sleep.rules \
       "$out/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
+    install -Dm644 dist/51-moonshine-power.rules \
+      "$out/share/polkit-1/rules.d/51-moonshine-power.rules"
+
+    # systemd service
+    install -d "$out/lib/systemd/system"
+    substitute \
+      dist/moonshine@.service "$out/lib/systemd/system/moonshine@.service" \
+      --replace-fail /usr/bin/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail 'Group=%i' 'Group=users'
+
+    # startup script used by the systemd service
+    patchShebangs --host dist
+    substitute \
+      dist/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail /usr/bin/moonshine "$out/bin/moonshine"
+    chmod 755 "$out/bin/start-moonshine.sh"
   '';
 
   postFixup = ''
@@ -168,6 +177,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
         libxres
       ]
     } "$out/bin/moonshine"
+
+    # xwayland is effectively mandatory; moonshine *can* technically
+    # run without it, but many games won't work.
+    wrapProgram "$out/bin/moonshine" --prefix PATH : ${
+      lib.makeBinPath [
+        bubblewrap
+        pipewire
+        wireplumber
+        xwayland
+      ]
+    }
   '';
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
@@ -175,7 +195,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  # NOTE: If upstream bumps inputtino, this must be manually updated above
   passthru = {
     inherit ferriscope-wsi;
     updateScript = _experimental-update-script-combinators.sequence [

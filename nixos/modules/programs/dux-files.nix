@@ -51,7 +51,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
     services.dbus.packages = [ cfg.package ];
-    security.polkit.enable = lib.mkDefault true;
 
     systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
 

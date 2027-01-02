@@ -16,7 +16,7 @@
 
 buildPythonPackage rec {
   pname = "typing-validation";
-  version = "2.2.1";
+  version = "2.3.0";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -25,13 +25,10 @@ buildPythonPackage rec {
     owner = "hashberg-io";
     repo = "typing-validation";
     tag = "v${version}";
-    hash = "sha256-zOVMSutuRh3+7hNB36NGBqHToxYD3QohTAMPWQcSjD8=";
+    hash = "sha256-XtIXV56fvomUXdcKvLVIx24IQ/kTxpZccBljvjqKo6c=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "hatchling ==" "hatchling >="
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [
     hatchling

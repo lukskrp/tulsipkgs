@@ -69,8 +69,8 @@ let
     ghc912 = sets.ghc9125;
     ghc914 = sets.ghc9141;
 
-    microhs_0_15 = sets.microhs_0_15_4_0;
-    microhs = sets.microhs_0_15;
+    microhs_0_16 = sets.microhs_0_16_8_0;
+    microhs = sets.microhs_0_16;
   };
 in
 {
@@ -99,7 +99,9 @@ in
         inherit llvmPackages;
       };
 
-      ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix { };
+      ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix {
+        inherit llvmPackages;
+      };
 
       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
 
@@ -237,10 +239,10 @@ in
         );
 
       microhs-boot = callPackage ../development/compilers/microhs/boot.nix {
-        microhs-src = bb.compiler.microhs_0_15_4_0;
+        microhs-src = bb.compiler.microhs_0_16_8_0;
       };
 
-      microhs_0_15_4_0 = callPackage ../development/compilers/microhs/0.15.4.0.nix {
+      microhs_0_16_8_0 = callPackage ../development/compilers/microhs/0.16.8.0.nix {
         inherit (bb.compiler) microhs-boot;
       };
     }
@@ -347,9 +349,9 @@ in
           }
         );
 
-      microhs_0_15_4_0 = callPackage ../development/haskell-modules {
-        buildHaskellPackages = bh.packages.microhs_0_15_4_0;
-        ghc = bh.compiler.microhs_0_15_4_0;
+      microhs_0_16_8_0 = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.microhs_0_16_8_0;
+        ghc = bh.compiler.microhs_0_16_8_0;
         compilerConfig = callPackage ../development/haskell-modules/configuration-microhs.nix { };
         packageSetConfig = bootstrapPackageSet;
       };

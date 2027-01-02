@@ -422,9 +422,9 @@
   };
 
   cue = {
-    version = "0.1.0";
+    version = "0.2.0";
     url = "github:eonpatapon/tree-sitter-cue";
-    hash = "sha256-ujSBOwOnjsKuFhHtt4zvj90VcQsak8mEcWYJ0e5/mKc=";
+    hash = "sha256-pi4q9j5DLp3Fi+jW10UKK667waoIU60FEZKfgJWtumI=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -1248,9 +1248,9 @@
   };
 
   hcl = {
-    version = "1.2.0";
+    version = "2.0.0";
     url = "github:tree-sitter-grammars/tree-sitter-hcl";
-    hash = "sha256-Kq0KtkF6xtZcN2s8KzYGyguJH2iOTlA2WRytZ+KGTUE=";
+    hash = "sha256-MsV1A83ZlLYmTMTSu7gu3/K3qMuVBJHnagRvPLyu2PE=";
     meta = {
       license = lib.licenses.asl20;
     };
@@ -1367,9 +1367,9 @@
   };
 
   hurl = {
-    version = "1.7.0";
+    version = "1.8.0";
     url = "github:pfeiferj/tree-sitter-hurl";
-    hash = "sha256-sQjjx3DGfi0l8/XNOIoyFYAcDpaQOkD4Ics3g6vkgjM=";
+    hash = "sha256-3CUxaokNyayxxZ8u2LVXBmaiVuzCJL5UarE/cKlYVZw=";
     meta = {
       license = lib.licenses.asl20;
       maintainers = with lib.maintainers; [
@@ -1981,9 +1981,9 @@
   };
 
   nickel = {
-    version = "0.5.0";
+    version = "0.6.0";
     url = "github:nickel-lang/tree-sitter-nickel";
-    hash = "sha256-2la/9XxL2dN+rzTotgDXQFz9ktDXQ3Og9svX5Din2zo=";
+    hash = "sha256-dZRoGorgqohPI3QMd6q6zK3Yn8Q2MruxLUJlRSoV4SA=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -3625,9 +3625,9 @@
   };
 
   yaml = {
-    version = "0.7.2";
+    version = "0.8.0";
     url = "github:tree-sitter-grammars/tree-sitter-yaml";
-    hash = "sha256-BX6TOfAZLW+0h2TNsgsLC9K2lfirraCWlBN2vCKiXQ4=";
+    hash = "sha256-4/ZuAhn4YOHCGWfT3q8WIv4pAFUzoJqi1sErCkIPa40=";
     meta = {
       license = lib.licenses.mit;
     };

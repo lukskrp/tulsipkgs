@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sdl_gamecontrollerdb";
-  version = "0-unstable-2026-11-26";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "mdqinc";
     repo = "SDL_GameControllerDB";
-    rev = "01af257a606ebec9b932f274129c383873bbda67";
-    hash = "sha256-WUymi+FbWytOIr4C1tzeS2HrfHmvqOMAfjF3tZmxOXc=";
+    rev = "ad9777100860e892d4970b7061e0efddd08f9f8a";
+    hash = "sha256-7AssxtoyrhHE9Kt2sbIEu7VAV0RexVlL+6aIVd25zKY=";
   };
 
   dontBuild = true;

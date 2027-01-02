@@ -23,13 +23,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "goldendict-ng";
-  version = "26.11.1";
+  version = "26.11.3";
 
   src = fetchFromGitHub {
     owner = "xiaoyifang";
     repo = "goldendict-ng";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HNunTajhr2WobMTJopEOVJ6L5B8+TWiMp+8468oMD4A=";
+    hash = "sha256-g/i8405qdJ3GISommnVJJ5hIfa22ezyTRCNQEYuBu18=";
   };
 
   strictDeps = true;

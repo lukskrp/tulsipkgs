@@ -6,11 +6,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "labymod-launcher";
-  version = "3.2.2";
+  version = "3.2.5";
   src = fetchurl {
     name = "labymod-launcher";
     url = "https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-${finalAttrs.version}-x86_64.AppImage";
-    hash = "sha256-bwr6dNovZnsNpp4uZ15ofuxmvmUwo0LcBqV0ZFvamGI=";
+    hash = "sha256-KR1rwJdv6UBIvPZbOos1XF05bE/Av6AG9zXePcRPr2c=";
   };
 
   extraInstallCommands = ''

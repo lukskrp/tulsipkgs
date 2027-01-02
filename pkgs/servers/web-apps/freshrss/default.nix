@@ -5,31 +5,21 @@
   nixosTests,
   nix-update-script,
   php,
-  writeText,
 }:
 
 stdenvNoCC.mkDerivation rec {
   pname = "FreshRSS";
-  version = "1.31.0";
+  version = "1.31.1";
 
   src = fetchFromGitHub {
     owner = "FreshRSS";
     repo = "FreshRSS";
     rev = version;
-    hash = "sha256-JBiARQlPQ3m1mHELQGMCcJCurDFehEfk9qPf91dYfpo=";
+    hash = "sha256-w2iufl3jBEoW0AA08MCjHQk2ZiU80/mtPafIzAiusOY=";
   };
 
   postPatch = ''
     patchShebangs cli/*.php app/actualize_script.php
-  '';
-
-  # THIRDPARTY_EXTENSIONS_PATH can only be set by config, but should be read from an env-var.
-  overrideConfig = writeText "constants.local.php" ''
-    <?php
-      $thirdpartyExtensionsPath = getenv('THIRDPARTY_EXTENSIONS_PATH');
-      if (is_string($thirdpartyExtensionsPath) && $thirdpartyExtensionsPath !== "") {
-        define('THIRDPARTY_EXTENSIONS_PATH', $thirdpartyExtensionsPath . '/extensions');
-      }
   '';
 
   buildInputs = [ php ];
@@ -41,7 +31,6 @@ stdenvNoCC.mkDerivation rec {
     runHook preInstall
     mkdir -p $out
     cp -vr * $out/
-    cp $overrideConfig $out/constants.local.php
     runHook postInstall
   '';
 

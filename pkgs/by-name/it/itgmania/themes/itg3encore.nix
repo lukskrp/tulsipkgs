@@ -6,13 +6,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "itg3encore";
-  version = "0-unstable-2026-11-21";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "DarkBahamut162";
     repo = "itg3encore";
-    rev = "6a7006c4c9726d302e54ccd6d85a718e03a11d5a";
-    hash = "sha256-AduW2+MhRFxHGXySziuz/IK8cLAjBjUMr62JmUyAiJA=";
+    rev = "211a254acf93c762a1747df2de9763278cd03f6f";
+    hash = "sha256-9V9AJdoD7UjKyyk7rnR7G0pp/H9iuqeo5XkvYcaXLNc=";
   };
 
   postInstall = ''

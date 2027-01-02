@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tmuxai";
-  version = "2.5.0";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "alvinunreal";
     repo = "tmuxai";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ktzmcl5J3YHOoU2wvO3rCHYFlO5rOMtR61n5iMt48KE=";
+    hash = "sha256-9iUvEb7hXRSV14qgpueoPkPM7srZYE5u4Dny8+u077I=";
   };
 
-  vendorHash = "sha256-qIEjJFqdSkHd8+ZyKZL0anG54jmkpCZmvJTsVCzvGBA=";
+  vendorHash = "sha256-zfvirk/2dsyDqv9izaz5x6xOF6OMfZ6z4AIFryft97c=";
 
   ldflags = [
     "-s"

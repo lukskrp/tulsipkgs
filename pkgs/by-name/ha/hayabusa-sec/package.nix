@@ -12,18 +12,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hayabusa-sec";
-  version = "4.5.0";
+  version = "4.7.0";
 
   src = fetchFromGitHub {
     owner = "Yamato-Security";
     repo = "hayabusa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wX8ZbaMDwcAQVORc/8r0JSDdZSqUFC85NCyGj1tpoLc=";
+    hash = "sha256-O7oBNxV06X30LGipZlUzozr9KuT+sbN7ShO693sf8hg=";
     # Include the hayabusa-rules
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-pxR6rQI7DqaKa1XQj1xzb0DaiKLQxMa2Ig97q3DcpMs=";
+  cargoHash = "sha256-1HNO7p4n+ZjDObTjYzoLRTxDA+aolwZvIPkAjdHnBd0=";
 
   nativeBuildInputs = [
     makeWrapper

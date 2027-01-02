@@ -10,11 +10,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "camunda-modeler";
-  version = "5.53.0";
+  version = "5.55.0";
 
   src = fetchurl {
     url = "https://github.com/camunda/camunda-modeler/releases/download/v${version}/camunda-modeler-${version}-linux-x64.tar.gz";
-    hash = "sha256-CIGrxGd2uL0eryLePKs7TmnaoUvc4LMJqUnuCuFhsd0=";
+    hash = "sha256-BCOQGJmof2v52uKMdxBOhRO/6qyKcev7JidjWXFKlOY=";
   };
   sourceRoot = "camunda-modeler-${version}-linux-x64";
 

@@ -7,16 +7,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "gogcli";
-  version = "0.48.2";
+  version = "0.52.0";
 
   src = fetchFromGitHub {
     owner = "openclaw";
     repo = "gogcli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M6Dt5IzpWPbjrJ0Iryeub0l5uCMCxzeyiw1u0drKOK8=";
+    hash = "sha256-f8nks3jBYjDPEQa6SJvcn1TjpuZPi1FRPIM+RihCE7A=";
   };
 
-  vendorHash = "sha256-ZDKRGXRFfjMp1z/aV4gBjmHY8AjCfFU3Ath8t4bwjNA=";
+  vendorHash = "sha256-pblU8zapOhKzlFsUgPxp/WB2+ixny1CjS2pX3OVmrlw=";
 
   subPackages = [ "cmd/gog" ];
 
@@ -41,6 +41,7 @@ buildGo127Module (finalAttrs: {
     maintainers = with lib.maintainers; [
       macalinao
       rschaffar
+      caverav
     ];
     mainProgram = "gog";
   };

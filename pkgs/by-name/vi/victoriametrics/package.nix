@@ -15,13 +15,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "VictoriaMetrics";
-  version = "1.157.0";
+  version = "1.159.0";
 
   src = fetchFromGitHub {
     owner = "VictoriaMetrics";
     repo = "VictoriaMetrics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YZlU8AMmwETC0QwQPnL3RomKrdCTnMJ/KTE9wsXnxko=";
+    hash = "sha256-rVDrSoVdpy5Rmdg4GRvYf9zPjlCv4PYUPWsBFn1wf/w=";
   };
 
   vendorHash = null;
@@ -98,6 +98,7 @@ buildGo127Module (finalAttrs: {
       leona
       shawn8901
       ryan4yin
+      zowoq
     ];
     changelog = "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v${finalAttrs.version}";
     mainProgram = "victoria-metrics";

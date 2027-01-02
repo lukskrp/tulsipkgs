@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "wand";
-  version = "0.7.3";
+  version = "0.7.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "emcconville";
     repo = "wand";
     tag = finalAttrs.version;
-    hash = "sha256-Ckoa1d9Nh5tSQVmrcCkI/Xn/dEYaj/6gyMPnmO/Joao=";
+    hash = "sha256-WhdCyALa6zUSm6TaKrPCE12zNxMWQM/6B10qv+437UA=";
   };
 
   postPatch = ''

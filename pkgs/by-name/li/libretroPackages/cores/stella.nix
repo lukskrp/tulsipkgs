@@ -1,18 +1,31 @@
 {
   lib,
+  stdenv,
+  darwinMinVersionHook,
   fetchFromGitHub,
   mkLibretroCore,
 }:
 mkLibretroCore {
   core = "stella";
-  version = "0-unstable-2026-11-27";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "stella-emu";
     repo = "stella";
-    rev = "640f716035a3386e0ed3d4e38f32398cfcbb7296";
-    hash = "sha256-VnsPIHzeg4pm/bxy21RUs6y/aDqaSG4J6LDkHK45rQ8=";
+    rev = "64e84f89105bc86486ad4cab4039222b254e776d";
+    hash = "sha256-CgWC+rcOLcgqJ1ru0PkYoawyf+8/sJfmTEqSrRAWbSE=";
   };
+
+  # Use the target of nixpkgs
+  postPatch = ''
+    substituteInPlace src/os/libretro/Makefile \
+      --replace-fail '-target x86_64-apple-macos10.13' ""
+  '';
+
+  extraBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    # Floating-point std::from_chars
+    (darwinMinVersionHook "26.0")
+  ];
 
   makefile = "Makefile";
   preBuild = "cd src/os/libretro";

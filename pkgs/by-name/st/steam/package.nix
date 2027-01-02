@@ -50,7 +50,7 @@ let
             file
             lsb-release # not documented, called from Big Picture
             pciutils # not documented, complains about lspci on startup
-            glibc_multi.bin
+            (if stdenv.hostPlatform.isx86_64 then glibc_multi.bin else glibc.bin)
             usbutils # not documented, complains about lsusb on startup (needed for the 'Enter VR Mode' button to appear)
             xdg-utils # calls xdg-open occasionally
             xz
@@ -93,6 +93,10 @@ let
           # prevents log spam from SteamRT GTK trying to load host GIO modules
           unset GIO_EXTRA_MODULES
 
+          # prevents this variable from leaking from wrapper environments,
+          # which causes the system tray icon not to render properly
+          unset GDK_PIXBUF_MODULE_FILE
+
           # udev event notifications don't work reliably inside containers.
           # SDL2 already tries to automatically detect flatpak and pressure-vessel
           # and falls back to inotify-based discovery [1]. We make SDL2 do the
@@ -110,6 +114,7 @@ let
           export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
           export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
           export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
+          export GBM_BACKENDS_PATH=/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm
 
           # Redirect /etc/localtime to our faked location in /usr/share to make pressure-vessel happy
           # See: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245

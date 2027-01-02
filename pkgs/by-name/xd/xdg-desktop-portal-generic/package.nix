@@ -11,13 +11,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xdg-desktop-portal-generic";
-  version = "1.3.0";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "lamco-admin";
     repo = "xdg-desktop-portal-generic";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wuhsqcc/ehVQ9EYEAlRSqMFpEvyBgw+kjypkIOIkt7o=";
+    hash = "sha256-o0UGn39MfjmaTF82/0seGvUHRmk7XvI17gb8byi9dVI=";
   };
 
   __structuredAttrs = true;
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
   '';
 
-  cargoHash = "sha256-XqrdzcGqS1DpAg27EqCsc5GdQ22Y9iOc7bYkDYZh+B0=";
+  cargoHash = "sha256-b93cQ8SsEvWHB9TwCyxnHpUdSYiToJQbfubyA81WFic=";
 
   nativeBuildInputs = [
     pkg-config

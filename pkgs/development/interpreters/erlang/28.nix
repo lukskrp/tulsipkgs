@@ -1,6 +1,6 @@
 genericBuilder:
 
 genericBuilder {
-  version = "28.5.0.9";
-  hash = "sha256-B1WaKO6qCSn/P+c8vShivC1LoRXV/AHGtlG7M7jwWIk=";
+  version = "28.5.0.11";
+  hash = "sha256-EUxsTyZpYPQJURBxyRMQWXmmFRTJwFYKX7e7SSaQ+ho=";
 }

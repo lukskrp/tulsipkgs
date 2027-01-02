@@ -8,16 +8,16 @@
 let
 
   pname = "lens-desktop";
-  version = "2026.11.91422";
+  version = "2026.12.180832";
 
   sources = {
     x86_64-linux = {
       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
-      hash = "sha512-uAD0Ikh6K67mqwDymu0D0MeWL3XBhn+kVSvMPhTWbKnqtiQmDxj1KG21NMw8y+duZMoDQrp5fsR8oneOIA2LQQ==";
+      hash = "sha512-d8URNpx58VhBEKe8O2kqG5d+/o6/RxMd3vIIvGuqkbVRTgGO3USIcfwcPtWverNA3elFiJtJ5ARL/v3xWgO5sw==";
     };
     aarch64-darwin = {
       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest-arm64.dmg";
-      hash = "sha512-MPmq30YrYxTho+FBXFe6eBKWibpaFxFSzxHJSWNbwg+mxKDWnAm3Bki9RmWCuyPoRXdiJktn3uPa/HO1ShwNyQ==";
+      hash = "sha512-0lD60BX5xfDLDjUVcj7yoBdfx2W3Xba7fTxa6IFrUXdEBIoFQfiCmnGkJaougp3qHzR5cSELQDZmbQNAElgOIg==";
     };
   };
 

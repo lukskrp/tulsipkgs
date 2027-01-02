@@ -6,13 +6,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "unordered_dense";
-  version = "5.3.3";
+  version = "5.5.0";
 
   src = fetchFromGitHub {
     owner = "martinus";
     repo = "unordered_dense";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2TLN+HXUmqbBlNhvCpdeU4XdWjoz0++A5WjwVCTKZc4=";
+    hash = "sha256-+eA/r3DrcRfXoxHAY74Baa93hiYBe5h/BBG4ZzhEWs8=";
   };
 
   nativeBuildInputs = [ cmake ];

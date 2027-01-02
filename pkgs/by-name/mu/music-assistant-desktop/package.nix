@@ -33,13 +33,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "music-assistant-desktop";
-  version = "0.8.0";
+  version = "0.8.3";
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "desktop-app";
     tag = finalAttrs.version;
-    hash = "sha256-UvoRsQPoATdpgLe4QTepXU4I36hORNRxQ35lcJTwexc=";
+    hash = "sha256-ywweRmC8k/rulkVXZPu2i9O0QxLvapljSCqXgKxjBFg=";
   };
 
   patches = [
@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
-  cargoHash = "sha256-2pLvJc8+Voikk8h03ybi6QGbC4NaKhzp/PTW4BSX+mQ=";
+  cargoHash = "sha256-f2CfX+AkzLFeY/ij4bA5r9CLnLbmtl9UqSeW5idWgLM=";
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";
@@ -94,6 +94,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gtk3
     webkitgtk_4_1
   ];
+
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 packaging/flatpak/io.music_assistant.Companion.metainfo.xml -t $out/share/metainfo
+  '';
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     gappsWrapperArgs+=(

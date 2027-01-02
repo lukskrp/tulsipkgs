@@ -36,10 +36,20 @@ let
     vulkan-loader
     dbus
   ];
+
+  # harfbuzz-subset-sys compiles HarfBuzz from `../../src` (the repo root, two
+  # levels above the crate), but cargo vendor only copies the crate directory.
+  # Keep this in sync with the harfbuzz rev in Cargo.lock.
+  harfbuzzSrc = fetchFromGitHub {
+    owner = "storytold";
+    repo = "harfbuzz";
+    rev = "f32ed1e548eaa8852bff47e49a90629a013a2faa";
+    hash = "sha256-PlEbAy24wV10hgRVj5hNVA+x9f6nR6ltWKOPC2LTDZw=";
+  };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wordcraft";
-  version = "0.18.1";
+  version = "0.22.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -55,13 +65,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "wordcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n8BQIiX6C3D8pd8pil/reM/ffSW+cPEsI/OuQSUrYus=";
+    hash = "sha256-HDwSACnbaGn5u6m+X6RrKP3XDKxQILS/DZaKz+P7qNY=";
   };
 
-  cargoHash = "sha256-gsiSbjdpjKKtWfYr2xcyLiGWamy7qGGSKOraRvnaVAM=";
+  cargoHash = "sha256-dvm8vSzK6OOTZnbhQKbJ/k3VybYAo/L91xcxPJgd8iQ=";
 
   postPatch = ''
-    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+    # [[patch.unused]] entries in Cargo.toml (egui forks, hayro) break cargo --offline in the sandbox.
+    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider|hayro) = /d' Cargo.toml
+
+    # The vendored harfbuzz-subset-sys compiles HarfBuzz from `../../src`; give it
+    # the source tree that cargo vendor does not copy.
+    cp -R ${harfbuzzSrc}/src "$cargoDepsCopy/src"
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
+    substituteInPlace apps/wordcraft/src/main.rs \
+      --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
   '';
 
   cargoBuildFlags = [

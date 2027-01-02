@@ -1,44 +1,43 @@
 {
   lib,
+  aiohttp,
+  aioresponses,
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
   pytestCheckHook,
   requests,
   requests-mock,
-  xmltodict,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "meteoalarmapi";
-  version = "0.5.0";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mastermc0";
     repo = "meteoalarmapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5GZ5XHZmLcE7y6B2VCPeQDU8JbJl5O8DfYs92mtUtcU=";
+    hash = "sha256-1zQ2flLXNO69E2m2C8AL+TtGnBY7HmtVymmxR73lM3g=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
     requests
-    xmltodict
   ];
+
+  optional-dependencies = {
+    async = [ aiohttp ];
+  };
 
   nativeCheckInputs = [
+    aioresponses
     pytestCheckHook
     requests-mock
-  ];
-
-  disabledTests = [
-    # Attempts a real DNS lookup to simulate a connection failure.
-    "test_server_not_reachable"
-    # Expects a 404 response from the live MeteoAlarm feed.
-    "test_wrong_country_name"
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "meteoalarmapi" ];
 

@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "gambatte";
-  version = "0-unstable-2026-11-20";
+  version = "0-unstable-2026-12-25";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "gambatte-libretro";
-    rev = "138bcbbf311300a271896bf93a76370c72cab339";
-    hash = "sha256-h/50aUT5lejjS6+6xY2gjktV9Ix6MD2KqQaebajbpwM=";
+    rev = "5ab5012179b54dd2f8c142f324d3e714c98cecac";
+    hash = "sha256-vI9K6ZSNl3eQsRVW4wR0R3DcIO29TI4FpNrFPf9zYec=";
   };
 
   meta = {

@@ -16,6 +16,7 @@
   pytest-mock,
   pytestCheckHook,
   python-sbom,
+  python-sbom-backend,
   tenacity,
   tinycss2,
 }:
@@ -30,14 +31,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "turbohtml";
-  version = "1.16.5";
+  version = "1.18.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "turbohtml";
     tag = finalAttrs.version;
-    hash = "sha256-UhGdE/hX5djJunYsUHXdt+KjJnESmbcWTwI0DGRqbC0=";
+    hash = "sha256-RW5Dk28zx2jgC+4ymagc5HZZFcQJpJfWymGxc+zmF/Q=";
   };
 
   postPatch = ''
@@ -45,13 +46,14 @@ buildPythonPackage (finalAttrs: {
     ln -s ${html5lib-tests} tests/html5lib-tests
 
     patchShebangs tools
-
-    substituteInPlace pyproject.toml \
-      --replace-fail "\"patchelf>=0.11; sys_platform=='linux'\"," ""
   '';
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook
+  ];
+
+  pythonRemoveBuildSystem = [
+    "patchelf"
   ];
 
   build-system = [
@@ -59,6 +61,7 @@ buildPythonPackage (finalAttrs: {
     meson-python
     ninja
     python-sbom
+    python-sbom-backend
   ];
 
   pythonImportsCheck = [ "turbohtml" ];

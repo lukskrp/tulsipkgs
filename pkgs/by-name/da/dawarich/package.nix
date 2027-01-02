@@ -33,20 +33,21 @@ stdenv.mkDerivation (finalAttrs: {
   inherit (sources) version;
 
   # Use `applyPatches` here because bundix in the update script (see ./update.sh)
-  # needs to run on the already patched Gemfile and Gemfile.lock.
+  # needs to run on the already patched Gemfile and/or Gemfile.lock.
   # Only patches changing these two files should be here;
   # patches for other parts of the application should go directly into mkDerivation.
   src = applyPatches {
     src = unpatchedSource;
-    patches = [
-      # bundix and bundlerEnv fail with system-specific gems
-      ./0001-build-ffi-gem.diff
-    ];
     postPatch = ''
       substituteInPlace ./Gemfile \
         --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
+    ./0001-reproducible-assets.diff
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp

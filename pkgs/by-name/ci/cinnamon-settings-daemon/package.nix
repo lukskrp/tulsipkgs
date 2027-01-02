@@ -33,13 +33,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-settings-daemon";
   # TulsiOS: Ocimum's patches on top of Cinnamon's release.
-  version = "6.8.1-ocimum.1";
+  version = "6.8.5-ocimum.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-settings-daemon";
-    tag = "6.8.1";
-    hash = "sha256-F+Fr9nRfvUstW3K99yhKvdTng6K7xXYCFHWQ7tzzYZs=";
+    tag = "6.8.5";
+    hash = "sha256-pYAWigtDTbpcnR3wmnV1Ek9VjXWngaIxU19s1dAmSK0=";
   };
 
   patches = [

@@ -2,7 +2,6 @@
   lib,
   stdenv,
   autoPatchelfHook,
-  cacert,
   fetchurl,
   glib,
   libsecret,
@@ -23,15 +22,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "github-copilot-cli";
-  version = "1.0.114";
+  version = "1.0.129";
 
   src = fetchurl {
     url = "https://github.com/github/copilot-cli/releases/download/v${finalAttrs.version}/github-copilot-${finalAttrs.version}-${platform}.tgz";
     hash =
       {
-        "aarch64-darwin" = "sha256-81fsZnnwXhLiOMmeuREvNCk612Jb7cKn55EiyHmIh7s=";
-        "x86_64-linux" = "sha256-6Wh1FfbbI8BeVAP74ff1KD36WPdyQLthrJNb7TnzFyc=";
-        "aarch64-linux" = "sha256-bsIYbHvNPaNHWIxm6+ypIblWi4BLssnISWRHCewzU2w=";
+        "aarch64-darwin" = "sha256-Fbb7Lz6zhGAiHdANbfQL9q5PLwUiIDkZISegppgpPZQ=";
+        "x86_64-linux" = "sha256-ECSnsuUldhc7sHdzoZB404UAEQ9G1y7GsWfeGAIPngM=";
+        "aarch64-linux" = "sha256-JlELMY89Jg8x8RFArRiy1un4gZ42l5PMo8JdH1LFO1g=";
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };
@@ -84,10 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
       --add-flag "$out"/lib/github-copilot-cli/index.js \
       --add-flag --no-auto-update \
       --set-default NODE_NO_WARNINGS 1 \
-      --set-default SSL_CERT_DIR ${cacert}/etc/ssl/certs \
       --prefix PATH : "${lib.makeBinPath [ bash ]}"
   '';
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = ./update.sh;

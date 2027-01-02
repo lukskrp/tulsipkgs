@@ -4,7 +4,7 @@
   beautifulsoup4,
   buildPythonPackage,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pycryptodome,
   pytest-cov-stub,
   pytestCheckHook,
@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiovodafone";
-  version = "3.3.14";
+  version = "3.3.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiovodafone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pzEqiQvc3B4izPRbssEJoo3Kuwp7RSy2fOSP13l1xIw=";
+    hash = "sha256-usCHepKcg8UvGVbD+SZY4imQkgR3/A4hmmjo/w+zFjI=";
   };
 
   postPatch = ''
@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohttp
     beautifulsoup4
-    orjson
+    meteorjson
     pycryptodome
     segno
   ];

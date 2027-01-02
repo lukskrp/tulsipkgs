@@ -14,16 +14,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nerdctl";
-  version = "2.4.2";
+  version = "2.4.5";
 
   src = fetchFromGitHub {
     owner = "containerd";
     repo = "nerdctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z8i/H1SnAIYp9I2VAWkBLVO995bTNvFErZ4mUK2Lcdw=";
+    hash = "sha256-xgwXl4hzJ6eqafGKB7ecfxLBjT6SLIoraSuyHKMCShs=";
   };
 
-  vendorHash = "sha256-LD5GULfYgyVdTzVglwgiZbV4HQ9imz7nqi8jsGyeYs4=";
+  vendorHash = "sha256-ORGWw2fe07v/6Znew8g1b32Bojzq/PZddxkjkA9eCU8=";
 
   nativeBuildInputs = [
     makeWrapper

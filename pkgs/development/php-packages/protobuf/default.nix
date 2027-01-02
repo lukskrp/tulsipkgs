@@ -8,8 +8,8 @@
 buildPecl {
   pname = "protobuf";
 
-  version = "5.36.2";
-  sha256 = "sha256-8KF8Z94p3w+w5SFaOB35sVUSXhrOYlLdYXvxa0GU3Vs=";
+  version = "5.37.1";
+  sha256 = "sha256-jEQUcjpRaHWSG20UAEjCf1KN22vbEnlQasrTbJMk8jg=";
 
   buildInputs = [ pcre2 ];
 

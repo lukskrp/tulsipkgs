@@ -15,9 +15,9 @@
 }:
 let
   hashes = {
-    "x86_64-linux" = "sha256-7e0pAXEhqFfJjUqRytWT9qngD0AQ6DBnm9OF9KXtuk0=";
-    "aarch64-linux" = "sha256-QEmDQf1rf2fY9v9LGhfHP1FoEfxhhKO9VU+bNEKpERU=";
-    "aarch64-darwin" = "sha256-6REkFdiUXC2tLLLuJp4a0un+029kZcMEa6xibIpSScQ=";
+    "x86_64-linux" = "sha256-EV/4uo0S1fq3ToIZHKISGayzTyA2dMEfbu9x7XRcYIk=";
+    "aarch64-linux" = "sha256-HeVKOwvrZasAMFuZWsESVeUPm3YaI+5ULxjpcxlXXhw=";
+    "aarch64-darwin" = "sha256-XbffDY2Y/+Ve2FOMI1HHP6n6epQfztWOlDJefysQmVQ=";
   };
   platformName = {
     "x86_64-linux" = "linux-amd64";
@@ -27,7 +27,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "docker-sbx";
-  version = "0.54.0";
+  version = "0.57.0";
   src =
     let
       throwPlat = throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";

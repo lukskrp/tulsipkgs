@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "slack-sdk";
-  version = "3.48.0";
+  version = "3.53.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "slackapi";
     repo = "python-slack-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GgJ3jiVtK7ytwRGS59biOU8vVffzd+hkHA9umob2t4k=";
+    hash = "sha256-H+8LbPaFchugUWIlEsngfQgx957DY+t8EYHl0nzXW6Y=";
   };
 
   build-system = [ setuptools ];

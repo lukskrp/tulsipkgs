@@ -10,16 +10,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "rbitcoin";
-  version = "0.10.0";
+  version = "0.10.3";
 
   src = fetchFromGitHub {
     owner = "rbitcoin-org";
     repo = "rbitcoin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lWajvB0BozA+ww28sB38ov0vAyxR1ocLlJu90u9JBas=";
+    hash = "sha256-vOGEt8wILzP7bEi5OdZxe+t52dLWtkuzlRgLib/BuSM=";
   };
 
-  cargoHash = "sha256-o4fIoC8X+mGAtsmkUyONxWIaGUWgxfgUmTZfpCboifg=";
+  cargoHash = "sha256-Ko0YZKuieznXYjvJCTA813JvBNVuCqFoU2lAFZRAgjU=";
 
   cargoBuildFlags = [
     "-p"

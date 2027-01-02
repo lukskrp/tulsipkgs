@@ -12,13 +12,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "jackett";
-  version = "0.25.39";
+  version = "0.25.257";
 
   src = fetchFromGitHub {
     owner = "jackett";
     repo = "jackett";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PGUyxMjCsNqUWFd4ME/aUpLHWO9f8gd9QZhHSQDRFXk=";
+    hash = "sha256-iILCPrLcIC7cmBpazxf1EaSc13UPN9i07J9MhCmeSSQ=";
   };
 
   projectFile = "src/Jackett.Server/Jackett.Server.csproj";

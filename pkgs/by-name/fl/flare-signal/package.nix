@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "flare";
-  version = "0.22.8";
+  version = "0.23.4";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -36,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "schmiddi-on-mobile";
     repo = "flare";
     tag = finalAttrs.version;
-    hash = "sha256-yZqILhe/6ii+4zENilFrAISOy4cPCsYoXHoVQhgJndI=";
+    hash = "sha256-6KDeMjrxeBUUlWR7ziB5K9+5RLHdXlXq2uegbm6MZ7A=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-YE5+Eqt8bHUfinScPJtjzwOMZ3W2ddeFEnFA0MFH4nY=";
+    hash = "sha256-v9CiHVMaXGxoMvndY1bI085Czryw4fWl1XQEhrY3muM=";
   };
 
   nativeBuildInputs = [

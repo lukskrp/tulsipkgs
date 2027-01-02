@@ -15,13 +15,13 @@
 
 buildPecl (finalAttrs: {
   pname = "mongodb";
-  version = "2.5.9";
+  version = "2.6.0";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongo-php-driver";
     tag = finalAttrs.version;
-    hash = "sha256-vaM7p2ATwkT3Myna7EqswX1ANMoY3BO+kv2EB4FoLAQ=";
+    hash = "sha256-GK9+wUjJNUkbJwiCeRa7PYFqTVDOn7ha4wBMT/nD22o=";
     fetchSubmodules = true;
   };
 

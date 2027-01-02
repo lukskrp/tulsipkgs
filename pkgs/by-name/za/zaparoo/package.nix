@@ -18,19 +18,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "zaparoo";
-  version = "2.23.1";
+  version = "2.26.0";
 
   src = fetchFromGitHub {
     owner = "ZaparooProject";
     repo = "zaparoo-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CRsN1H63IdrukVtGWGefjOfLOqCcTEaey7w2QBlulBs=";
+    hash = "sha256-/7Z/TwzFDGlvZX2zySzh5Cs/LGWQz/DQBcvU9DGR+yQ=";
   };
 
   patches = [
   ];
 
-  vendorHash = "sha256-Cc1FkZrH9pfm4gUKCPOxrrbbQZPJCfp8/18fn/4hSi8=";
+  vendorHash = "sha256-K6YAKcKMSbGPwElHIPkarmZqjvvPFpmqi1z7BgwCg3I=";
 
   webUIVersion = "2.0.3";
   webUI = fetchurl {

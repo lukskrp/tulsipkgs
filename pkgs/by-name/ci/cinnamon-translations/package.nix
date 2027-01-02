@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-translations";
-  version = "6.8.0";
+  version = "6.8.3";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-translations";
     tag = finalAttrs.version;
-    hash = "sha256-Q5gj+1HmLKqUBmRSt2EY7J2irfzYloQ2bTzKvP6s6WY=";
+    hash = "sha256-dBfcxJ/VmKAFpQZsEQWOqUJWlS80UpwRFsoHHbJkJCU=";
   };
 
   nativeBuildInputs = [

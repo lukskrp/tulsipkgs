@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "onvif-parsers";
-  version = "3.3.0";
+  version = "3.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openvideolibs";
     repo = "onvif-parsers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h8EyMwDyNSeUv43pvirOkI46yK6mjZQBNsyOoAysHUo=";
+    hash = "sha256-oMs4+qHzucpxfYWRbBdIUfXpLBlN0122j4pIiba93zA=";
   };
 
   build-system = [ setuptools ];

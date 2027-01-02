@@ -10,16 +10,16 @@
   _7zz,
 }:
 let
-  version = "5.128.0";
+  version = "5.132.0";
 
   linuxSrc = fetchurl {
     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_amd64_${version}.deb";
-    hash = "sha256-NvNajTsw0sxy83ingAq3Cr34rzcVDpaSAJ+Ol9kyI+k=";
+    hash = "sha256-p/h2rzLNrm+wtJrp7+wL2ZsLhpIV8/KZRf6YFoqPl1E=";
   };
 
   darwinSrc = fetchurl {
     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_${version}.dmg";
-    hash = "sha256-6LLtnh2SHfA1HmQZjeeTupqWcGdoE3hZ9C/uduJeqEw=";
+    hash = "sha256-rZ488ExfgDMQ0o7ULH6Y/gH3WJkVqOu7cLii2Y7G4UQ=";
   };
 in
 stdenvNoCC.mkDerivation {

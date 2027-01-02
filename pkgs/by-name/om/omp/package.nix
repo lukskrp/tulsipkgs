@@ -23,18 +23,17 @@
   zstd,
   nix-update-script,
   pipewireSupport ? stdenv.hostPlatform.isLinux,
+  python3,
+  pythonSupport ? true,
 }:
 let
-  addonName =
-    let
-      inherit (stdenv.hostPlatform) node isx86_64;
-      arch = if isx86_64 then "x64-baseline" else node.arch;
-    in
-    "pi_natives.${node.platform}-${arch}.node";
+  inherit (stdenv.hostPlatform) node;
+
+  addonName = "pi_natives.${node.platform}-${node.arch}.node";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.4.0";
+  version = "19.8.16";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -43,12 +42,22 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vzQog5Z5s9HjeGSumhxQkq363bowagyXDq7ztUB8eR0=";
+    hash = "sha256-sQJl8IEZ7Bs/rUotMwd0juk+rBV9uFafU0F7BxH84Rg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-NtIxxnixHUzuFbym3QcNgLkUxXbh38umuWSiKDrSVRY=";
+    hash = "sha256-UsPFmdH7fcV8ic+jDt1r2Om6QUDq3skHAHCMQh7oEes=";
+
+    # Older Cargo cannot read Tern's workspace manifest during vendoring.
+    # not conditional on rust version because affects hash
+    postBuild = ''
+      for manifest in "$out"/git/*/lib/cfg/Cargo.toml; do
+        tern="''${manifest%/lib/cfg/Cargo.toml}"
+        substituteInPlace "$tern/Cargo.toml" "$tern/.cargo/config.toml" \
+          --replace-fail 'trim-paths = "all"' ""
+      done
+    '';
   };
 
   postPatch = ''
@@ -62,13 +71,17 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'checksum-freshness = true' "" \
       --replace-fail 'fingerprint = "content"' "" \
       --replace-fail 'trim-paths = "all"' ""
+
+    substituteInPlace "$cargoDepsCopy"/source-git-*/etude-*/Cargo.toml \
+      --replace-fail 'rust-version = "1.102"' 'rust-version = "1.100"'
   ''
   + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
     substituteInPlace Cargo.toml \
       --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
 
     substituteInPlace crates/shell/src/bash/vm/proc.rs \
-      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)'
+      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)' \
+      --replace-fail 'pub const fn has_code(&self)' 'pub fn has_code(&self)'
 
     substituteInPlace crates/natives/src/desktop/macos/session.rs \
       --replace-fail \
@@ -91,12 +104,14 @@ stdenv.mkDerivation (finalAttrs: {
     buildPhase = ''
       runHook preBuild
 
+      # ensure node_modules is system agnostic
       bun install \
         --cpu="*" \
+        --libc="*" \
+        --os="*" \
         --frozen-lockfile \
         --ignore-scripts \
-        --no-progress \
-        --os="*"
+        --no-progress
 
       runHook postBuild
     '';
@@ -113,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-gRWIgz0saD5o4QxmbxGytNmQUz0IhBi8rcMTjjB0xIk=";
+    outputHash = "sha256-vXWsWv1jxshzwQTfaBVHVC2ex9PMtfdWGisI68rpcv4=";
     outputHashMode = "recursive";
   };
 
@@ -192,7 +207,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/omp
-    cp -R packages python node_modules $out/lib/omp/
+    cp -R packages node_modules $out/lib/omp/
     chmod -R u+w $out/lib/omp
 
     # Prune foreign binaries to eliminate dead code and prevent autoPatchelf issues
@@ -222,7 +237,9 @@ stdenv.mkDerivation (finalAttrs: {
     } \) -exec rm -rf {} +
     find $out/lib/omp/node_modules -type f -name '*.exe' -delete
 
-    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js"
+    makeWrapper "${lib.getExe bun}" "$out/bin/omp" \
+      --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js" \
+      ${lib.optionalString pythonSupport "--suffix PATH : ${lib.makeBinPath [ python3 ]}"}
 
     runHook postInstall
   '';

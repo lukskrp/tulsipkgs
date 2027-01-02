@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "unfold";
-  version = "1.0.5";
+  version = "1.0.8";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "unfold";
     tag = finalAttrs.version;
-    hash = "sha256-f8NRlra52qp0+Qm6BEt++p2OyYt8Aw70r4HlZl2+O8I=";
+    hash = "sha256-aOyC2IhiziF+wQHP2oX3TAno87ZVxoLdGEt8z+En9xg=";
   };
 
   strictDeps = true;

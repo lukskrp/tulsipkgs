@@ -291,7 +291,7 @@ in
           ''
             pkgs.h2o.override {
               withMruby = false;
-              openssl = pkgs.openssl_legacy;
+              openssl = pkgs.openssl_3_5;
             }
           '';
       };
@@ -482,7 +482,7 @@ in
         RemoveIPC = true;
         PrivateMounts = true;
         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-        CapabilitiesBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
       };
     };
 

@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "miller";
-  version = "6.22.0";
+  version = "6.25.0";
 
   src = fetchFromGitHub {
     owner = "johnkerl";
     repo = "miller";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VIdX7yO45jjaYApNCays4knwLIjRG8GNkWeNGXKIs6M=";
+    hash = "sha256-3fEg0DfCDK+4juHRzWO1rbWxu6zkwlEhVU4WOOl3dJY=";
   };
 
   outputs = [
@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
     "man"
   ];
 
-  vendorHash = "sha256-9ioeIPtEWmC3vY3rIPdRl3+0a2cKpH7VhmLVi7ioQK8=";
+  vendorHash = "sha256-gBoiHx1s67loJSqG3DrtaE/b0WDJXmxYTqz5AMR9ndo=";
 
   subPackages = [ "cmd/mlr" ];
 

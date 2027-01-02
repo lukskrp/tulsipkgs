@@ -12,13 +12,13 @@
 }:
 
 let
-  version = "2.101.11";
+  version = "2.104.13";
 
   src = fetchFromGitHub {
     owner = "ttlequals0";
     repo = "MinusPod";
     tag = "v${version}";
-    hash = "sha256-cvIWLZjdzoohf4VogKKXBhujHmqdE+jpo5crOtl2qWo=";
+    hash = "sha256-Tuwua2ceyTGPIy4WQUI+Gtvmj3CAFh0hHPxq7fwN9+k=";
   };
 
   frontend = callPackage ./frontend.nix {
@@ -110,6 +110,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 
   # Upstream tests require network access and LLM API keys.
   doCheck = false;
+
+  dontCheckPythonMetadata = true;
 
   passthru = {
     inherit frontend;

@@ -9,6 +9,7 @@
   cargo,
   cffi,
   cle,
+  cmake,
   cxxheaderparser,
   fastmcp,
   fetchFromGitHub,
@@ -19,7 +20,9 @@
   mcp,
   msgspec,
   mulpyplexer,
+  nanobind_3,
   networkx,
+  ninja,
   opentelemetry-api,
   platformdirs,
   protobuf,
@@ -30,11 +33,11 @@
   pypcode,
   pyvex,
   python,
-  pythonOlder,
   rich,
   runCommandCC,
   rustc,
   rustPlatform,
+  scikit-build-core,
   setuptools,
   setuptools-rust,
   sortedcontainers,
@@ -48,27 +51,24 @@
 buildPythonPackage (finalAttrs: {
   pname = "angr";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-  version = "10.0.7";
+  version = "10.0.10";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/XiRMh60Mji4XKVMKG3lbL87tepR3c553E6BjW78Es8=";
+    hash = "sha256-7cAD0b06S/QtKEJDAdNaADjDhTRxdrRMDqq1dIbILLo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
+    hash = "sha256-yv4pGGIh8HimaD2hHU5/u6GNtJPIVd7X228EL5uvy9Y=";
   };
 
   pythonRelaxDeps = [
     "cxxheaderparser"
     "lmdb"
-    "pycparser"
     "pypcode"
     "z3-solver"
   ];
@@ -83,10 +83,14 @@ buildPythonPackage (finalAttrs: {
         'getattr(cxxheaderparser.types, "MemberPointer", cxxheaderparser.types.Pointer)'
   '';
 
+  dontUseCmakeConfigure = true;
+
   build-system = [
     grpcio-tools
+    nanobind_3
     protobuf
     pyvex
+    scikit-build-core
     setuptools
     setuptools-rust
     z3-solver
@@ -95,6 +99,8 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     cargo
+    cmake
+    ninja
     rustc
   ];
 
@@ -179,6 +185,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       fab
+      MishowHD
     ];
   };
 })

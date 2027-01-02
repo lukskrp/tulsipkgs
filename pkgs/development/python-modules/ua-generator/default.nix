@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ua-generator";
-  version = "2.1.9";
+  version = "2.1.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "iamdual";
     repo = "ua-generator";
     tag = finalAttrs.version;
-    hash = "sha256-bqiln1ikupG3aacxEz+0OAczYl6Au378IJx7iuisLUo=";
+    hash = "sha256-g04uGqDfjOgddy8wUP3AJWq+0ZcJxLT66oW/G0cnPhg=";
   };
 
   build-system = [ setuptools ];

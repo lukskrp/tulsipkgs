@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "retroarch-assets";
-  version = "1.22.0-unstable-2026-11-09";
+  version = "1.22.0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "retroarch-assets";
-    rev = "8c918e2872482139273374ef4cc6c7aff34d7585";
-    hash = "sha256-QvhaUhBb8kjhd4AqzhQqFEOAksl13IkiPeOlkdKR630=";
+    rev = "dd61d066d981ee34a7dc9ca56d98b78dcaa30855";
+    hash = "sha256-92lqziyDDu1SIenM2gvMqN4VGiF+DEZ8cGpdzhiZLLk=";
   };
 
   makeFlags = [

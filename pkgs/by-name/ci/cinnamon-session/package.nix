@@ -8,7 +8,6 @@
   gsettings-desktop-schemas,
   gtk3,
   libcanberra,
-  libxslt,
   meson,
   ninja,
   pkg-config,
@@ -40,13 +39,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-session";
-  version = "6.8.0";
+  version = "6.8.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-session";
     tag = finalAttrs.version;
-    hash = "sha256-DAJpmnWRYSJNUQ6S5jxQM5IrnbdImVQ/CR5UAAOcQG4=";
+    hash = "sha256-v0CCjdxaMAOkACI+0TCcc6YqsmRQyujL9i7B09IXEoo=";
   };
 
   buildInputs = [
@@ -85,11 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     libexecinfo
     python3
     pkg-config
-    libxslt
   ];
-
-  # Systemd user units go in this package; the NixOS cinnamon module adds it to systemd.packages.
-  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
 
   mesonFlags = [
     # use locales from cinnamon-translations
@@ -108,6 +103,8 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix XDG_CONFIG_DIRS : "${cinnamon-settings-daemon}/etc/xdg"
     )
   '';
+
+  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
 
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-session";

@@ -10,13 +10,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "otel-desktop-viewer";
-  version = "0.7.0";
+  version = "0.10.1";
 
   src = fetchFromGitHub {
     owner = "CtrlSpice";
     repo = "otel-desktop-viewer";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gw+ltjXfeTc3ky0YJnW1UbC2aw0MVHT7Hq2V4sloZqA=";
+    hash = "sha256-SHc4GgXv/Afatck5YSaxyttrmkxvIwOo5F0Pw6Xzros=";
   };
 
   # NOTE: This project uses Go workspaces, but 'buildGoModule' does not support
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
   #
   # cf. https://github.com/NixOS/nixpkgs/issues/203039
   proxyVendor = true;
-  vendorHash = "sha256-UKX62smyNTMW/6vqGNH1we5HS7irtEI/snlXJvzqUkQ=";
+  vendorHash = "sha256-vTfRikyuKOtiIGKLynPpHsjSKzvTjsoSI7ovU5ZuQMI=";
 
   ldflags = [
     "-s"

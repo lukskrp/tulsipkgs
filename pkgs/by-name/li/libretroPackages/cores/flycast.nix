@@ -8,13 +8,13 @@
 }:
 mkLibretroCore {
   core = "flycast";
-  version = "0-unstable-2026-11-22";
+  version = "0-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "flyinghead";
     repo = "flycast";
-    rev = "105342d53fc181493cd372c8f1ebf5c49621ed1a";
-    hash = "sha256-sMbv3q5dOHjUYWX5kgwC/xcwFh8ANrR8q7D1tokDLdg=";
+    rev = "b515623c6a88a10b76417891119cbe5c02faee23";
+    hash = "sha256-G14DH7uPsQpcAdJCATi3XVGXU17eubVy83iqOjLv9UI=";
     fetchSubmodules = true;
   };
 
@@ -31,6 +31,7 @@ mkLibretroCore {
     homepage = "https://github.com/flyinghead/flycast";
     license = lib.licenses.gpl2Only;
     platforms = [
+      "aarch64-darwin"
       "aarch64-linux"
       "x86_64-linux"
     ];

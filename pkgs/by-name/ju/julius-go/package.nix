@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "julius-go";
-  version = "1.7.6";
+  version = "1.7.14";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
     owner = "praetorian-inc";
     repo = "julius";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uqpm5MBlPFHzYO4OtTkv3RisHi0GLow9i7+xPb1Z/Pc=";
+    hash = "sha256-ngZajd8EAgKZs5mQumUiXoMLUrAF8SJcK0bnL7uOEdQ=";
   };
 
   vendorHash = "sha256-SQCt/bxG8/ejAkosNaJ3mYIpK0bHhSUo6n5BK10upQc=";

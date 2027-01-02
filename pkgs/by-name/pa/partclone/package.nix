@@ -4,7 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libtool,
   libxslt,
   pkg-config,
@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "partclone";
-  version = "0.3.55";
+  version = "0.3.56";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -33,13 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Thomas-Tsai";
     repo = "partclone";
     tag = finalAttrs.version;
-    hash = "sha256-5NGYE2V9+IOlz5+pIicGzBSL3mDcigYJTZCKLYb1VgY=";
+    hash = "sha256-sNEAUspGsbNsKgauqcZWnr88rPNT48taG5USl41bL5g=";
   };
 
   nativeBuildInputs = [
     autoreconfHook
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libtool
     libxslt
     pkg-config
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace docs/Makefile.am \
       --replace-fail 'http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl' \
-                     '${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl'
+                     '${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl'
     substituteInPlace docs/*.xml \
       --replace-fail 'http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd' \
                      '${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd'

@@ -6,19 +6,21 @@
 }:
 mkLibretroCore {
   core = "vice-${type}";
-  version = "0-unstable-2026-11-09";
+  version = "0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "vice-libretro";
-    rev = "76cde0b2cc4e52106618f2cc5d9d1112d9205c89";
-    hash = "sha256-taVseLw61F/qmSj7Mpoll/h9mxf5mAcW8nCSsy47dBg=";
+    rev = "cd72607de795d70fee50b77b8ada053c7847ef55";
+    hash = "sha256-YovmRMJNLWJUX/v7ZSAlBCO0R40Wolqzp9ITDfCfcJ8=";
   };
 
   makefile = "Makefile";
 
   env = {
     EMUTYPE = "${type}";
+    # The bundled zlib defines fdopen to NULL on darwin
+    NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
   };
 
   meta = {

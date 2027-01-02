@@ -73,7 +73,7 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "frigate";
-  version = "0.18.3";
+  version = "0.18.4";
   pyproject = false;
 
   src = fetchFromGitHub {
@@ -81,7 +81,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "blakeblackshear";
     repo = "frigate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HhxfY3tg15lK2AEisqLJzJtENa2ijKMBuqgArRzZ7f8=";
+    hash = "sha256-SqYkDfjFG3YwQHDnh1Xyg5EwP7Nbg1x0IqPYxtZRvuw=";
   };
 
   patches = [
@@ -110,6 +110,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # - Pydantic TypeAdapter
     # https://github.com/blakeblackshear/frigate/pull/23641
     ./pr23641.patch
+
+    # API compat with FastAPI
+    ./fastapi-compat.patch
   ];
 
   postPatch = ''

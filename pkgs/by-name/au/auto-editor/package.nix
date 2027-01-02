@@ -20,13 +20,13 @@
 
 buildNimPackage rec {
   pname = "auto-editor";
-  version = "31.9.0";
+  version = "31.13.0";
 
   src = fetchFromGitHub {
     owner = "WyattBlue";
     repo = "auto-editor";
     tag = version;
-    hash = "sha256-F7br3bk0lpzPaIHnXMpGIbla2IriDyc2nyITjqj9O6Q=";
+    hash = "sha256-vI+aTjv2ozeZ6W/dR5f0YEVNlYwnunivTUEzBb2jU2A=";
   };
 
   lockFile = ./lock.json;

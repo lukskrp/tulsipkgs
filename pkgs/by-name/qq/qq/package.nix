@@ -29,6 +29,7 @@
   libssh2,
   libuuid,
   libxdamage,
+  nettle_3,
   nss,
   systemdLibs,
 
@@ -68,19 +69,24 @@ let
     updateScript = ./update.sh;
   };
 
-  meta = finalAttrs: {
-    homepage = "https://im.qq.com/index/";
-    description = "Messaging app";
-    platforms = lib.attrNames finalAttrs.passthru.sources;
-    license = lib.licenses.unfree;
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [
-      bot-wxt1221
-      fee1-dead
-      prince213
-      ryan4yin
-    ];
-  };
+  meta =
+    finalAttrs:
+    {
+      homepage = "https://im.qq.com/index/";
+      description = "Messaging app";
+      platforms = lib.attrNames finalAttrs.passthru.sources;
+      license = lib.licenses.unfree;
+      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+      maintainers = with lib.maintainers; [
+        bot-wxt1221
+        fee1-dead
+        prince213
+        ryan4yin
+      ];
+    }
+    // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+      mainProgram = "qq";
+    };
 
   args' = args // {
     pname = "qq";

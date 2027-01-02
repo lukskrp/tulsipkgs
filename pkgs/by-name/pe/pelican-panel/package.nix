@@ -5,53 +5,34 @@
   lib,
   nodejs,
   php85,
-  php85Packages,
-  stdenvNoCC,
   yarnConfigHook,
-  nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
+  enablePlugins ? false,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
-  name = "${finalAttrs.pname}-${finalAttrs.version}";
-
+php85.buildComposerProject2 (finalAttrs: {
   pname = "pelican-panel";
-  version = "1.0.0-rc.4";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ic3ldf0W2FLGFA9v2Oq+1NVj/m7tcnnZyhoo0MYCq7U=";
+    hash = "sha256-U9Iw+bGKzlOeZsDqe+qjfBGT0i5F2tV+ujZhoBKT/28=";
   };
-
-  buildInputs = [ php85 ];
 
   nativeBuildInputs = [
     nodejs
-    php85.composerHooks2.composerInstallHook
-    php85Packages.composer
     yarnConfigHook
   ];
 
-  composerVendor = php85.mkComposerVendor {
-    inherit (finalAttrs)
-      name
-      pname
-      src
-      version
-      ;
-    strictDeps = true;
-    vendorHash = "sha256-dljZJ800563NHufyXrJfD/TLGRtyVrc0LYQp1Cr7eRY=";
-  };
+  vendorHash = "sha256-WYfvq6cDF8cI7WyrMppNxTSy4JtGLpgnDExvhbjQbjs=";
 
-  patches = [
-    # Disable plugin page until support was added in NixOS module
-    ./disable-plugin-page.patch
-  ];
+  # Disable plugin page until support is added in NixOS module
+  patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
 
-  offlineCache = fetchYarnDeps {
+  yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-SJInvbGjDg3Ook8HDTBoiJqfRN1rN2pi9YBSGgDfv58=";
+    hash = "sha256-KpFf6OvebtZg7dMNzbGuaRvLFFXwcC+yMtAiwXP1hjM=";
   };
 
   installPhase = ''
@@ -70,6 +51,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
     ln -s ${dataDir}/storage $out/storage
 
+    # Updates the version reported in the app
+    substituteInPlace $out/config/app.php \
+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
+
     runHook postInstall
   '';
 
@@ -78,10 +63,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     php = php85;
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
-    };
-
     tests = {
       inherit (nixosTests) pelican-panel;
     };

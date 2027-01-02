@@ -31,14 +31,14 @@
 
 buildPythonPackage rec {
   pname = "bump-my-version";
-  version = "1.8.4";
+  version = "1.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "callowayproject";
     repo = "bump-my-version";
     tag = version;
-    hash = "sha256-AmnVuLtW1XEAItHlQK9umY1rYpK2B4TUJEZanBp2SSc=";
+    hash = "sha256-bXeR7vnPjypU17PSoPu7GPTesJ1TYWfUKraNS0EkLVs=";
   };
 
   build-system = [

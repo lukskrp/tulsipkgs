@@ -8,13 +8,13 @@
 buildHomeAssistantComponent rec {
   owner = "bastgau";
   domain = "pi_hole_v6";
-  version = "1.23.0";
+  version = "1.25.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "ha-pi-hole-v6";
     tag = "v${version}";
-    hash = "sha256-MLykZvrggKPwApc/uZgfNmv004lRLPsFucjgHH/zFq4=";
+    hash = "sha256-EsXmYKKPxxsBbX8xNjiRyW4LC5nrwPyCpyrDk/xi5gM=";
   };
 
   # has no tests

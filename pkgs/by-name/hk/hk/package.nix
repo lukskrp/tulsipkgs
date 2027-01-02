@@ -20,7 +20,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hk";
-  version = "2.14.0";
+  version = "2.18.0";
 
   __structuredAttrs = true;
 
@@ -28,10 +28,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "jdx";
     repo = "hk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Fi6F6WNbEyVl89CyoLoJnnF/OfrMb3L8e6vYXvTNjSM=";
+    hash = "sha256-MoIVm5yvWF2u9puWcXmun2I44Gq5G4aFOTfwx2RSbcs=";
   };
 
-  cargoHash = "sha256-aSjZoUY1IYPfNB8RIfilGk9eLOQMsFJmRFwobixLxU4=";
+  cargoHash = "sha256-LyJ91Qdx4b8m7qDYnI9F24yMDvC1Oglen7M/TnatF5Q=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -53,7 +53,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     HK_REQUIRE_EMBEDDED_PKL = "1";
-    LIBGIT2_NO_VENDOR = 1;
   };
 
   nativeCheckInputs = [

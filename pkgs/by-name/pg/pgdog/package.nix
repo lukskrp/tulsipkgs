@@ -22,16 +22,16 @@ let
 in
 rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
   pname = "pgdog";
-  version = "0.1.66";
+  version = "0.1.69";
 
   src = fetchFromGitHub {
     owner = "pgdogdev";
     repo = "pgdog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O9nIoKGKwYnbLLg4Ms6EDdopyrzwoFdm2s/ujDWm+U4=";
+    hash = "sha256-qp36QVxn8lBcIVtBJPkumsgSxWGlIvr+7dOAt62FNi8=";
   };
 
-  cargoHash = "sha256-gRMbEVQg/GpA6Pjjdo+hDKRnfX5yBMukr5wc++mM5HY=";
+  cargoHash = "sha256-afo5bOo+0YQE7d3rWolvj4ap4klAhkYdvTyupAnNfJE=";
 
   # Hardcoded paths for C compiler and linker
   postPatch = ''

@@ -3,6 +3,7 @@
   glib,
   gobject-introspection,
   gtk3,
+  gtk-layer-shell,
   libgnomekbd,
   gdk-pixbuf,
   cairo,
@@ -13,8 +14,9 @@
   python3,
   lib,
   stdenv,
-  gtk-layer-shell,
   vala,
+  wayland,
+  wayland-scanner,
   wrapGAppsHook3,
   file,
   inxi,
@@ -25,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xapp";
-  version = "3.4.0";
+  version = "3.4.5";
 
   outputs = [
     "out"
@@ -36,12 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "xapp";
     rev = finalAttrs.version;
-    hash = "sha256-IVh6TQvzqa59ZEdb1XVWv+ruD+9pYko0dujTbpv2v+U=";
+    hash = "sha256-lWI55zng/xJprYHP/xuj1nNQ6TbTN2E41s9/v+zTijQ=";
   };
 
   # Recommended by upstream, which enables the build of xapp-debug.
   # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
   mesonBuildType = "debugoptimized";
+
+  depsBuildBuild = [
+    pkg-config
+  ];
 
   nativeBuildInputs = [
     meson
@@ -49,13 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
     vala
+    wayland-scanner
     wrapGAppsHook3
     gobject-introspection
   ];
 
   buildInputs = [
-
-    gtk-layer-shell
     (python3.withPackages (
       ps: with ps; [
         pygobject3
@@ -65,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
     libgnomekbd
     gdk-pixbuf
     libxkbfile
+    gtk-layer-shell
+    wayland
     python3.pkgs.pygobject3 # for .pc file
     mate-panel # for gobject-introspection
     dbus
@@ -79,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
+    "-Dgtk-layer-shell=enabled"
     "-Dpy-overrides-dir=${placeholder "out"}/${python3.sitePackages}/gi/overrides"
   ];
 

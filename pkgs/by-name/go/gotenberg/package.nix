@@ -10,6 +10,7 @@
   liberation_ttf_v2,
   nixosTests,
   nix-update-script,
+  nss,
 }:
 let
   fontsConf = makeFontsConf { fontDirectories = [ liberation_ttf_v2 ]; };
@@ -17,18 +18,24 @@ let
 
   lok = buildGoModule (finalAttrs: {
     pname = "lok";
-    version = "0.0.7";
+    version = "0.0.16";
 
     src = fetchFromGitHub {
       owner = "gotenberg";
       repo = "lok";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-PE68kH2CQoZDiL1+nIucsdlrfp/YDyRA34xbfbpELaA=";
+      hash = "sha256-gz5/i5KdvJolwwOauobHCKtNLRaQrZ+mfe7LRsfMGcc=";
     };
 
     patches = [ ./lok-script-xlb-writable.patch ];
 
-    vendorHash = "sha256-t/vz/vbFS2B3L8igwbcSAddZ5pCHZvq/tiqUwLsvU3c=";
+    postPatch = ''
+      substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
+      substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
+        --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
+    '';
+
+    vendorHash = "sha256-ZMcvoAnp/8D/YEgeDfH04IG8CcMfWG5RPHICSw5BlQg=";
 
     buildInputs = [ libreoffice-unwrapped ];
 
@@ -44,7 +51,7 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "gotenberg";
-  version = "9.9.2";
+  version = "9.16.0";
 
   outputs = [
     "out"
@@ -55,14 +62,14 @@ buildGoModule (finalAttrs: {
     owner = "gotenberg";
     repo = "gotenberg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OqLnbLymIzvuPeNwPOX+kI4EpuesaClvV0EKrKsDcMs=";
+    hash = "sha256-XKDezWpT3vi1YQ0OMZXPLJWD03PGO/2Ci80M88Pz5qg=";
   };
 
-  vendorHash = "sha256-AvAiSB61otqcMLGhebnLhFU7N+Gb98Tatz0H58htw5w=";
+  vendorHash = "sha256-i2iK3UWV3WeMgqODFDT9cbbmb7zD5hVFr9/LLBO83ok=";
 
   postPatch = ''
-    # github.com/gotenberg/litho explicitly requires Go 1.27.3
-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
+    # github.com/gotenberg/litho explicitly requires Go 1.27.4
+    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
 
     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
 

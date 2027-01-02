@@ -11,8 +11,8 @@
 
 let
   pname = "everest";
-  version = "6696";
-  rev = "254c5d911485fe3187bd2051f0d74e6512512ee6";
+  version = "6823";
+  rev = "23f5236f1d765e4c3736233f359b3583b73143db";
   phome = "$out/lib/Celeste";
 in
 buildDotnetModule {
@@ -25,7 +25,7 @@ buildDotnetModule {
     fetchSubmodules = true;
     # TODO: use leaveDotGit = true and modify external/MonoMod in postFetch to please SourceLink
     # Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty.
-    hash = "sha256-zELowmDTDMT2G22U85B+p31XX3UagP5mvMOIWr6w2tU=";
+    hash = "sha256-Ah2kb19iJdYHR+kktl+VTsGAyALW9VPkD1kwb+wiaDQ=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];

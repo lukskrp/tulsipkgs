@@ -35,7 +35,7 @@ let
   configFileChecked =
     pkgs.runCommand "frigate-config"
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         function error() {
@@ -132,6 +132,7 @@ let
     client_body_buffer_size 128k;
     proxy_next_upstream error timeout invalid_header http_500 http_502 http_503; ## Timeout if the real server is dead.
     proxy_redirect  http://  $scheme://;
+    proxy_http_version 1.1;
     proxy_cache_bypass $cookie_session;
     proxy_no_cache $cookie_session;
     proxy_buffers 64 256k;
@@ -176,7 +177,7 @@ in
 
     hostname = mkOption {
       type = str;
-      example = "frigate.exampe.com";
+      example = "frigate.example.com";
       description = ''
         Hostname of the nginx vhost to configure.
 
@@ -218,7 +219,7 @@ in
         pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform
         && (!pkgs.stdenv.hostPlatform.isAarch64);
       defaultText = literalExpression ''
-        pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform && !(pkgs.stdenv.hostPlaform.isAarch64)
+        pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform && !(pkgs.stdenv.hostPlatform.isAarch64)
       '';
       description = ''
         Whether to check the configuration at build time.
@@ -297,6 +298,11 @@ in
   config = mkIf cfg.enable {
     services.nginx = {
       enable = true;
+      checkConfig.skips = [
+        # all headers are redefined in full, no option to define inherit
+        # behavior for proxy_set_header exists
+        "proxy_set_header_redefinition"
+      ];
       additionalModules = with pkgs.nginxModules; [
         develkit
         rtmp
@@ -467,21 +473,30 @@ in
             '';
           };
           "/ws" = {
-            proxyPass = "http://frigate-mqtt-ws/";
+            proxyPass = "http://frigate-mqtt-ws";
             recommendedProxySettings = true;
-            proxyWebsockets = true;
-            extraConfig = nginxAuthRequest + nginxProxySettings;
+            extraConfig =
+              nginxAuthRequest
+              + nginxProxySettings
+              + ''
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
+              '';
           };
-          "/live/jsmpeg" = {
+          "/live/jsmpeg/" = {
             proxyPass = "http://frigate-jsmpeg/";
             recommendedProxySettings = true;
-            proxyWebsockets = true;
-            extraConfig = nginxAuthRequest + nginxProxySettings;
+            extraConfig =
+              nginxAuthRequest
+              + nginxProxySettings
+              + ''
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
+              '';
           };
           # frigate lovelace card uses this path
           "/live/mse/api/ws" = {
             proxyPass = "http://frigate-go2rtc/api/ws";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
@@ -492,11 +507,12 @@ in
                 limit_except GET {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           "/live/webrtc/api/ws" = {
             proxyPass = "http://frigate-go2rtc/api/ws";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
@@ -507,6 +523,8 @@ in
                 limit_except GET {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           # pass through go2rtc player
@@ -525,7 +543,6 @@ in
           # integrationn uses this to add webrtc candidate
           "/api/go2rtc/webrtc" = {
             proxyPass = "http://frigate-go2rtc/api/webrtc";
-            proxyWebsockets = true;
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
@@ -536,6 +553,8 @@ in
                 limit_except POST {
                     deny  all;
                 }
+                proxy_set_header Upgrade $frigate_forward_upgrade;
+                proxy_set_header Connection $frigate_forward_connection;
               '';
           };
           "~* /api/.*\\.(jpg|jpeg|png|webp|gif)$" = {
@@ -564,13 +583,14 @@ in
                 proxy_cache_use_stale updating;
                 proxy_cache_valid 200 5s;
                 proxy_cache_bypass $http_x_cache_bypass;
-                proxy_no_cache $should_not_cache;
+                proxy_no_cache $frigate_should_not_cache;
                 add_header X-Cache-Status $upstream_cache_status;
 
                 location /api/vod/ {
                     ${nginxAuthRequest}
                     proxy_pass http://frigate-api/vod/;
                     proxy_cache off;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     ${nginxProxySettings}
                 }
@@ -603,6 +623,7 @@ in
                     ${nginxAuthRequest}
                     access_log off;
                     rewrite ^/api(/.*)$ $1 break;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     proxy_pass http://frigate-api;
                     ${nginxProxySettings}
@@ -612,6 +633,7 @@ in
                     ${nginxAuthRequest}
                     access_log off;
                     rewrite ^/api(/.*)$ $1 break;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     proxy_pass http://frigate-api;
                     ${nginxProxySettings}
@@ -717,12 +739,29 @@ in
                 }
             }
         }
+
       '';
       appendHttpConfig = ''
         # frigate
-        map $sent_http_content_type $should_not_cache {
+        map $sent_http_content_type $frigate_should_not_cache {
           'application/json' 0;
           default 1;
+        }
+
+        # Only a WebSocket handshake to a backend that serves WebSockets is forwarded
+        # as an upgrade. The API has no upgrade routes, and an HTTP server that is
+        # sent an Upgrade header it does not act on may leave the request body
+        # unread and parse it as the next request on the connection.
+        map "$proxy_host:$http_upgrade" $frigate_forward_upgrade {
+            volatile;
+            default "";
+            "~*^frigate-(mqtt-ws|jsmpeg|go2rtc):websocket$" "websocket";
+        }
+        # An empty Connection header keeps upstream connections reusable
+        map $frigate_forward_upgrade $frigate_forward_connection {
+            volatile;
+            default "";
+            "websocket" "Upgrade";
         }
       '';
     };
@@ -853,7 +892,8 @@ in
           "AF_INET"
           "AF_INET6"
           "AF_UNIX"
-        ];
+        ]
+        ++ optionals withCoralUSB [ "AF_NETLINK" ];
 
         # Deny namespace creation
         RestrictNamespaces = true;

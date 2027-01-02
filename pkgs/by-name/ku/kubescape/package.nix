@@ -10,18 +10,18 @@
 
 buildGo127Module (finalAttrs: {
   pname = "kubescape";
-  version = "4.0.20";
+  version = "4.0.23";
 
   src = fetchFromGitHub {
     owner = "kubescape";
     repo = "kubescape";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M0Ye2qICyduA3y0bfUyL70+1A3qYdkCdWCwQK4RQgTU=";
+    hash = "sha256-+cZ0ae6v7FaeI06gNXUA/QIBlWqXkyZIDqQAmfkoV9Y=";
     fetchSubmodules = true;
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-/+p/qo2f3t+VMZEjhg3b1iFLRJRE4iSilUgpn5jGSeY=";
+  vendorHash = "sha256-hXXwdPZEUkgacM/HO+gSXG6Hc6CgMWOdZq8id7G8RR0=";
 
   subPackages = [ "." ];
 

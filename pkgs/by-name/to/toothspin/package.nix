@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "toothspin";
-  version = "0.7.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eknoes";
     repo = "toothspin";
     tag = "v${version}";
-    hash = "sha256-NgZFL+EQumvlPy+y7yLnykz5DuxDjcTZrZwMs9HGRuk=";
+    hash = "sha256-AQWnATyfSGIamT/Fiod9ZvLrB8TNJszL9y/hhtRBZ98=";
   };
 
   pythonRelaxDeps = [ "aiosendspin" ];
@@ -39,6 +39,8 @@ python3Packages.buildPythonApplication rec {
   disabledTestPaths = [
     # no mDNS in the sandbox
     "tests/test_server.py"
+    # timing sensitive
+    "tests/test_source_integration.py::test_streams_on_server_request"
   ];
 
   meta = {

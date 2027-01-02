@@ -6,7 +6,6 @@
   pcre2,
   libnotify,
   libappindicator,
-  gnome-screenshot,
   removeReferencesTo,
   runCommand,
   yq-go,
@@ -16,13 +15,13 @@
 
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "yubioath-flutter";
-  version = "7.5.0";
+  version = "7.5.2";
 
   src = fetchFromGitHub {
     owner = "Yubico";
     repo = "yubioath-flutter";
     tag = finalAttrs.version;
-    hash = "sha256-QBxb5xm2K7UaAhK7UwIlIrLQNkERc0jpBQEhv1/Z/9s=";
+    hash = "sha256-tSfZ/CybJePzGxcfdCiUSdV0II+Au0iT+sU9+K5yWRQ=";
     fetchSubmodules = true;
   };
 
@@ -72,14 +71,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
       --replace-fail '"@EXEC_PATH/authenticator"' "yubioath-flutter" \
       --replace-fail "@EXEC_PATH/linux_support/com.yubico.yubioath.png" "com.yubico.yubioath"
   '';
-
-  # Needed for QR scanning to work
-  extraWrapProgramArgs = [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ gnome-screenshot ])
-  ];
 
   passthru = {
     helper = python3Packages.callPackage ./helper.nix { inherit (finalAttrs) src version meta; };

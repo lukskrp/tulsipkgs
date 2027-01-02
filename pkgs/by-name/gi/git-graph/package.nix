@@ -4,14 +4,14 @@
   fetchFromGitHub,
   stdenv,
   pkg-config,
-  libgit2,
+  libgit2_2,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "git-graph";
-  version = "0.8.3";
+  version = "0.10.0";
 
   __structuredAttrs = true;
 
@@ -19,16 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "git-bahn";
     repo = "git-graph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tBv47iXYQicwAuAeKshuW2qDwJrz9NBm0KVqrQc8mVg=";
+    hash = "sha256-F94OC06u+ZAVEtTwsNU7H2qFfwPqD8IcvG4bXHFO61A=";
   };
 
-  cargoHash = "sha256-+MAQ3TyfLrpbrgPIDT5KWrbwsfL49QnvIiVA0nsRMNU=";
-
-  env.LIBGIT2_NO_VENDOR = 1;
+  cargoHash = "sha256-qoXqV/Q/jPNo1q8u6flC9kuzOR9G+sqQ1BeKvFCx5/Y=";
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ libgit2 ];
+  buildInputs = [ libgit2_2 ];
 
   nativeInstallCheckInputs = [
     versionCheckHook

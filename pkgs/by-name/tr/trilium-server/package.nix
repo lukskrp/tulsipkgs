@@ -8,12 +8,12 @@
 }:
 
 let
-  version = "0.107.0";
+  version = "0.109.0";
 
   serverSource_x64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-x64.tar.xz";
-  serverSource_x64.hash = "sha256-ohe1rHAuS9nUAc/VxunuJfCm9KDGc0XGW9Z9yGY9Pc4=";
+  serverSource_x64.hash = "sha256-eCmsviWPf3DOUKv20uI3U55yfKFkYlXr0NxqfT76fM4=";
   serverSource_arm64.url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-Server-v${version}-linux-arm64.tar.xz";
-  serverSource_arm64.hash = "sha256-XdWgbTUPT4cuvsC3Fw6u9ImVX3a6YtmekyVpeMyQIoE=";
+  serverSource_arm64.hash = "sha256-1jC57xGWasNNuKca+ycVr4rygyBog3RU5xkd2N8OYT8=";
 
   serverSource =
     if stdenv.hostPlatform.isx86_64 then

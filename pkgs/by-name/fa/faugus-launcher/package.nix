@@ -1,13 +1,18 @@
 {
   lib,
   fetchFromGitHub,
+  aurelia,
   coreutils,
   gamemode,
   gawk,
+  glib-networking,
   gnugrep,
   gobject-introspection,
+  gogdl,
   gst_all_1,
   icoextract,
+  lazypeon,
+  legendary-gl,
   libadwaita,
   libgudev,
   libmanette,
@@ -18,6 +23,7 @@
   pciutils,
   python3Packages,
   umu-launcher,
+  webkitgtk_6_0,
   wrapGAppsHook4,
   xdg-utils,
   lsfgSupport ? false,
@@ -26,13 +32,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.5.9";
+  version = "2.7.4";
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-EmwQN196wrI5Hrkz4yOryft1KAml4DKhC4O4wHIl5jY=";
+    hash = "sha256-B9E0nfqtyJR6ZLbP2NkZmisaFdzd/22DTE0AbaCIOoM=";
   };
 
   postPatch = ''
@@ -40,7 +46,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
 
     substituteInPlace faugus/path_manager.py \
-      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
+      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/aurelia')" "'${lib.getExe aurelia}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/lazypeon')" "'${lib.getExe lazypeon}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/openbnet-gamelogin.exe')" "'${lazypeon}/libexec/openbnet/openbnet-gamelogin.exe'"
   ''
   + lib.optionalString lsfgSupport ''
     substituteInPlace faugus/path_manager.py \
@@ -55,11 +66,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
+    glib-networking
     libadwaita
     libmanette
     libgudev
+    webkitgtk_6_0
   ]
   ++ (with gst_all_1; [
+    gst-plugins-bad
     gst-plugins-base
     gst-plugins-good
     gstreamer
@@ -85,6 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pillow
     psutil
     pygobject3
+    qrcode
     requests
     vdf
   ];

@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pixi";
-  version = "0.84.2";
+  version = "0.87.0";
 
   src = fetchFromGitHub {
     owner = "prefix-dev";
     repo = "pixi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zJc+4iuU3TeOkFoAUWlB3y+KpTz7zwQvNRQd0y1iXvc=";
+    hash = "sha256-HFj9298fW5GvTF/+Nd3f9RmcvTpuTRiRQaC+kOamibI=";
   };
 
-  cargoHash = "sha256-zD0Rwa5mimOgOIQ8EyJRP11y3sFoA/s7Z5fZr3zTurE=";
+  cargoHash = "sha256-1caMFh6gWxVoyE4w/guRUt3W0aEq9GyGG7Rw8U7I2PI=";
 
   nativeBuildInputs = [
     pkg-config
@@ -41,11 +41,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    OPENSSL_NO_VENDOR = 1;
-  };
-
   # As the version is updated, the number of failed tests continues to grow.
   doCheck = false;
 
@@ -57,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd pixi \
         --bash <(${emulator} $out/bin/pixi completion --shell bash) \
         --fish <(${emulator} $out/bin/pixi completion --shell fish) \
+        --nushell <(${emulator} $out/bin/pixi completion --shell nushell) \
         --zsh <(${emulator} $out/bin/pixi completion --shell zsh)
     ''
   );

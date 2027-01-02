@@ -32,7 +32,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder";
-  version = "6.1.7";
+  version = "6.2.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder";
     tag = finalAttrs.version;
-    hash = "sha256-mSOMCzEiD0Ha18gxEZHdQgBb63ptT1pdflSXroGOdhM=";
+    hash = "sha256-RJyXi+foogRNQPlc1T6j+DygmIYSy/dqCCX2LO7iUCg=";
   };
 
   postPatch = ''
@@ -74,9 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # Turns off the driver check, the patched ffmpeg negotiates the NVENC API at runtime
-  env.NIX_CFLAGS_COMPILE = "-DGSR_FFMPEG_STATIC";
+  env.NIX_CFLAGS_COMPILE = "-DGSR_FFMPEG_BUNDLED";
 
   mesonBuildType = "release";
+
   mesonFlags = [
     # Install the upstream systemd unit
     (lib.mesonBool "systemd" true)
@@ -84,8 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonBool "portal" true)
     # Record audio from single applications
     (lib.mesonBool "app_audio" true)
-    # Handle by the module
+    # Handled by the module
     (lib.mesonBool "capabilities" false)
+    # Handled by hardware.nvidia.powerManagement.enable
     (lib.mesonBool "nvidia_suspend_fix" false)
     # Disable upstream static ffmpeg build
     (lib.mesonBool "ffmpeg_static" false)
@@ -113,12 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Upstream's NVENC patch expects the versions in subprojects/{ffmpeg,nv-codec-headers}.wrap
     nv-codec-headers = nv-codec-headers-13.overrideAttrs (
       final: _: {
-        version = "13.0.19.0";
+        version = "13.1.15.0";
         src = fetchFromGitHub {
           owner = "FFmpeg";
           repo = "nv-codec-headers";
           tag = "n${final.version}";
-          hash = "sha256-nDlRBedssEiQ7WGtswFxER531jAcAmd1YA6a+pZc5gY=";
+          hash = "sha256-Kr+V64F4cnfprTC9mUqClabGcH2iwWWT9wbqLbmKV4c=";
         };
       }
     );

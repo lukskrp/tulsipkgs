@@ -12,21 +12,14 @@
 
 buildPecl (finalAttrs: {
   pname = "swoole";
-  version = "6.2.3";
+  version = "6.3.2";
 
   src = fetchFromGitHub {
     owner = "swoole";
     repo = "swoole-src";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VAtFR90bnS0ipta/BSOmmcEGTB+rzIQ83hm4lmrPJVI=";
+    hash = "sha256-i2TMtDssGAOC0mwaZRXYmgZgY3Jke4us8D6uWGbgKrU=";
   };
-
-  # sw_usleep is undefined in the non-futex (Darwin) path
-  # https://github.com/swoole/swoole-src/issues/6243
-  postPatch = ''
-    substituteInPlace src/core/misc.cc \
-      --replace-fail "sw_usleep(1000);" "usleep(1000);"
-  '';
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -45,6 +38,6 @@ buildPecl (finalAttrs: {
     homepage = "https://www.swoole.com";
     license = lib.licenses.asl20;
     teams = [ lib.teams.php ];
-    broken = lib.versionAtLeast php.version "8.5";
+    broken = lib.versionAtLeast php.version "8.6";
   };
 })

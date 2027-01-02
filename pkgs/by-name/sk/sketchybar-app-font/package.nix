@@ -10,13 +10,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sketchybar-app-font";
-  version = "3.0.27";
+  version = "3.0.54";
 
   src = fetchFromGitHub {
     owner = "kvndrsslr";
     repo = "sketchybar-app-font";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Aw111Sv6rnv+znU+jxgu+SbiBzYwzgno99nJTdruwdw=";
+    hash = "sha256-Q1M1YfghIVWrpaedLxLgFpvQxjvzM+A2dkhy4YmkCeU=";
   };
 
   pnpmDeps = fetchPnpmDeps {

@@ -1,18 +1,19 @@
 {
   lib,
+  stdenv,
   cmake,
   fetchFromGitHub,
   mkLibretroCore,
 }:
 mkLibretroCore {
   core = "hatari";
-  version = "0-unstable-2026-11-13";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "hatari";
-    rev = "4edc56f4e2add886ed5406854d12f95fdfdf67b6";
-    hash = "sha256-h8GM2gqxy327VZYZ07M4yvoh2BC6MPGe0Pxw2XqxOoA=";
+    rev = "97182f74909036b99ac898f9fc6b6f420a6a7941";
+    hash = "sha256-UCMIrNwbf1xh0d+69X6QSgpVR3ykHM0HXoGsjVVN/jw=";
   };
 
   extraNativeBuildInputs = [ cmake ];
@@ -24,6 +25,9 @@ mkLibretroCore {
     (lib.cmakeBool "ENABLE_LIBRETRO" true)
     (lib.cmakeBool "ENABLE_HATARI" false)
     (lib.cmakeBool "ENABLE_TOOLS" false)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
   ];
 
   # src/CMakeLists.txt only links libm into the standalone Hatari binary,

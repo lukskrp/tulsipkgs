@@ -7,6 +7,8 @@
   nemo-emblems,
   nemo-python,
   python3,
+  # Not to be confused with Nemo actions.
+  # External Nemo actions should be added to environment.systemPackages.
   extensions ? [ ],
   useDefaultExtensions ? true,
 }:

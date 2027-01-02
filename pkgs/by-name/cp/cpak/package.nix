@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "cpak";
-  version = "2.14.18";
+  version = "2.14.26";
 
   src = fetchFromGitHub {
     owner = "Containerpak";
     repo = "cpak";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t3KLgLAz75NByEWmUCeOHoUxpYFnrBFQL+xPYzSWqL8=";
+    hash = "sha256-6xVE3UKwsl2RHF3E1Qz9gunGQ3YqFOVgA5nHViTzoIs=";
   };
 
-  vendorHash = "sha256-32I5R+ZSnEVyvwSeoKZDP1tstvAESRd6jrLkbe6Qvgo=";
+  vendorHash = "sha256-dserGIz81E6YGznhkJ0CUVdnMh/1T3HEM1KvlmVvK5s=";
 
   subPackages = [
     "."

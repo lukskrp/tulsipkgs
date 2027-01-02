@@ -19,19 +19,19 @@
 let
   sources = {
     lts-36 = {
-      version = "36.0.23";
-      hash = "sha256-OLZi2p67aLYw8lLajzR/vmBZ/Y+Z+jGkvpZE0GBqs6g=";
-      cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
+      version = "36.0.25";
+      hash = "sha256-vg9s5PjoyBMUEtCfi7FGz8TC1KHuiCNqxxKUeZE301s=";
+      cargoHash = "sha256-1S6sOCpK25irSYtTRJCyRQRmzmh0qf6BN3f01n1w/7w=";
     };
     lts-48 = {
-      version = "48.0.10";
-      hash = "sha256-Pub0pqEMxmIxED/QEyz8mvyqTR7e0r40TnkZLETn8X0=";
-      cargoHash = "sha256-wLU/Y2rrOGW3pucBlhgShc1/pkN1Pm9L1u7x2alFUNE=";
+      version = "48.0.12";
+      hash = "sha256-WnRYRvABFRoSn4IUw2uPe+60T4neGobGyo4mHiTzBEc=";
+      cargoHash = "sha256-A/meLB2swbz8l/krAqyvFlmrX2dUyuDGcY0zuJEWkjc=";
     };
     main = {
-      version = "51.0.0";
-      hash = "sha256-hROwfTF1d8GqrTBiyzC6CZjGf4T2GlEAV8r7LJgXzlg=";
-      cargoHash = "sha256-58vWC7dGupYs+RUBD6dYxIIuki1CHkNm4t65lu2EC18=";
+      version = "51.0.1";
+      hash = "sha256-XpOG9EkLGQ/vwUV0E52gPxneAxvITQk1SZA1shLpm60=";
+      cargoHash = "sha256-fnC06JMO8kMBdUECAxQghMZoWt2wSquIK7/asxWYfYA=";
     };
   };
   source = sources.${variant};
@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # copy the build.rs generated c-api headers
       # https://github.com/rust-lang/cargo/issues/9661
       mkdir $dev
-      cp -r target/${cargoShortTarget}/release/build/wasmtime-c-api-impl-*/out/include $dev/include
+      cp -r target/${cargoShortTarget}/release/build/wasmtime-c-api-impl/*/out/include $dev/include
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool -id \

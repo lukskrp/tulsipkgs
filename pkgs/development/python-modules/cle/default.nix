@@ -4,6 +4,7 @@
   arpy,
   buildPythonPackage,
   cart,
+  cffi,
   fetchFromGitHub,
   minidump,
   pefile,
@@ -12,7 +13,6 @@
   pyvex,
   pyxbe,
   pyxdia,
-  pythonOlder,
   setuptools,
   sortedcontainers,
   uefi-firmware,
@@ -23,16 +23,14 @@ buildPythonPackage (finalAttrs: {
   pname = "cle";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.7";
+  version = "10.0.10";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "cle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c8c4cYf8faVbZAWWMTZp3fGxkS6CJeA/VgiSCssKBSY=";
+    hash = "sha256-lS/evB2tjMnPFKS4dNVkKT5yjZ2aU3iGcrIQDtPg0hM=";
   };
 
   pythonRelaxDeps = [ "arpy" ];
@@ -58,6 +56,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies.pdb = [ pyxdia ];
 
   nativeCheckInputs = [
+    cffi
     pytestCheckHook
     writableTmpDirAsHomeHook
   ];
@@ -70,7 +69,7 @@ buildPythonPackage (finalAttrs: {
     owner = "angr";
     repo = "binaries";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yB9R2MvnUCgLY61ejvf+qRj65YDDkVSifxvtqRJbYOk=";
+    hash = "sha256-dzj0OFmZNvLaHM8wG7K2l/hE/syNIKppgnhZq0gp0zk=";
   };
 
   disabledTests = [
@@ -83,6 +82,7 @@ buildPythonPackage (finalAttrs: {
     # Missing file
     "test_relocatable_object_empty"
     "test_arm"
+    "test_line_program_file"
   ];
 
   pythonImportsCheck = [ "cle" ];
@@ -94,6 +94,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       fab
+      MishowHD
     ];
   };
 })

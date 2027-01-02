@@ -48,7 +48,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fastfetch-unwrapped";
-  version = "2.71.0";
+  version = "2.73.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fastfetch-cli";
     repo = "fastfetch";
     tag = finalAttrs.version;
-    hash = "sha256-qjE9El3e91V6EGlxYDt5oYAa5y8NtC+7w4Isv+txzec=";
+    hash = "sha256-M2wZ4CwqFPqsiJMLA86a/OlUuqx27di2svQcJNkYjFc=";
   };
 
   outputs = [
@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
     # os-release's ID=tulsios picks it, and `--logo tulsios` names it. Not upstream yet.
     install -m644 ${./tulsios.txt} src/logo/ascii/t/tulsios.txt
     substituteInPlace src/logo/ascii/t.inc --replace-fail \
-      '    #ifdef FASTFETCH_DATATEXT_LOGO_TURKISH' \
+      '    #ifdef FASTFETCH_DATATEXT_LOGO_TUXEDO_OS' \
       '    #ifdef FASTFETCH_DATATEXT_LOGO_TULSIOS
         // TulsiOS
         {
@@ -154,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
             .colorTitle = FF_COLOR_FG_RGB "91;127;176",
         },
         #endif
-        #ifdef FASTFETCH_DATATEXT_LOGO_TURKISH'
+        #ifdef FASTFETCH_DATATEXT_LOGO_TUXEDO_OS'
   '';
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''

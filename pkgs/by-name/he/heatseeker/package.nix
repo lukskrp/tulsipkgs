@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "heatseeker";
-  version = "1.10.1";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     owner = "rschmitt";
     repo = "heatseeker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yIFMwC7W/vn7HOAJ1+HGFzPq4k+KF7mqua0XZteDBRg=";
+    hash = "sha256-m+g7izEirJXzkcFp8ECQfoU9BDaMZ+94h+v9P7ITf3s=";
   };
 
-  cargoHash = "sha256-qBTHNArPgf/qrce6hP3GJ1f9NcJ5OmSokCs5IVtyJQQ=";
+  cargoHash = "sha256-vrwCtZmMuKEXXQMDA7uCJrtVv2K4mUZDLdBkAWcTILk=";
 
   nativeBuildInputs = [ pkg-config ];
 

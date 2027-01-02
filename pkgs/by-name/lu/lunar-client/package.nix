@@ -7,11 +7,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "lunarclient";
-  version = "3.7.36";
+  version = "3.8.8";
 
   src = fetchurl {
-    url = "https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.7.36-ow.AppImage";
-    hash = "sha512-JQiDzDX1w6nQDbD8AZBF3JKC5kHS9dBH0TyVUiwphJ8QAYf2hlRAM7RmbW3s+m6bJz1Z437nRRsQjQyxmkFJOA==";
+    url = "https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.8.8-ow.AppImage";
+    hash = "sha512-oTPg9GzldinZS+LZaV4a2v7jvULvFoFI5k0e9s88SPnfzkids/VMTlqQPn13RTCvFrfTEKt9Lq6t5psk00W6WA==";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -22,7 +22,7 @@ appimageTools.wrapType2 (finalAttrs: {
     install -Dm444 ${finalAttrs.contents}/lunarclient.desktop -t $out/share/applications/
     install -Dm444 ${finalAttrs.contents}/lunarclient.png -t $out/share/icons
     substituteInPlace $out/share/applications/lunarclient.desktop \
-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=lunarclient'
+      --replace-fail 'Exec=AppRun %U' 'Exec=lunarclient %U'
   '';
 
   passthru.updateScript = ./update.sh;
@@ -33,7 +33,6 @@ appimageTools.wrapType2 (finalAttrs: {
     license = lib.licenses.unfree;
     mainProgram = "lunarclient";
     maintainers = with lib.maintainers; [
-      Technical27
       surfaceflinger
     ];
     platforms = [ "x86_64-linux" ];

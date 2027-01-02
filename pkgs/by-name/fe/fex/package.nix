@@ -100,13 +100,15 @@ let
 in
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "fex";
-  version = "2608";
+  version = "2612.1";
 
+  # The update bot builds on x86_64-linux, where this package is unavailable
+  # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "FEX-Emu";
     repo = "FEX";
     tag = "FEX-${finalAttrs.version}";
-    hash = "sha256-2NdkQpzqDkM/fEW8QYS05KU3JPJeLw4gliryqdOJ3vE=";
+    hash = "sha256-G9SwauE/EIPFmMRYfDWCbAFa2Wyaym0KVXHhOg1T3zU=";
 
     leaveDotGit = true;
     postFetch = ''
@@ -133,10 +135,11 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
-    # CMake 4.5 rejects the DEPENDS argument to install(CODE)
+    # Fix compatibility with -D_TIME_BITS=64.
+    # See: https://github.com/FEX-Emu/FEX/pull/6270
     (fetchpatch {
-      url = "https://github.com/FEX-Emu/FEX/commit/e1ae133ddd31959b9050b619714950996f21c4ac.patch";
-      hash = "sha256-CCjLsfyTeY9ZnCMnGbdQxY77JXOgXLgEJDizqscANIk=";
+      url = "https://github.com/FEX-Emu/FEX/commit/d6e51956b4a89d79b63bd772347b02b7303034aa.patch";
+      hash = "sha256-2MHONuMZIF3zoIvpE/ui5gA3bq0ALAAFIGQAM1Ok8/I=";
     })
   ];
 
@@ -266,7 +269,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "^FEX-([0-9.]+)$"
+      ];
+    };
   };
 
   meta = {
@@ -275,7 +283,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/FEX-Emu/FEX/releases/tag/FEX-${finalAttrs.version}";
     platforms = [ "aarch64-linux" ];
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ andre4ik3 ];
+    maintainers = with lib.maintainers; [
+      andre4ik3
+      iedame
+    ];
     mainProgram = "FEXBash";
   };
 })

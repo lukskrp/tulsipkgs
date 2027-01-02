@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "kool";
-  version = "3.9.0";
+  version = "3.13.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "kool-dev";
     repo = "kool";
     tag = finalAttrs.version;
-    hash = "sha256-YVwxJT97Roi1QaCJ2Kl6VfpxNasbqJ9FmWoY3PPq5aM=";
+    hash = "sha256-cWpPzlweswzLMaDVCs60dBDfEkUtClYh5GtqT3IPeGM=";
   };
 
-  vendorHash = "sha256-tJxXtckglVk0U3UEBxk/g6mCtnPVcFf9/CkdLhn4bcI=";
+  vendorHash = "sha256-5Djmldcz+AC6kKGfDbq81C+Fm7a8QBaZMzBZtHK5J+s=";
 
   ldflags = [
     "-s"

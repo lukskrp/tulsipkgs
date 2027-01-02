@@ -2,9 +2,9 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  replaceVars,
   cairo,
   cinnamon-desktop,
-  dbus,
   desktop-file-utils,
   egl-wayland,
   glib,
@@ -15,7 +15,6 @@
   libcanberra,
   libdrm,
   libgbm,
-  libgnomekbd,
   libgudev,
   libinput,
   libstartup_notification,
@@ -23,6 +22,7 @@
   libxcvt,
   libxdamage,
   libxkbcommon,
+  libxkbfile,
   libxtst,
   mesa-gl-headers,
   meson,
@@ -35,13 +35,18 @@
   wayland-protocols,
   wayland-scanner,
   wrapGAppsHook3,
+  xenity,
+  xkeyboard-config,
   xorg-server,
   xwayland,
 }:
 
+let
+  pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "muffin";
-  version = "6.8.1";
+  version = "6.8.9";
 
   outputs = [
     "out"
@@ -53,8 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "muffin";
     rev = finalAttrs.version;
-    hash = "sha256-GHmv612v9U5H491p4W928ewvxTeIdLk30U2lfepVkKo=";
+    hash = "sha256-NHzuIQZSWyHSdhxr+8XcHdBfasyof6wF7s6WDpHxeKc=";
   };
+
+  patches = [
+    (replaceVars ./fix-paths.patch {
+      inherit xenity;
+    })
+  ];
 
   nativeBuildInputs = [
     desktop-file-utils
@@ -71,14 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     cairo
     cinnamon-desktop
-    dbus
     egl-wayland
     glib
     gtk3
     libcanberra
     libdrm
     libgbm
-    libgnomekbd
     libgudev
     libinput
     libstartup_notification
@@ -86,10 +95,13 @@ stdenv.mkDerivation (finalAttrs: {
     libxcvt
     libxdamage
     libxkbcommon
+    libxkbfile
     pipewire
+    pythonEnv
     udev
     wayland
     wayland-protocols
+    xkeyboard-config
     xwayland
   ];
 
@@ -105,7 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
     # Based on Mint's debian/rules.
     "-Dwayland_eglstream=true"
     "-Dxwayland_path=${lib.getExe xwayland}"
-    # Its udev rules go in its own output; the NixOS cinnamon module adds it to services.udev.packages.
     "-Dudev_dir=${placeholder "out"}/lib/udev"
   ];
 

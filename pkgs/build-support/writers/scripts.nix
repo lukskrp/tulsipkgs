@@ -409,13 +409,13 @@ rec {
         argsOrScript
         // {
           interpreter = "${lib.getExe pkgs.dash}";
-          check = argsOrScript.check or "${lib.getExe pkgs.dash} -n";
+          check = argsOrScript.check or "${lib.getExe buildPackages.dash} -n";
         }
       ) name
     else
       makeScriptWriter {
         interpreter = "${lib.getExe pkgs.dash}";
-        check = "${lib.getExe pkgs.dash} -n";
+        check = "${lib.getExe buildPackages.dash} -n";
       } name argsOrScript;
 
   /**
@@ -490,13 +490,13 @@ rec {
         argsOrScript
         // {
           interpreter = "${lib.getExe pkgs.fish} --no-config";
-          check = "${lib.getExe pkgs.fish} --no-config --no-execute"; # syntax check only
+          check = "${lib.getExe buildPackages.fish} --no-config --no-execute"; # syntax check only
         }
       ) name
     else
       makeScriptWriter {
         interpreter = "${lib.getExe pkgs.fish} --no-config";
-        check = "${lib.getExe pkgs.fish} --no-config --no-execute"; # syntax check only
+        check = "${lib.getExe buildPackages.fish} --no-config --no-execute"; # syntax check only
       } name argsOrScript;
 
   /**
@@ -606,7 +606,7 @@ rec {
     {
       makeWrapperArgs ? [ ],
       babashka ? pkgs.babashka-unwrapped,
-      check ? "${lib.getExe pkgs.clj-kondo} --lint",
+      check ? "${lib.getExe buildPackages.clj-kondo} --lint",
       ...
     }@args:
     makeScriptWriter (
@@ -964,7 +964,7 @@ rec {
         interpreter =
           if libraries == [ ] then "${ruby}/bin/ruby" else "${(ruby.withPackages (ps: libraries))}/bin/ruby";
         # Rubocop doesn't seem to like running in this fashion.
-        #check = (writeDash "rubocop.sh" ''
+        #check = (buildPackages.writers.writeDash "rubocop.sh" ''
         #  exec ${lib.getExe buildRubyPackages.rubocop} "$1"
         #'');
       }
@@ -1009,7 +1009,7 @@ rec {
         # else (lua.withPackages (ps: libraries)).interpreter
         # This should support packages! I just cant figure out why some dependency collision happens whenever I try to run this.
         check = (
-          writeDash "luacheck.sh" ''
+          buildPackages.writers.writeDash "luacheck.sh" ''
             exec ${buildLuaPackages.luacheck}/bin/luacheck "$1"
           ''
         );
@@ -1127,7 +1127,7 @@ rec {
   writeJSBin = name: writeJS "/bin/${name}";
 
   writeNginxConfig =
-    name: text:
+    gixyArgs: name: text:
     pkgs.runCommandLocal name
       {
         inherit text;
@@ -1140,7 +1140,10 @@ rec {
       ''
         printf "%s" "$text" | nginxfmt --max-empty-lines 0 - > $out
         sed -i 's/ ;/;/g' $out
-        gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
+        echo "gixy flags: ${lib.cli.toCommandLineShellGNU { } gixyArgs}"
+        gixy ${
+          lib.cli.toCommandLineShellGNU { } gixyArgs
+        } $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
       '';
 
   /**
@@ -1231,7 +1234,7 @@ rec {
           else
             (python.withPackages (toFunction libraries)).interpreter;
         check = optionalString (python.isPy3k && doCheck) (
-          writeDash "pythoncheck.sh" ''
+          buildPackages.writers.writeDash "pythoncheck.sh" ''
             exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
           ''
         );

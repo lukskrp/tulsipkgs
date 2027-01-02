@@ -10,10 +10,11 @@
   dart-sass,
   makeWrapper,
   gcc,
+  nixosTests,
 }:
 buildDotnetModule (finalAttrs: {
   pname = "cleanuparr";
-  version = "2.11.2";
+  version = "2.11.5";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,7 +23,7 @@ buildDotnetModule (finalAttrs: {
     owner = "Cleanuparr";
     repo = "Cleanuparr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KMa8ePF682GnXRLuTL9SXYjLJDz14v5Geglk1vFL6vw=";
+    hash = "sha256-zRxXvwhSwYAx4XJS27Nkx7QoLbMku1drcH1pUF8xvqo=";
   };
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
@@ -71,6 +72,7 @@ buildDotnetModule (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
+    tests = { inherit (nixosTests) cleanuparr; };
   };
 
   meta = {

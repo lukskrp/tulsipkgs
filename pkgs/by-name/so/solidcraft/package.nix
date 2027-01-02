@@ -25,17 +25,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "solidcraft";
-  version = "0.52.0";
+  version = "0.75.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tangency-labs";
     repo = "solidcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0F5rQaR9vBoti1kYkiXRwaf4RfjxZWUl0jIn4hmxLGY=";
+    hash = "sha256-CJqeNpbr0+TMZGTDKk6yXZKu9nCkcxzKHb/Zy5RBzcA=";
   };
 
-  cargoHash = "sha256-K69C0MNYJzwr5VjqHe98C7K80jN0OQ4qmC3evuE+ssc=";
+  cargoHash = "sha256-0CPLrXWFv4o6jo6Ze5w+9G5Ql8TCFQ30TiDQ+iSUxDE=";
 
   cargoBuildFlags = [
     "-p"
@@ -90,6 +90,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       icon=$out/share/icons/hicolor/''${size}x''${size}/apps/io.tangencylabs.solidcraft.png
       mkdir -p "$(dirname "$icon")"
       cp assets/icons/app/linux/exports/hicolor/''${size}x''${size}/apps/io.tangencylabs.solidcraft.png "$icon" >/dev/null
+      # The file types' document icons, named in the shared-mime-info file.
+      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/mimetypes
+      cp assets/icons/documents/linux/exports/hicolor/''${size}x''${size}/mimetypes/*.png \
+        $out/share/icons/hicolor/''${size}x''${size}/mimetypes/
     done
   '';
 
@@ -111,7 +115,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       asl20
     ];
     mainProgram = "solidcraft";
-    maintainers = with lib.maintainers; [ cakeforcat ];
+    maintainers = with lib.maintainers; [
+      cakeforcat
+      doronbehar
+    ];
     platforms = lib.platforms.unix;
   };
 

@@ -13,7 +13,7 @@ let
     if stdenv.hostPlatform.system == "x86_64-linux" then
       fetchurl {
         url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}.AppImage";
-        hash = "sha256-oiy68e4nsIJyTxb0AiDr2oFsTmYEQu3JbCg21bZvjSI=";
+        hash = "sha256-cWkXIBf5GD6IlTNghqxP36ufc/QCg6xLIvDPeVaAEbU=";
       }
     else
       throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";

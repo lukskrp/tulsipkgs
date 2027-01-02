@@ -30,6 +30,8 @@ let
           hash = "sha256-hOXkMINaSwzU/SpXzjhTJp0ds0OREc2mtu11LjSc9KE=";
         };
 
+        postPatch = "";
+
         build-system = with self; [ setuptools ];
       };
 
@@ -41,14 +43,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "pretix";
-  version = "2026.9.3";
+  version = "2026.10.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pretix";
     repo = "pretix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2SJKD695fdhX8caMonId+YshfCnyJohxEPOAy2yRjqI=";
+    hash = "sha256-7o2BcBgA89SZlrVDxHOxHmpkYcrbmlBc3ULn5Vqfe0g=";
   };
 
   patches = [

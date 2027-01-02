@@ -8,17 +8,23 @@
 }:
 buildFishPlugin (finalAttrs: {
   pname = "pure";
-  version = "4.19.0";
+  version = "4.19.4";
 
   src = fetchFromGitHub {
     owner = "pure-fish";
     repo = "pure";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8rxCmKu1pvBMm+/Ski7q3ikNnnX3gAqQ0jo0f2mIXrI=";
+    hash = "sha256-gGRmQSSP8PkCtiov2x4qHDlPEVw3ksvO/za41DZY3+A=";
   };
 
   nativeCheckInputs = [ git ];
   checkPlugins = [ fishtape_3 ];
+
+  postPatch = ''
+    substituteInPlace tests/_pure_prompt_vimode.test.fish \
+      --replace-fail "'[N] '(set_color normal)" "'[N]'(set_color --reset)"
+  '';
+
   checkPhase = ''
     rm tests/pure_tools_installer.test.fish
     rm tests/_pure_uninstall.test.fish

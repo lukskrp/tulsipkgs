@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-tarpaulin";
-  version = "0.37.6";
+  version = "0.39.0";
 
   src = fetchFromGitHub {
     owner = "xd009642";
     repo = "tarpaulin";
     tag = finalAttrs.version;
-    hash = "sha256-Op4ilkhdGibjO0uxSV0t0XfdVTFg06Q+mQOUsCQ4eHI=";
+    hash = "sha256-o8eLn3268cqzSVT/I6AJrblC+qUDVsyyyx7hrqnscoc=";
   };
 
-  cargoHash = "sha256-B/S0ehM4Kwd+P68ZPP8ElFCElbG29J3nahPkestjzEY=";
+  cargoHash = "sha256-AK/12e4AzoFOmRL8+w7QlGzf64Vet1B8Lf4sZQDh2TQ=";
 
   nativeBuildInputs = [
     pkg-config

@@ -277,6 +277,13 @@ in
 
           # "bootctl install" should have created an EFI entry
           machine.succeed('efibootmgr | grep "Linux Boot Manager"')
+
+          # Empty /etc/machine-id (e.g. immutable /etc via system.etc.overlay
+          # with mutable = false) must not break the bootloader installer.
+          machine.succeed("rm -f /etc/machine-id && touch /etc/machine-id")
+          machine.succeed("/run/current-system/bin/switch-to-configuration boot")
+          conf_file = check_generation(1)[0]
+          machine.fail(f"grep '^machine-id' {conf_file}")
         '';
     }
   );
@@ -349,6 +356,33 @@ in
           # "bootctl install" should have created an EFI entry
           machine.succeed('efibootmgr | grep "Linux Boot Manager"')
         '';
+    }
+  );
+
+  # With an immutable /etc, machine-id is empty during the installation.
+  emptyMachineId = runTest (
+    { lib, ... }:
+    {
+      name = "systemd-boot-empty-machine-id";
+      meta.maintainers = with lib.maintainers; [ rvdp ];
+
+      nodes.machine = common;
+
+      testScript = ''
+        machine.start()
+        machine.wait_for_unit("multi-user.target")
+
+        machine.succeed("grep '^machine-id ' /boot/loader/entries/nixos-*.conf")
+
+        machine.succeed("touch /tmp/machine-id")
+        machine.succeed("mount --bind /etc /etc")
+        machine.succeed("mount -o remount,bind,ro /etc")
+        machine.succeed("mount --bind /tmp/machine-id /etc/machine-id")
+        machine.succeed("NIXOS_INSTALL_BOOTLOADER=1 /run/current-system/bin/switch-to-configuration boot")
+
+        machine.succeed("grep '^linux ' /boot/loader/entries/nixos-*.conf")
+        machine.fail("grep '^machine-id' /boot/loader/entries/nixos-*.conf")
+      '';
     }
   );
 
@@ -481,6 +515,13 @@ in
           output = switch()
           assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
           assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
+
+          with subtest("Test that the EFI boot entries point at the ESP"):
+              esp = machine.succeed(
+                  "lsblk --noheadings --output PARTUUID $(findmnt --noheadings --types vfat --output SOURCE /boot)"
+              ).strip()
+              entries = machine.succeed("efibootmgr | grep 'Linux Boot Manager'")
+              assert all(esp in entry for entry in entries.splitlines()), f"Expected all entries on {esp}:\n{entries}"
 
           with subtest("Test that updating works with lowercase bootx64.efi"):
               machine.succeed(

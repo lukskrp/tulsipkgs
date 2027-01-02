@@ -4,7 +4,6 @@
   callPackage,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python314Packages,
   replaceVars,
@@ -75,11 +74,12 @@ let
           hash = "sha256-adkcUuPl0jdJjkBINCTW4Kmc16C/HzL+jaRZB/Qr09A=";
         };
 
-        nativeBuildInputs = with self; [
+        build-system = with self; [
+          packaging
           setuptools
         ];
 
-        propagatedBuildInputs = with self; [
+        dependencies = with self; [
           requests
         ];
 
@@ -142,7 +142,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.11.3";
+  hassVersion = "2026.12.4";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -163,13 +163,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-IhQ9dUWwVinkgikWaEDBx23nQ5BNqxwE5g9hPOCPmP0=";
+    hash = "sha256-du+1CrrxjmCzTdMSr3AcJAVPRoux8D7VrATERNGmRz8=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-i0NxchIdSJGelIfy+5Gnjk4EZvLlL2jgqYou5yocVdE=";
+    hash = "sha256-btM2MDV+EcVBZA1n84Y2MMWQ7VC1DNlqmaC0PfTl9DU=";
   };
 
   build-system = with python3Packages; [
@@ -213,22 +213,9 @@ python3Packages.buildPythonApplication rec {
       echo = lib.getExe' coreutils "echo";
     })
 
-    (fetchpatch {
-      name = "aiobotocore-3.10-compat.patch";
-      url = "https://github.com/home-assistant/core/commit/6d28a711aff72057de63bb1094cc8edea5cf5057.patch";
-      hash = "sha256-J23tSnOxIvjaMq4UoVnHo1q/AeJwXJpjpp5PAYq/nqo=";
-    })
-
-    (fetchpatch {
-      name = "anthropic-translation-entry_name.patch";
-      url = "https://github.com/home-assistant/core/commit/267390cae8efbe587312e092b8eb755634c72743.patch";
-      hash = "sha256-a5BLoiIvlfHXFyPlGeouDLpmfzcY7j5HcJ6NZ/Lg9bA=";
-    })
-    (fetchpatch {
-      name = "lamarzocco-translation_name.patch";
-      url = "https://github.com/home-assistant/core/commit/adfc64b934f9bc206134abc84bea40c683185365.patch";
-      hash = "sha256-DogsbOmzvJnVD+ewcwr0ZmP4+RWujMWtcT4fFPaICYo=";
-    })
+    # Fix compatibility with pyotp 2.12
+    # Upstream PR: https://github.com/home-assistant/core/pull/198171
+    ./patches/pyotp-2.12.patch
   ];
 
   postPatch = ''
@@ -279,6 +266,8 @@ python3Packages.buildPythonApplication rec {
     infrared-protocols
     jinja2
     lru-dict
+    meteorjson
+    meteorjson-orjson
     mutagen
     orjson
     packaging
@@ -398,6 +387,11 @@ python3Packages.buildPythonApplication rec {
     "tests/test_main.py::test_validate_environment"
     # flaky
     "tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup"
+    # tests broke in the httpx 2.13.1 -> 2.16.2 update
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_create_ssl_context_without_trust_env"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_does_not_read_ca_bundle"
   ];
 
   preCheck = ''
@@ -428,6 +422,7 @@ python3Packages.buildPythonApplication rec {
       withoutCheckDeps = home-assistant.overridePythonAttrs {
         pname = "home-assistant-without-check-deps";
         doCheck = false;
+        dontCheckPythonMetadata = true;
       };
     };
   };

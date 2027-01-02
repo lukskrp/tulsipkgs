@@ -30,13 +30,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cinnamon-control-center";
-  version = "6.8.0";
+  version = "6.8.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "cinnamon-control-center";
     tag = finalAttrs.version;
-    hash = "sha256-kFkr+GjQ1MWkOqBsNuw6kTKU9JDadE1SQ5o+9keVQFk=";
+    hash = "sha256-8GnvwU1XLA8EA14QHdjb6DA0KDSUaGJv728HIVdGVSU=";
   };
 
   buildInputs = [

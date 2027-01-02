@@ -11,6 +11,7 @@
   libxi,
   libxkbcommon,
   pkg-config,
+  aws-lc,
   curl,
   libssh2,
   openssl,
@@ -25,17 +26,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zellij-unwrapped";
-  version = "0.46.0";
+  version = "0.46.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "zellij-org";
     repo = "zellij";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JpSNWC6jHahirUmnWRZKiVRonFjjIZx9j0V//6t1+iM=";
+    hash = "sha256-V1+E8RFsbvfuaE4G4ZEZL+bBwB+qAcjzVQ0SSy3Lmtw=";
   };
 
-  cargoHash = "sha256-i3Vh7w9YeGUkGIsbqA2UIiLtMqsSC+/ehdSDIfTckM8=";
+  cargoHash = "sha256-kvBlfcPbQMytQaU7GcGWIHtadU45lmlgDfXzBbd7j90=";
 
   # Omit vendored_curl to link against libcurl from nixpkgs.
   buildNoDefaultFeatures = true;
@@ -55,6 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     curl
     libssh2
     openssl
@@ -124,6 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       abbe
       matthiasbeyer
       ryan4yin
+      PerchunPak
     ];
     mainProgram = "zellij";
   };

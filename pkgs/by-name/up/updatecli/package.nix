@@ -12,17 +12,17 @@
 
 buildGoLatestModule (finalAttrs: {
   pname = "updatecli";
-  version = "0.125.0";
+  version = "0.126.0";
 
   src = fetchFromGitHub {
     owner = "updatecli";
     repo = "updatecli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ijtTHFfoIspdqO7gIVM4dAZd9vZO3yA9VYF7hUE7Eko=";
+    hash = "sha256-U+ud63358XF0tPI4mJE6MknFrJzDK9M7DPmgySrkkOM=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-ZQjJRUjmxFfwdpqqcEGhv8G/YLLHvK+zvSrsh3AYOHc=";
+  vendorHash = "sha256-h5CIJXYhHOKJRzKIR1oE8m9m9C8NevkQDxjnZJ5nHaI=";
 
   # tests require network access
   doCheck = false;
@@ -53,9 +53,15 @@ buildGoLatestModule (finalAttrs: {
       --fish <($out/bin/updatecli completion fish) \
       --zsh <($out/bin/updatecli completion zsh)
 
-    $out/bin/updatecli man > updatecli.1
+    # mango embeds the current date in the man page header and ignores
+    # SOURCE_DATE_EPOCH: https://github.com/muesli/mango/issues/16
+    $out/bin/updatecli man \
+      | sed -E '0,/^\.TH/ s/"[0-9]{4}-[0-9]{2}-[0-9]{2}"/"'"$(date -u -d @$SOURCE_DATE_EPOCH +%F)"'"/' \
+      > updatecli.1
     installManPage updatecli.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Declarative Dependency Management tool";

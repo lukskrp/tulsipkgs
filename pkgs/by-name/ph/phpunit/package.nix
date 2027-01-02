@@ -8,16 +8,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "phpunit";
-  version = "13.4.8";
+  version = "13.5.6";
 
   src = fetchFromGitHub {
     owner = "sebastianbergmann";
     repo = "phpunit";
     tag = finalAttrs.version;
-    hash = "sha256-qhJOUdDc9Ii5JIZaGhKsRTm2B2VjZ61BnKLhCm9opc4=";
+    hash = "sha256-yGp6k67y7+08cc8RauySg+AeYlEAPVvR2Eq/2llcoYY=";
   };
 
-  vendorHash = "sha256-OOBodNl/uyO9fE2dPh9v/iHbI7E8qevStZ9wzKSVtlI=";
+  vendorHash = "sha256-MfZwuG+IaSTjt5OqIEN1lX9CnJodNMBEsXkIJ0Tf4Y4=";
 
   passthru = {
     updateScript = nix-update-script { };

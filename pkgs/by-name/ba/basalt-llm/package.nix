@@ -1,119 +1,143 @@
 {
   lib,
   fetchFromGitHub,
+  cudaPackages,
+
+  # nativeBuildInputs
   cmake,
   ninja,
-  python3,
-  cudaPackages_13_0,
   autoAddDriverRunpath,
-  ffmpeg,
-  nix-update-script,
-  runCommand,
-  # Every model by default; a list of ids (such as [ "qwen4exp" ]) builds fewer, faster.
-  models ? [ "all" ],
+  versionCheckHook,
+
+  # runtime
+  ffmpeg-headless,
+  python3,
 }:
 
 let
-  # Basalt's release archives are built with CUDA 13.0, and its parent Strata notes that
-  # 13.2.x miscompiles for sm_120.
-  cudaPackages = cudaPackages_13_0;
-  python = python3.withPackages (
+  inherit (cudaPackages)
+    backendStdenv
+    cccl
+    cuda_cudart
+    cuda_nvcc
+    libcublas
+    nvtx
+    ;
+
+  # The server's Python environment, which upstream makes with `uv sync`
+  pythonEnv = python3.withPackages (
     ps: with ps; [
-      numpy
       jinja2
       markupsafe
-      regex
-      pyyaml
-      tqdm
+      numpy
       pillow
-      pypdf
       psutil
+      pypdf
+      pyyaml
+      regex
+      tqdm
     ]
   );
 in
-cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
-  # tulsipkgs' `basalt` is an unrelated Obsidian notes TUI.
+backendStdenv.mkDerivation (finalAttrs: {
   pname = "basalt-llm";
-  version = "0.6.0";
+  version = "0.12.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jesdga95";
     repo = "basalt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p0mC0eWBfu3oCd5cLBP7nf85JHQI/yik8erihsZtf/4=";
+    hash = "sha256-SktTP8svKizvH5j4sjXiAiG0ux7fvUBNgEiZUMunPRg=";
   };
 
   nativeBuildInputs = [
-    cmake
-    ninja
-    cudaPackages.cuda_nvcc
     autoAddDriverRunpath
+    cmake
+    cuda_nvcc
+    ninja
   ];
 
   buildInputs = [
-    cudaPackages.cuda_cudart
-    cudaPackages.cuda_cccl
-    cudaPackages.libcublas
+    cccl
+    cuda_cudart
+    libcublas
+    nvtx
   ];
 
   cmakeFlags = [
-    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-    (lib.cmakeFeature "BASALT_MODELS" (lib.concatStringsSep ";" models))
-    # Blackwell desktop cards (RTX 50-series, compute capability 12.0).
-    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" "120")
+    (lib.cmakeBool "BUILD_TESTING" false)
+
+    # Python environment is provided by nix instead of uv
+    (lib.cmakeBool "BASALT_PYTHON_ENV" false)
+
+    # cuBLAS and FFmpeg are dlopen'ed: their paths are added to the RUNPATH in postFixup
+    (lib.cmakeBool "BASALT_CUDA_RUNPATH" false)
+
+    # Only looked for next to nvcc otherwise
+    (lib.cmakeFeature "BASALT_NVTX_INCLUDE_DIR" "${lib.getInclude nvtx}/include")
   ];
 
-  # `basalt serve` runs `python3 -m serve.server` from the folder above its binary
-  # (src/program/cli/serve.cpp); use a Python with the server's requirements.
-  postPatch = ''
-    substituteInPlace src/platform/system.cpp \
-      --replace-fail 'path_executable(venv) ? venv : "python3"' \
-                     'path_executable(venv) ? venv : "${python.interpreter}"'
-  '';
-
-  # The engine's binaries go to bin/ in the source tree; the server, its data and the
-  # model converter sit beside them, as in the release archives.
+  # Binaries land in <source>/bin and there are no install rules.
+  # Reproduce the layout of upstream's release archives (tools/package_release.py): the programs find their install
+  # root as the directory above themselves, and run the server with <root>/.venv/bin/python.
   installPhase = ''
     runHook preInstall
-    cd "$NIX_BUILD_TOP/$sourceRoot"
-    share=$out/share/basalt-llm
-    mkdir -p $share $out/bin
-    cp -r bin serve data tools LICENSE THIRD_PARTY_LICENSES $share/
-    rm -rf $share/serve/tests
-    for b in $share/bin/*; do
-      ln -s "$b" $out/bin/$(basename "$b")
+
+    root=$out/share/basalt
+    mkdir -p $root/bin $root/tools/migrations $root/data $root/.venv/bin
+
+    pushd ..
+    install -Dm755 bin/basalt bin/basalt-bench bin/basalt-device bin/basalt-vision -t $root/bin
+    cp -r serve $root/
+    rm -rf $root/serve/tests
+    install -Dm644 tools/tokenizer.py tools/model_file.py -t $root/tools
+    install -Dm644 tools/migrations/config_v1_to_v2.py -t $root/tools/migrations
+    install -Dm644 pyproject.toml uv.lock -t $root
+    install -Dm644 data/flags.toml -t $root/data
+    cp -r data/profiles data/draft-vocab data/bench $root/data/
+    popd
+
+    ln -s ${lib.getExe pythonEnv} $root/.venv/bin/python
+
+    mkdir -p $out/bin
+    for prog in basalt basalt-bench basalt-device basalt-vision; do
+      ln -s $root/bin/$prog $out/bin/$prog
     done
+
     runHook postInstall
   '';
 
-  # Video input loads FFmpeg's shared libraries at run time.
+  # RUNPATH entries for dlopen'ed libraries must be added after patchelf --shrink-rpath
   postFixup = ''
-    for b in $out/share/basalt-llm/bin/*; do
-      patchelf --add-rpath ${lib.makeLibraryPath [ ffmpeg ]} "$b" || true
+    for prog in $out/share/basalt/bin/*; do
+      patchelf --add-rpath "${
+        lib.makeLibraryPath [
+          libcublas
+          ffmpeg-headless
+        ]
+      }" "$prog"
     done
   '';
 
-  passthru = {
-    # TulsiOS' weekly upkeep (ci/tulsi/engines.txt): newer tags, then tests.smoke.
-    updateScript = nix-update-script { };
-    # Without a GPU: the command is there, and `basalt serve`'s server loads with the
-    # Python it is given.
-    tests.smoke = runCommand "basalt-llm-smoke" { } ''
-      pkg=${finalAttrs.finalPackage}
-      test -x $pkg/bin/basalt
-      cd $pkg/share/basalt-llm
-      PYTHONDONTWRITEBYTECODE=1 ${python.interpreter} -c 'import serve.server'
-      touch $out
-    '';
-  };
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  doInstallCheck = true;
 
   meta = {
-    description = "Local LLM inference engine for NVIDIA Blackwell GPUs (RTX 50-series), with OpenAI and Anthropic APIs";
-    homepage = "https://basalt.jgulfo.com";
-    changelog = "https://github.com/jesdga95/basalt/releases/tag/v${finalAttrs.version}";
+    description = "Local inference engine optimized for NVIDIA Blackwell";
+    homepage = "https://github.com/jesdga95/basalt";
+    changelog = "https://github.com/jesdga95/basalt/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
+    teams = [ lib.teams.cuda ];
+    maintainers = with lib.maintainers; [ GaetanLepage ];
     mainProgram = "basalt";
-    platforms = [ "x86_64-linux" ];
-    maintainers = [ ];
+    platforms = [
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
   };
 })

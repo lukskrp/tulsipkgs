@@ -16,14 +16,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "proton-vpn";
-  version = "4.19.1";
+  version = "4.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "proton-vpn-gtk-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9ROVI69ykbmc/o4X8T1wC0H9ij/6Vi+MN1/0leAbljU=";
+    hash = "sha256-wLv2gfQDCn7fYjxkJuOlYmrpwaJ6tbssFYdRDLJvGvs=";
   };
 
   nativeBuildInputs = [
@@ -109,6 +109,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # Requires a GDK display to register stylesheets.
     "test_high_contrast_toggle"
   ];
+
+  # Python project is called proton-vpn-gtk-app
+  dontCheckPythonMetadata = true;
 
   passthru.updateScript = nix-update-script { };
 

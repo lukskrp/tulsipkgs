@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  docbook_xsl,
+  docbook-xsl-nons,
   exempi,
   gdk-pixbuf,
   glib,
@@ -34,17 +34,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xviewer";
-  version = "3.4.19";
+  version = "3.4.21";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "xviewer";
     rev = finalAttrs.version;
-    hash = "sha256-lwXfhB3yPt2oxSbnmfXbgXLbfEKru6QYpheS42m8H3s=";
+    hash = "sha256-khMXbFr79EH4oo+gH+Y+R1FDYBvhGzG3dnuRVTmx2a0=";
   };
 
   nativeBuildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     gobject-introspection
     gtk-doc
     itstool

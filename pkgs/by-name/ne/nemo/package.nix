@@ -7,7 +7,6 @@
   pkg-config,
   lib,
   stdenv,
-  gst_all_1,
   wrapGAppsHook3,
   libxmlb,
   gtk3,
@@ -24,6 +23,9 @@
   cinnamon-translations,
   libgsf,
   python3,
+  gst_all_1,
+  gtk-layer-shell,
+  wayland,
 }:
 
 let
@@ -38,13 +40,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nemo";
-  version = "6.8.3";
+  version = "6.8.7";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "nemo";
     rev = finalAttrs.version;
-    hash = "sha256-jIe0ETErvUzF5miKa5zHbPltiQ7wZQfr7zpTLp6xGoA=";
+    hash = "sha256-0e6f7qWSikL6gILVbsgoqZ9AG2g8nK+EWesY/g8qweg=";
   };
 
   patches = [
@@ -60,9 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
     glib
     gtk3
     cinnamon-desktop
@@ -74,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
     gvfs
     libgsf
     json-glib
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gtk-layer-shell
+    wayland
   ];
 
   nativeBuildInputs = [
@@ -89,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     # use locales from cinnamon-translations
     "--localedir=${cinnamon-translations}/share/locale"
+    # see Mint's debian/rules
+    "-Dgtk_layer_shell=true"
   ];
 
   preFixup = ''

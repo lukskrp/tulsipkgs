@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-tea-openapi";
-  version = "0.4.8";
+  version = "0.4.10";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_tea_openapi";
     inherit (finalAttrs) version;
-    hash = "sha256-B6emOfoBG1sHcTmidEHmosLQ6Uw57MF0UJbmFA9urkg=";
+    hash = "sha256-BPEXU6K12b3YkYTNV0c5ewAE+ewInjy/+ALNAwvhADY=";
   };
 
   pythonRelaxDeps = [ "cryptography" ];

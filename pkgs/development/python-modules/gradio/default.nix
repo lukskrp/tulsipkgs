@@ -245,6 +245,12 @@ buildPythonPackage (finalAttrs: {
     # Flaky, unknown reason
     "test_in_interface"
 
+    # Flaky, due to ffmpeg, known prolematic on ffmpeg 9.1
+    # Possible fixes in:
+    # https://github.com/FFmpeg/FFmpeg/commit/b0b86104e1cfa2fd6c186027cea67e1dfb65f10b
+    "test_audio_to_file_float32_non_wav[mp3]"
+    "test_the_first_segment_s_padding_stays_inside_the_lead_tolerance[22050]"
+
     # shap is too often broken in nixpkgs
     "test_shapley_text"
 

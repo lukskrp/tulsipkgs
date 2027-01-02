@@ -31,14 +31,14 @@ in
 
 py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "oci-cli";
-  version = "3.96.3";
+  version = "3.99.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oracle";
     repo = "oci-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g67Va3visPM/ermQIWPtYrvJ4+u9tc9TMd3g7EVVQdo=";
+    hash = "sha256-J62THM8pEE+1q+gMddQzgTtU9+H7RNoJaG7/lZGWp9E=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
@@ -72,6 +72,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
     "cryptography"
     "oci"
     "prompt-toolkit"
+    "python-dateutil"
     "pyOpenSSL"
     "terminaltables"
     "certifi"

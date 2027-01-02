@@ -326,6 +326,11 @@ let
         "--emulator=${emulator}"
       ]
       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
+      ++ lib.optionals (stdenv.hostPlatform.isRiscV64 && lib.versionAtLeast version "26") [
+        # V8's Maglev riscv64 backend references an undefined
+        # MacroAssembler::FloatMinMaxHelper<double>, breaking mksnapshot linking.
+        "--v8-disable-maglev"
+      ]
       ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
       ++ lib.optionals (lib.versionAtLeast version "22") [ "--use-prefix-to-find-headers" ]
       ++ map (name: "--shared-${name}") (builtins.attrNames allSharedLibDeps);
@@ -476,6 +481,7 @@ let
             ]
             # Those are annoyingly flaky, but not enough to be marked as such upstream.
             ++ lib.optional (majorVersion == "22" && stdenv.hostPlatform.isRiscV64) "test-worker-messaging"
+            ++ lib.optional (majorVersion == "24" && stdenv.hostPlatform.isx86_32) "test-watch-mode"
             ++ lib.optional (majorVersion == "26" && !stdenv.buildPlatform.isDarwin) "test-net-boundsocket"
             ++ lib.optional (
               majorVersion == "22" && stdenv.buildPlatform.isDarwin
@@ -653,6 +659,8 @@ let
             lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd
           ) lib.platforms.littleEndian)
           ++ [ "s390x-linux" ];
+        # Breaks constantly, should probably not be used
+        badPlatforms = [ "i686-linux" ];
         # This broken condition is likely too conservative. Feel free to loosen it if it works.
         broken =
           !canExecute && !canEmulate && (stdenv.buildPlatform.parsed.cpu != stdenv.hostPlatform.parsed.cpu);

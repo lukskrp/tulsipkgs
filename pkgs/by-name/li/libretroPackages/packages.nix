@@ -6,7 +6,11 @@
 lib.makeScope newScope (self: {
   mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
 
+  applewin = self.callPackage ./cores/applewin.nix { };
+
   atari800 = self.callPackage ./cores/atari800.nix { };
+
+  azahar = self.callPackage ./cores/azahar.nix { };
 
   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
 
@@ -38,6 +42,8 @@ lib.makeScope newScope (self: {
 
   bluemsx = self.callPackage ./cores/bluemsx.nix { };
 
+  boytacean = self.callPackage ./cores/boytacean.nix { };
+
   bsnes = self.callPackage ./cores/bsnes.nix { };
 
   bsnes-hd = self.callPackage ./cores/bsnes-hd.nix { };
@@ -66,6 +72,10 @@ lib.makeScope newScope (self: {
 
   eightyone = self.callPackage ./cores/eightyone.nix { };
 
+  eka2l1 = self.callPackage ./cores/eka2l1.nix { };
+
+  emuscv = self.callPackage ./cores/emuscv.nix { };
+
   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
 
   fbneo = self.callPackage ./cores/fbneo.nix { };
@@ -86,9 +96,17 @@ lib.makeScope newScope (self: {
 
   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
 
+  gearboy = self.callPackage ./cores/gearboy.nix { };
+
   gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
 
+  geargrafx = self.callPackage ./cores/geargrafx.nix { };
+
+  gearlynx = self.callPackage ./cores/gearlynx.nix { };
+
   gearsystem = self.callPackage ./cores/gearsystem.nix { };
+
+  geartowns = self.callPackage ./cores/geartowns.nix { };
 
   gpsp = self.callPackage ./cores/gpsp.nix { };
 
@@ -103,6 +121,8 @@ lib.makeScope newScope (self: {
   jaxe = self.callPackage ./cores/jaxe.nix { };
 
   jollycv = self.callPackage ./cores/jollycv.nix { };
+
+  lutro = self.callPackage ./cores/lutro.nix { };
 
   mame = self.callPackage ./cores/mame.nix { };
 
@@ -140,13 +160,23 @@ lib.makeScope newScope (self: {
 
   nestopia = self.callPackage ./cores/nestopia.nix { };
 
+  noods = self.callPackage ./cores/noods.nix { };
+
   np2kai = self.callPackage ./cores/np2kai.nix { };
 
   nxengine = self.callPackage ./cores/nxengine.nix { };
 
   o2em = self.callPackage ./cores/o2em.nix { };
 
+  oberon = self.callPackage ./cores/oberon.nix { };
+
+  openlara = self.callPackage ./cores/openlara.nix { };
+
   opera = self.callPackage ./cores/opera.nix { };
+
+  panda3ds = self.callPackage ./cores/panda3ds.nix { };
+
+  parallel-dc = self.callPackage ./cores/parallel-dc.nix { };
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
@@ -173,6 +203,10 @@ lib.makeScope newScope (self: {
 
   puae2021 = self.callPackage ./cores/puae2021.nix { };
 
+  px68k = self.callPackage ./cores/px68k.nix { };
+
+  quasi88 = self.callPackage ./cores/quasi88.nix { };
+
   quicknes = self.callPackage ./cores/quicknes.nix { };
 
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
@@ -182,6 +216,8 @@ lib.makeScope newScope (self: {
   sameboy = self.callPackage ./cores/sameboy.nix { };
 
   scummvm = self.callPackage ./cores/scummvm.nix { };
+
+  skyemu = self.callPackage ./cores/skyemu.nix { };
 
   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
 
@@ -198,6 +234,8 @@ lib.makeScope newScope (self: {
   stella = self.callPackage ./cores/stella.nix { };
 
   stella2014 = self.callPackage ./cores/stella2014.nix { };
+
+  superbroswar = self.callPackage ./cores/superbroswar.nix { };
 
   swanstation = self.callPackage ./cores/swanstation.nix { };
 
@@ -241,7 +279,11 @@ lib.makeScope newScope (self: {
 
   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix { };
 
+  vita3k = self.callPackage ./cores/vita3k.nix { };
+
   x1 = self.callPackage ./cores/x1.nix { };
 
   yabause = self.callPackage ./cores/yabause.nix { };
+
+  ymir = self.callPackage ./cores/ymir.nix { };
 })
