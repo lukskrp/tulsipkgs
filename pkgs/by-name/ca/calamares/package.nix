@@ -48,8 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "lukskrp";
     repo = "calamares";
-    rev = "91f9115bfafe3f3a875c93d999b2843eef3f6417";
-    hash = "sha256-R85/jfG+4Y/O7fClDjRmybSlNQdpwWB31UC0z5oUATA=";
+    rev = "b42dafcdcc90485ecc1095bbae4a432391e18492";
+    hash = "sha256-2U+bazSTIuUmdQIitcgermy0FcfTxwEC0Jy6OcubmAI=";
   };
 
   patches = [
