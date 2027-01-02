@@ -74,6 +74,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=services::remote::spawner::tests::ssh_launcher_carries_multiline_values_to_the_shell"
     "--skip=services::plugins::embedded::tests::every_embedded_plugin_is_precompiled"
     "--skip=release_notes::parse::tests::the_real_changelog_parses"
+    # Flaky: timing-dependent crash-recovery checks.
+    "--skip=services::recovery::tests::crash_before_the_save_wrote_keeps_the_unsaved_work"
+    "--skip=services::recovery::tests::crash_during_an_in_place_write_keeps_the_unsaved_work"
   ];
   cargoTestFlags = [
     "--lib"

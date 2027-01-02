@@ -18,8 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "webapp-manager";
-    tag = "master.mint27";
-    hash = "sha256-Y8KiYl767ID1AX5GZZcy+Jl5NJQpkbZG7EKAaPUW6XQ=";
+    # master.mint27 is a moving tag upstream; pin its immutable commit SHA.
+    rev = "7af47ddf77f966a2118e8540e255c0788cfed270";
+    hash = "sha256-RzJYJsS33sxImdwDtXcg1HeSKs0LDR38AffKkIXh+r4=";
   };
 
   postPatch = ''
