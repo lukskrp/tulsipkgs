@@ -19,37 +19,14 @@ let
 in
 {
   built = {
-    # Ocimum Desktop and the Cinnamon 6.8 suite it needs (nixpkgs ships 6.6)
+    # Ocimum Desktop and the Cinnamon packages TulsiOS modifies (the rest of
+    # the Cinnamon 6.8 suite and XApps now come unchanged from upstream nixpkgs)
     inherit (pkgs)
       cinnamon
       cinnamon-gsettings-overrides
-      cinnamon-screensaver
-      muffin
-      cinnamon-desktop
-      cinnamon-menus
       cinnamon-session
       cinnamon-settings-daemon
-      cinnamon-control-center
-      cinnamon-translations
-      nemo
-      xapp
-      xdg-desktop-portal-xapp
-      ;
-    # The XApps Ocimum Desktop ships, built against the xapp above, so neither
-    # cache.nixos.org nor anything else has them: Linux Mint 27's (Clockenstein,
-    # Velocitty, Unfold, Superlight, Xepub; TulsiOS ADR 0068) and the older ones.
-    inherit (pkgs)
-      clockenstein
-      velocitty
-      unfold
-      superlight
-      xepub
-      xreader
-      xviewer
-      pix
-      xed-editor
-      bulky
-      warpinator
+      nemo-with-extensions
       ;
     # GTK3-O and its ABI guard
     inherit (pkgs) gtk3-o;

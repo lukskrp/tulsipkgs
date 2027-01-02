@@ -21,16 +21,26 @@ if [ "${1:-}" = "--test-attr" ]; then
   shift
 fi
 attr=${1:?usage: agent-update.sh [--test-attr] ATTR}
-cd "$(git rev-parse --show-toplevel)"
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+# nix-update and some passthru.updateScript helpers evaluate `<nixpkgs>`.
+export NIX_PATH="nixpkgs=$repo_root"
 
 version() { nix-instantiate --eval --raw -A "$attr.version" .; }
 
 old=$(version)
 echo "::group::$attr $old: running its update script"
+update_out=$(mktemp)
+trap 'rm -f "$update_out"' EXIT
 nix-shell maintainers/scripts/update.nix \
   --argstr package "$attr" \
-  --argstr skip-prompt true
+  --argstr skip-prompt true 2>&1 | tee "$update_out"
 echo "::endgroup::"
+# maintainers/scripts/update.nix exits 0 even when a package's updateScript fails.
+if grep -q -- "--- SHOWING ERROR LOG FOR " "$update_out"; then
+  echo "::error::$attr update script failed"
+  exit 1
+fi
 new=$(version)
 
 if [ "$old" = "$new" ] && git diff --quiet; then

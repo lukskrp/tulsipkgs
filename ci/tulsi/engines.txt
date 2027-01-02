@@ -6,7 +6,6 @@
 # Engines nixpkgs maintains (ollama, llama-cpp, vllm, …) come with tulsi-sync instead.
 # One attribute per line.
 strata
-basalt-llm
 radiance-llm
 iron-jarvis
 python3Packages.pdf-inspector

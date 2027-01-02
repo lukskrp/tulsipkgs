@@ -75,6 +75,7 @@ jobs:
       - name: Update, build and smoke-test
         id: update
         run: |
+          set -o pipefail
           ci/tulsi/agent-update.sh "$ATTR" 2>&1 | tee update.log
           read -r status old new < <(tail -1 update.log)
           echo "status=$status" >> "$GITHUB_OUTPUT"
